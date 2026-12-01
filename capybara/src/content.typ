@@ -227,13 +227,13 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
   #if not short [Contributing developer of BioAutoML; currently lead developer of BioAutoML-FAST.]
   #link("https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/")[Official recognition].
 ]
-#entry([2026], title: [*HIDA-sponsored Carpentries Instructor Training.*])[
-
-  Selected for one of 15 annually sponsored places for Helmholtz researchers; estimated training value: USD 1,600.
+#entry([2026], title: [*Certified Carpentries Instructor.*])[
+  Selected for one of 15 instructor training places sponsored annually by HIDA for Helmholtz researchers. The estimated training value was USD 1,600.
   #if not short [
-    The programme prepares researchers to teach practical computing and data-science workshops using evidence-based instruction, supporting reproducibility and open science. Participation leads towards Carpentries instructor certification.
+    The programme prepares researchers to teach practical computing and data-science workshops using evidence-based instruction, supporting reproducibility and open science.
   ]
   #link("https://www.helmholtz-hida.de/en/training/data-science-instructor-certification/")[HIDA programme and selection details].
+  #link("https://carpentries.org/community/instructors/")[List of The Carpentries Instructors].
 ]
 #entry([2024], title: [*J. F. Marar Artificial Intelligence Prize for Undergraduate Research.*])[
   Winner for _BioDeepFuse: Empowering Researchers in Life Sciences with Deep Learning_; cash prize: *BRL 10,500*.
@@ -388,10 +388,12 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
 
 #let development() = [
 == Selected Professional Development
-#entry[2025][*Summer School in Trends in Multi-omics Data Analysis for Microbial Ecology and Biotechnology*, UFZ, Leipzig.]
-#entry[2024][*15th Summer Course in Bioinformatics*, FMUSP, São Paulo.]
-#entry[2020 – 2021][Data science specialisations: University of Michigan (_Applied Data Science with Python_) and Johns Hopkins University (_Data Science_), Coursera.]
-#entry[2020][_Nutrition and Health: Human Microbiome_, Wageningen University, edX.]
+#entry[2026][*#link("https://drive.proton.me/urls/5YXJS8X5KR#etMhT9fJz5KU")[ELIXIR-GOBLET Train-the-Trainer].* Attended online, 23–26 November 2026.]
+#entry[2025][*#link("https://drive.proton.me/urls/2DR0TW13D0#i0pmO2VAL82l")[Summer School in Trends in Multi-omics Data Analysis for Microbial Ecology and Biotechnology]*, UFZ, Leipzig.]
+#entry[2024][*#link("https://drive.proton.me/urls/3Q8P53S39C#gKAaMUKZOLDK")[15th Summer Course in Bioinformatics]*, FMUSP, São Paulo.]
+#entry[2022][#link("https://www.coursera.org/account/accomplishments/specialization/certificate/BYCX99DXABCJ")[_Data Science_] specialisation, Johns Hopkins University, Coursera.]
+#entry[2021][#link("https://www.coursera.org/account/accomplishments/specialization/certificate/59AUTJCREFWL")[_Applied Data Science with Python_] specialisation, University of Michigan, Coursera.]
+#entry[2020][#link("https://courses.edx.org/certificates/680f0dae6e0c40788d2a7ebadf3a557c")[_Nutrition and Health: Human Microbiome_], Wageningen University, edX.]
 ]
 
 #let community(short: false) = [
@@ -442,7 +444,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
 
 #let reviewing = (
   (date: [2026 – Present], journal: [Computational and Structural Biotechnology Journal.], detail: [One manuscript reviewed.]),
-  (date: [2026 – Present], journal: [Journal of Thermal Biology.], detail: [One manuscript reviewed.]),
+  (date: [2026 – Present], journal: [Journal of Thermal Biology.], detail: [One manuscript reviewed across two rounds.]),
   (date: [2025 – Present], journal: [Briefings in Bioinformatics.], detail: [One manuscript reviewed across two rounds.]),
 )
 
@@ -464,7 +466,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
   == Thesis Examination Committees
 ]
 #entry(compact: short)[][
-  #if short [*Thesis Examination Committees* — ]Member of six undergraduate thesis examination committees.
+  #if short [*Thesis Examination Committees* — ]Member of eight undergraduate thesis examination committees.
 ]
 #community(short: short)
 ]
