@@ -1,13 +1,20 @@
-const defaultProfile = {
-    image: "imgs/me_square.jpg",
-    alt: "Breno in front of his hobbit-hole",
-    caption: "Me in front of my hobbit-hole (try clicking on me)"
+const portuguese = document.documentElement.lang === "pt-BR";
+const terminalText = portuguese ? {
+    help: "Comandos disponíveis:\n  whoami   mostrar minha biografia\n  funfact  mostrar uma curiosidade sobre mim\n  neofetch consultar o sistema\n  help     listar os comandos\n  clear    limpar o terminal",
+    funfact: "Uso Linux desde 2010, sou vegano desde 2018 e autista desde sempre.",
+    neofetch: "Você está num site, cara.",
+    unknown: command => `Comando não encontrado: ${command}. Digite 'help' para ver os comandos disponíveis.`
+} : {
+    help: "Available commands:\n  whoami   show my biography\n  funfact  show a personal fun fact\n  neofetch inspect the system\n  help     list available commands\n  clear    clear the terminal",
+    funfact: "Linux user since 2010, vegan since 2018, autistic since forever.",
+    neofetch: "Dude, you are on a website.",
+    unknown: command => `command not found: ${command}. Type 'help' to see the available commands.`
 };
 
 const alternateProfile = {
-    image: "imgs/Tiao_square.jpg",
-    alt: "Breno's dog, Tião",
-    caption: "And that's my dog Tião :)"
+    image: "/imgs/Tiao_square.jpg",
+    alt: portuguese ? "Tião, o cachorro do Breno" : "Breno's dog, Tião",
+    caption: portuguese ? "E esse é o meu cachorro Tião :)" : "And that's my dog Tião :)"
 };
 
 function initializeProfileToggles(root = document) {
@@ -19,13 +26,19 @@ function initializeProfileToggles(root = document) {
         image.dataset.profileReady = "true";
         const caption = image.closest("figure")?.querySelector(".profile-caption");
 
+        const defaultProfile = {
+            image: image.src,
+            alt: image.alt,
+            caption: caption?.textContent
+        };
+
         const toggleProfile = () => {
             if (image.dataset.switching === "true") {
                 return;
             }
 
             image.dataset.switching = "true";
-            const showingDefault = image.getAttribute("src")?.includes(defaultProfile.image);
+            const showingDefault = image.src === defaultProfile.image;
             const nextProfile = showingDefault ? alternateProfile : defaultProfile;
             const transitionTime = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500;
 
@@ -249,13 +262,13 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
                 appendWhoami();
                 break;
             case "help":
-                appendMessage("Available commands:\n  whoami   show my biography\n  funfact  show a personal fun fact\n  neofetch inspect the system\n  help     list available commands\n  clear    clear the terminal");
+                appendMessage(terminalText.help);
                 break;
             case "funfact":
-                appendMessage("Linux user since 2010, vegan since 2018, autistic since forever.");
+                appendMessage(terminalText.funfact);
                 break;
             case "neofetch":
-                appendMessage("Dude, you are on a website.");
+                appendMessage(terminalText.neofetch);
                 break;
             case "clear":
                 Array.from(terminalHistory.children).forEach((child) => {
@@ -265,7 +278,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
                 });
                 break;
             default:
-                appendMessage(`command not found: ${command}. Type 'help' to see the available commands.`, true);
+                appendMessage(terminalText.unknown(command), true);
         }
 
         terminalInput.focus();

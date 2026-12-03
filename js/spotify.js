@@ -2,6 +2,28 @@
     const widget = document.querySelector("[data-spotify-widget]");
     if (!widget) return;
 
+    const text = document.documentElement.lang === "pt-BR" ? {
+        unavailable: "Não foi possível consultar o Spotify",
+        idle: "Não estou ouvindo música agora",
+        listening: "Ouvindo agora",
+        playing: "Tocando agora",
+        previous: "Última faixa",
+        track: "Faixa desconhecida",
+        artist: "Artista desconhecido",
+        playback: (label, track, artist) => `${label}: ${track}, de ${artist}, no Spotify`,
+        artwork: album => album ? `Capa do álbum ${album}` : "Capa do álbum no Spotify"
+    } : {
+        unavailable: "Spotify status unavailable",
+        idle: "Nothing playing right now",
+        listening: "Listening now",
+        playing: "Currently playing",
+        previous: "Last played",
+        track: "Unknown track",
+        artist: "Unknown artist",
+        playback: (label, track, artist) => `${label}: ${track} by ${artist} on Spotify`,
+        artwork: album => album ? `Album artwork for ${album}` : "Spotify album artwork"
+    };
+
     const trigger = widget.querySelector(".spotify-trigger");
     const panel = widget.querySelector(".spotify-panel");
     const spotifyStatus = widget.querySelector(".spotify-card-content");
@@ -81,7 +103,7 @@
             icon.setAttribute("aria-hidden", "true");
 
             const message = document.createElement("span");
-            message.textContent = status.unavailable ? "Spotify status unavailable" : "Nothing playing right now";
+            message.textContent = status.unavailable ? text.unavailable : text.idle;
             idle.append(icon, message);
             return idle;
         }
@@ -93,15 +115,15 @@
             card.href = status.spotifyUrl;
             card.target = "_blank";
             card.rel = "noopener noreferrer";
-            const playbackLabel = status.isPlaying ? "Currently playing" : "Last played";
-            card.setAttribute("aria-label", `${playbackLabel}: ${status.track} by ${status.artist} on Spotify`);
+            const playbackLabel = status.isPlaying ? text.playing : text.previous;
+            card.setAttribute("aria-label", text.playback(playbackLabel, status.track, status.artist));
         }
 
         if (status.albumArt) {
             const artwork = document.createElement("img");
             artwork.className = "spotify-now-playing-art";
             artwork.src = status.albumArt;
-            artwork.alt = status.album ? `Album artwork for ${status.album}` : "Spotify album artwork";
+            artwork.alt = text.artwork(status.album);
             artwork.width = 300;
             artwork.height = 300;
             artwork.loading = "lazy";
@@ -118,16 +140,16 @@
         icon.className = "fab fa-spotify";
         icon.setAttribute("aria-hidden", "true");
         const labelText = document.createElement("span");
-        labelText.textContent = status.isPlaying ? "LISTENING NOW" : "LAST PLAYED";
+        labelText.textContent = (status.isPlaying ? text.listening : text.previous).toUpperCase();
         label.append(icon, labelText);
 
         const track = document.createElement("strong");
         track.className = "spotify-now-playing-track";
-        track.textContent = status.track || "Unknown track";
+        track.textContent = status.track || text.track;
 
         const artist = document.createElement("span");
         artist.className = "spotify-now-playing-artist";
-        artist.textContent = status.artist || "Unknown artist";
+        artist.textContent = status.artist || text.artist;
 
         details.append(label, track, artist);
         card.append(details);

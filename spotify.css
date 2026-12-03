@@ -4,17 +4,103 @@ header {
     z-index: 10000;
 }
 
-header nav {
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+@media (width > 68rem) {
+    header nav {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        gap: 0 0.75rem;
+        padding-inline: 0.625rem;
+    }
+
+    header .main-links,
+    header .social-links {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    header .main-links {
+        justify-self: start;
+    }
+
+    header .main-links a,
+    header .social-links a {
+        margin-inline: 0.25rem;
+        white-space: nowrap;
+    }
+
+    /* Align the envelope and the Spotify label at the end of the social column. */
+    header .social-links a:last-child {
+        box-sizing: border-box;
+        justify-content: flex-end;
+        margin-inline-end: 0;
+        padding-inline-end: 0.5rem;
+    }
+
+    .spotify-widget {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+    }
+
+    .language-switch {
+        margin-inline-start: 0.75rem;
+    }
 }
 
-.header-extras {
+.language-switch {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    max-width: 100%;
-    min-width: 0;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.language-switch a {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 32px;
+}
+
+.language-switch a::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 36px;
+    max-width: calc(100% - 4px);
+    height: 23px;
+    border: 1px solid #9d72b5;
+    border-radius: 6px;
+    background: #422c50;
+    opacity: 0;
+}
+
+.language-switch a[aria-current="true"]::after {
+    content: "";
+    position: absolute;
+    top: calc(50% + 14px);
+    width: 22px;
+    border-bottom: 2px solid #de0be6;
+}
+
+.language-switch a:focus-visible {
+    outline: 2px solid #eaabec;
+    outline-offset: 2px;
+}
+
+@media (hover: hover) {
+    .language-switch a:hover::before {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .language-switch a::before {
+        transition: opacity 140ms ease-out;
+    }
 }
 
 .spotify-widget {
@@ -192,22 +278,12 @@ a.spotify-now-playing:focus-visible {
     overflow-wrap: anywhere;
 }
 
-@media (min-width: 768px) {
-    .header-extras {
-        margin-left: auto;
+@media (max-width: 68rem) {
+    header .main-links {
+        margin-bottom: 0.5rem;
     }
 
-    .spotify-widget {
-        /* Match the trailing margin of the social links. */
-        margin-right: 10px;
-    }
-}
-
-@media (max-width: 767px) {
-    .header-extras {
-        align-items: center;
-    }
-
+    .language-switch a,
     .spotify-trigger {
         min-height: 44px;
     }

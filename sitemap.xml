@@ -2,18 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://breno.science/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://breno.science/works/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://breno.science/events/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://breno.science/faq/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://breno.science/pt-br/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://breno.science/pt-br/publicacoes/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://breno.science/pt-br/eventos/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://breno.science/pt-br/perguntas-frequentes/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>

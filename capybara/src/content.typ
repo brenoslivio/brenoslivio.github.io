@@ -328,7 +328,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
 // ========================================================================
 
 #let isme_program_url = "https://isme-microbes.org/media/documents/isme20-full-programme-overview3.pdf#page=29"
-#let invited = [#strong[de Almeida, B. L.] Da bancada ao teclado: ferramentas gratuitas para a pesquisa científica \[From bench to keyboard: free tools for scientific research\]. #strong[Invited talk], 36th FisFar Summer Course, Federal University of Minas Gerais (UFMG), Brazil. January 2027. #emph[Scheduled.]]
+#let invited = [#strong[de Almeida, B. L.] Da bancada ao teclado: ferramentas gratuitas para a pesquisa científica \[From bench to keyboard: free tools for scientific research\]. #strong[Invited talk], 36th Summer Course in Physiology and Pharmacology, Federal University of Minas Gerais (UFMG), Brazil. January 2027. #emph[Scheduled.]]
 #let isme_oral_event = [#strong[Oral presentation], 20th International Symposium on Microbial Ecology (ISME20), Auckland, New Zealand, 18 August 2026 (MS13, Computational Approaches in Microbial Ecology). #link(isme_program_url)[Conference programme].]
 #let isme_oral = [#strong[de Almeida, B. L.], Kamath, S., Santos, A. P. A., Bonidia, R. P., Espíndola-Hernández, P., Stadler, P. F., Wierckx, N., Borchert, E., Rother, D., Oliveira, A., de Carvalho, A. C. P. L. F., & Rocha, U. N. Combining protein language models with different architectures expands protein family annotation 14.2-fold across 16 million open reading frames from 3,802 environmental metagenomes. #isme_oral_event]
 // Titles and author order follow the supplied CV/website; source links verify the event records.

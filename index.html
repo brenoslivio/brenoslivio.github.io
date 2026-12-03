@@ -8,7 +8,11 @@
   <meta name="author" content="Breno Livio Silva de Almeida">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://breno.science/">
+  <link rel="alternate" hreflang="en" href="https://breno.science/">
+  <link rel="alternate" hreflang="pt-BR" href="https://breno.science/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://breno.science/">
 
+  <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Breno Livio Silva de Almeida">
@@ -53,8 +57,8 @@
       root.classList.add("terminal-intro-pending");
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=terminal-paint-2">
-  <link rel="stylesheet" href="/spotify.css?v=spotify-header-3">
+  <link rel="stylesheet" href="style.css?v=home-2">
+  <link rel="stylesheet" href="/spotify.css?v=header-row-4">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script type="application/ld+json">
   {
@@ -65,7 +69,7 @@
         "@id": "https://breno.science/#website",
         "url": "https://breno.science/",
         "name": "Breno Livio Silva de Almeida",
-        "inLanguage": "en",
+        "inLanguage": ["en", "pt-BR"],
         "publisher": { "@id": "https://breno.science/#person" }
       },
       {
@@ -124,30 +128,32 @@
   <header>
     <nav>
         <div class="main-links">
-            <a href="/" title="About me and my research" aria-current="page"><i class="fa-solid fa-house"></i>  Home</a>
-            <a href="/works/" title="My publications and projects"><i class="fa-solid fa-book"></i>  Works</a>
-            <a href="/events/" title="Academic events and activities"><i class="fa-solid fa-calendar"></i>  Events</a>
-            <a class="capybara-link" href="/capybara/cv.pdf" title="My academic capybara, also known as my CV" aria-label="Capybara (CV), open curriculum vitae PDF"><svg class="capybara-icon" width="24" height="18" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 21C3 21 1 18 1 14C1 8 6 5 12 5C16 5 19 6 22 8L23 6V4C23 2 24 1 26 2C27 3 27 4 27 5H31C35 5 38 8 38 12V16C38 19 36 20 32 20H30V25H25V21H12V25H7ZM32 9a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6Z"/></svg> Capybara (CV)</a>
-            <a href="/faq/" title="Frequently asked questions"><i class="fa-solid fa-question"></i>  FAQ</a>
+            <a href="/" title="About me and my research" aria-current="page"><i class="fa-solid fa-house"></i> <span class="page-label">Home</span></a>
+            <a href="/works/" title="My publications and projects"><i class="fa-solid fa-book"></i> <span class="page-label">Works</span></a>
+            <a href="/events/" title="Academic events and activities"><i class="fa-solid fa-calendar"></i> <span class="page-label">Events</span></a>
+            <a class="capybara-link" href="/capybara/cv.pdf" title="My academic capybara, also known as my CV" aria-label="Capybara (CV), open curriculum vitae PDF"><svg class="capybara-icon" width="24" height="18" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 21C3 21 1 18 1 14C1 8 6 5 12 5C16 5 19 6 22 8L23 6V4C23 2 24 1 26 2C27 3 27 4 27 5H31C35 5 38 8 38 12V16C38 19 36 20 32 20H30V25H25V21H12V25H7ZM32 9a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6Z"/></svg> <span class="page-label">Capybara (CV)</span></a>
+            <a href="/faq/" title="Frequently asked questions"><i class="fa-solid fa-question"></i> <span class="page-label">FAQ</span></a>
         </div>
 
-        <div class="header-extras">
-            <div class="social-links">
-                <a href="https://scholar.google.com/citations?user=g0zZ_U4AAAAJ" title="Google Scholar" target="_blank"><i class="fas fa-graduation-cap"></i></a>
-                <a href="https://orcid.org/0000-0002-2041-9170" title="ORCID" target="_blank"><i class="fab fa-orcid"></i></a>
-                <a href="https://www.linkedin.com/in/brenoslivio" title="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/brenoslivio" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="mailto:breno@breno.science" title="Email"><i class="fas fa-envelope"></i></a>
-            </div>
-            <div class="spotify-widget" data-spotify-widget hidden>
-                <button class="spotify-trigger" type="button" aria-expanded="false" aria-controls="spotifyPanel">
-                    <i class="fab fa-spotify" aria-hidden="true"></i>
-                    <span class="spotify-summary">What am I listening to?</span>
-                </button>
-                <div class="spotify-panel" id="spotifyPanel" role="region" aria-label="Spotify listening details" hidden>
-                    <div class="spotify-card-content">
-                        <p class="spotify-card-loading">Checking Spotify…</p>
-                    </div>
+        <div class="social-links">
+            <a href="https://scholar.google.com/citations?user=g0zZ_U4AAAAJ" title="Google Scholar" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+            <a href="https://orcid.org/0000-0002-2041-9170" title="ORCID" target="_blank"><i class="fab fa-orcid"></i></a>
+            <a href="https://www.linkedin.com/in/brenoslivio" title="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/brenoslivio" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:breno@breno.science" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+        <div class="language-switch" role="group" aria-label="Language">
+            <a href="/" lang="en" hreflang="en" aria-current="true" title="English"><img src="/imgs/flag-gb.png" width="22" height="11" alt="English"></a>
+            <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR" title="Português (Brasil)"><img src="/imgs/flag-br.png" width="22" height="15" alt="Português (Brasil)"></a>
+        </div>
+        <div class="spotify-widget" data-spotify-widget hidden>
+            <button class="spotify-trigger" type="button" aria-expanded="false" aria-controls="spotifyPanel">
+                <i class="fab fa-spotify" aria-hidden="true"></i>
+                <span class="spotify-summary">What am I listening to?</span>
+            </button>
+            <div class="spotify-panel" id="spotifyPanel" role="region" aria-label="Spotify listening details" hidden>
+                <div class="spotify-card-content">
+                    <p class="spotify-card-loading">Checking Spotify…</p>
                 </div>
             </div>
         </div>
@@ -205,7 +211,8 @@
                 href="https://bv.fapesp.br/en/bolsas/221592/decoding-the-language-of-life-towards-protein-classification-and-design-through-large-language-model/">process
                 #2024/10958-1</a>) and the <a
                 href="https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2025">Google
-                PhD Fellowship in Health Research</a>.
+                PhD Fellowship in Health Research</a>. I am also a <a
+                href="https://carpentries.org/community/instructors/">Certified Carpentries Instructor</a>. <a href="#workshops-and-talks">Teaching, speaking and reviewing invitations</a>.
               </p>
 
               <p>
@@ -231,6 +238,8 @@
                 alongside <a href="https://scholar.google.com/citations?user=pVnGRlkAAAAJ">Prof. Dr. Peter
                 Stadler</a> from Leipzig University.
               </p>
+
+              <p>Outside of research, I like listening to and playing progressive rock and jazz fusion. <a href="/faq/#music">Here’s my guitar cover of Al Di Meola</a>.</p>
             </div>
 
             <form class="terminal-input-row" id="terminalForm">
@@ -245,6 +254,27 @@
           </div>
         </div>
 
+      </section>
+
+      <section class="invitations" id="workshops-and-talks" aria-labelledby="workshops-title">
+        <h2 class="section-heading" id="workshops-title">Teaching, talks &amp; peer review</h2>
+        <p class="intro">I welcome invitations to teach workshops and summer courses, give research talks, and review manuscripts. I teach and give talks in <strong>English and Brazilian Portuguese</strong>.</p>
+        <div class="invite-row">
+          <h3>Carpentries workshops</h3>
+          <p>I’m a <a href="https://carpentries.org/community/instructors/">Certified Carpentries Instructor</a>. The Carpentries trains instructors worldwide, including staff at Stanford University and the University of Cambridge, to teach researchers programming and data analysis. You can invite me to teach Python, the Unix shell, or version control with Git, including for participants writing their first scripts.</p>
+        </div>
+        <div class="invite-row">
+          <h3>Bioinformatics courses and summer schools</h3>
+          <p>I teach introductory bioinformatics, biological data analysis in Python, and machine learning for DNA and protein sequences. At the <a href="https://www.ufz.de/index.php?en=47299">UFZ Summer School on multi-omics data analysis</a> in Leipzig, I taught Unix, Bash, and Git alongside machine learning for biological sequence analysis.</p>
+        </div>
+        <div class="invite-row">
+          <h3>Research talks and guest lectures</h3>
+          <p>What can we learn about a protein’s function from its sequence alone? That question runs through my PhD. I give talks on foundation models for biological sequences, what protein language models capture and miss, and how we can use them to study proteins in microbial genomes and metagenomes.</p>
+        </div>
+        <div class="invite-row" id="academic-service">
+          <h3 id="academic-service-title">Journal peer review</h3>
+          <p>I’ve reviewed manuscripts for <em>Briefings in Bioinformatics</em>, <em>Computational and Structural Biotechnology Journal</em>, and <em>Journal of Thermal Biology</em>. I welcome invitations from journal editors to review manuscripts on machine learning for bioinformatics, biological sequence analysis, protein function prediction, and microbial genomics.</p>
+        </div>
       </section>
 
       <figure class="xkcd-figure">
@@ -333,41 +363,70 @@
         
       </section>
 
-      <section>
+      <section id="awards">
         <h2 class="section-heading">Awards and Recognition</h2>
-
-        <p><b>HIDA-Sponsored Participant – The Carpentries Instructor Training</b>: Selected in 2026 for one
-          of 15 annually sponsored training places offered by the Helmholtz Information &amp; Data Science
-          Academy (HIDA) to Helmholtz researchers. The program provides evidence-based training in
-          scientific and data science instruction and leads toward certification as a Carpentries Instructor.
-        </p>
-
-        <p><b>ISME Scholar Mobility Fund</b>: Awarded in 2025 with &euro;2,300 in funding for a research
-          period in July 2026 at the Helmholtz Centre for Environmental Research (UFZ) in Leipzig, Germany.
-        </p>
-
-        <p><b>Google PhD Fellowship</b>: Received the 2025 Google Latin America 
-          PhD Fellowship in Health. The Google PhD Fellowship Program was created to recognize outstanding graduate students 
-          doing exceptional and innovative research in areas relevant to computer science and related fields. 
-          Find all the fellows here: <a href="https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2025">
-          Google PhD Fellowship 2025 recipients.</a>
-        </p>
-
-        <p><b>J. F. Marar Artificial Intelligence Prize for Undergraduate Research</b>: Winner project "BioDeepFuse: 
-          Empowering Researchers in Life Sciences with Deep Learning". Project was 
-          selected winner considering criteria such as academic and social relevance, 
-          adherence to the United Nations' Sustainable Development Goals (SDGs), and 
-          academic performance. More details in Portuguese here: <a href="https://www.icmc.usp.br/noticias/6414-projeto-para-empoderar-pesquisadores-em-ciencias-da-vida-vence-premio-j-f-marar-de-inteligencia-artificial-para-a-graduacao">
-          News shared by the University of São Paulo.</a>
-        </p>
-
-        <p><b>Prototypes for Humanity</b>: BioAutoML was selected by Prototypes for 
-          Humanity as one of the top 100 projects from nearly 3,000 applications 
-          submitted by graduates from over 100 countries. The project received 
-          funding for participation and was presented at the international festival 
-          in Dubai. More information is available at: <a href="https://www.prototypesforhumanity.com/project/bioautoml/">BioAutoML on the event website.</a>
-        </p>
-
+        <ul class="award-list">
+          <li>
+            <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+            <div>
+              <h3>Certified Carpentries Instructor</h3>
+              <p>
+              Selected in 2026 for one of 15 annually sponsored training places offered by the Helmholtz Information &amp; Data Science
+              Academy (HIDA) to Helmholtz researchers. The estimated training value was USD 1,600. The program provides evidence-based training in scientific and data science instruction.
+              </p>
+            </div>
+          </li>
+          <li>
+            <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+            <div>
+              <h3>ISME Scholar Mobility Fund</h3>
+              <p>
+              Awarded in 2025 with &euro;2,300 in funding for a research
+              period in July 2026 at the Helmholtz Centre for Environmental Research (UFZ) in Leipzig, Germany.
+              </p>
+            </div>
+          </li>
+          <li>
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <div>
+              <h3>Google PhD Fellowship</h3>
+              <p>
+              Received the 2025 Google Latin America
+              PhD Fellowship in Health. The Google PhD Fellowship Program was created to recognize outstanding graduate students
+              doing exceptional and innovative research in areas relevant to computer science and related fields.
+              Find all the fellows here: <a href="https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2025">
+              Google PhD Fellowship 2025 recipients.</a>
+              </p>
+            </div>
+          </li>
+          <li>
+            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+            <div>
+              <h3>J. F. Marar Artificial Intelligence Prize for Undergraduate Research</h3>
+              <p>
+              Winner project "BioDeepFuse:
+              Empowering Researchers in Life Sciences with Deep Learning". Project was
+              selected winner considering criteria such as academic and social relevance,
+              adherence to the United Nations' Sustainable Development Goals (SDGs), and
+              academic performance. More details in Portuguese here: <a href="https://www.icmc.usp.br/noticias/6414-projeto-para-empoderar-pesquisadores-em-ciencias-da-vida-vence-premio-j-f-marar-de-inteligencia-artificial-para-a-graduacao">
+              News shared by the University of São Paulo.</a>
+              </p>
+            </div>
+          </li>
+          <li>
+            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+            <div>
+              <h3>Prototypes for Humanity</h3>
+              <p>
+              BioAutoML was selected by Prototypes for
+              Humanity as one of the top 100 projects from nearly 3,000 applications
+              submitted by graduates from over 100 countries. The project received
+              funding for participation and was presented at the international festival
+              in Dubai. More information is available at: <a href="https://www.prototypesforhumanity.com/project/bioautoml/">BioAutoML on the event website.</a>
+              </p>
+            </div>
+          </li>
+        </ul>
       </section>
     </main>
   </div>
@@ -375,7 +434,7 @@
     <p>Copyright &copy; 2025-<span data-current-year>2026</span>. Breno Livio Silva de Almeida. All rights reserved.</p>
   </footer>
   <script src="/js/site.js?v=footer-1"></script>
-  <script src="/js/spotify.js?v=spotify-header-2"></script>
-  <script src="js/script.js?v=terminal-paint-2"></script>
+  <script src="/js/spotify.js?v=language-1"></script>
+  <script src="js/script.js?v=language-1"></script>
 </body>
 </html>

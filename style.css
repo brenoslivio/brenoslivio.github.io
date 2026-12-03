@@ -29,7 +29,7 @@ nav {
 }
 
 /* For larger screens */
-@media (min-width: 768px) {
+@media (width > 68rem) {
     nav {
         flex-direction: row; /* Horizontal layout on desktop */
         justify-content: space-between;
@@ -44,7 +44,7 @@ nav {
     padding: 0.5rem 0;
 }
 
-@media (min-width: 768px) {
+@media (width > 68rem) {
     .main-links {
         margin-right: auto;
     }
@@ -111,7 +111,7 @@ nav .main-links a[aria-current="page"] {
     color: #eaabec;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 68rem) {
     nav .main-links {
         row-gap: 0.75rem;
     }
@@ -167,6 +167,92 @@ aside ul li {
 
 main section {
     margin-bottom: 30px;
+}
+
+.invitations {
+    scroll-margin-top: 1rem;
+}
+
+.invitations .intro {
+    max-width: 75ch;
+    margin: 0 0 1.2rem;
+    line-height: 1.6;
+}
+
+.invite-row {
+    display: grid;
+    grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    padding: 1rem 0;
+    border-top: 1px solid #403644;
+}
+
+.invite-row h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #efc5ef;
+    line-height: 1.45;
+}
+
+.invite-row p {
+    margin: 0;
+    max-width: 78ch;
+    line-height: 1.55;
+}
+
+.invitations a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+    .invite-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+#awards,
+#premios {
+    text-align: center;
+}
+
+.award-list {
+    max-width: 60rem;
+    margin-inline: auto;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.award-list li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.8rem;
+    padding-block: 0.75rem;
+}
+
+.award-list li + li {
+    border-top: 1px solid #3b323f;
+}
+
+.award-list i {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #322539;
+    color: #eaabec;
+}
+
+.award-list h3 {
+    margin: 0.2rem 0 0.35rem;
+    font-size: 1.1rem;
+}
+
+.award-list p {
+    margin: 0;
+    line-height: 1.5;
 }
 
 .container {
