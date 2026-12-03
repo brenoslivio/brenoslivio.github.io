@@ -174,17 +174,22 @@ main section {
 }
 
 .invitations .intro {
-    max-width: 75ch;
     margin: 0 0 1.2rem;
     line-height: 1.6;
 }
 
 .invite-row {
     display: grid;
+    max-width: 60rem;
+    margin-inline: auto;
     grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
     gap: 0.5rem 2rem;
     padding: 1rem 0;
     border-top: 1px solid #403644;
+}
+
+.invite-row:last-child {
+    border-bottom: 1px solid #403644;
 }
 
 .invite-row h3 {
@@ -211,9 +216,9 @@ main section {
     }
 }
 
-#awards,
-#premios {
-    text-align: center;
+#awards > .section-heading,
+#premios > .section-heading {
+    text-align: left;
 }
 
 .award-list {
