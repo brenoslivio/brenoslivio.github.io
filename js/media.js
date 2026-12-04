@@ -234,7 +234,15 @@
             renderRecent();
         }
     } catch {}
+    function openLinkedPanel() {
+        if (location.hash !== "#" + panel.id) return;
+        pinned = true;
+        setOpen(true);
+        trigger.focus({preventScroll: true});
+    }
     widget.hidden = false;
+    window.addEventListener("hashchange", openLinkedPanel);
+    openLinkedPanel();
     document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
     refresh();
     setInterval(refreshRecent, 10_000);
