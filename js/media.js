@@ -10,12 +10,12 @@
         song: "Última música", movie: "Último filme", episode: "Último episódio",
         listening: "Ouvindo agora", watching: "Assistindo agora", paused: "Em pausa",
         empty: "Sem atividade recente", unavailable: "Reprodução indisponível no momento.",
-        noWeek: "Totais semanais indisponíveis", since: "Dados desde"
+        noWeek: "Totais semanais indisponíveis"
     } : {
         song: "Last song", movie: "Last movie", episode: "Last episode",
         listening: "Listening now", watching: "Watching now", paused: "Paused",
         empty: "No recent activity", unavailable: "Playback is temporarily unavailable.",
-        noWeek: "Weekly totals unavailable", since: "Tracking since"
+        noWeek: "Weekly totals unavailable"
     };
     const kinds = [
         {type: "music", key: "lastPlayedSong", label: text.song, icon: "fa-music"},
@@ -48,11 +48,11 @@
         if (!item) return "";
         if (type === "movies") return String(item.year ?? "");
         if (type === "music") {
-            return [item.artists?.join(", ") || item.albumArtist, item.album].filter(Boolean).join(" · ");
+            return [item.artists?.join(", ") || item.albumArtist, item.album].filter(Boolean).join(" — ");
         }
         const episodeNumber = item.season != null && item.episode != null
             ? "S" + String(item.season).padStart(2, "0") + "E" + String(item.episode).padStart(2, "0") : "";
-        return [episodeNumber, item.show && item.title].filter(Boolean).join(" · ");
+        return [episodeNumber, item.show && item.title].filter(Boolean).join(" — ");
     }
 
     function mediaRow({type, icon}, item, label, current) {
@@ -168,7 +168,7 @@
                 counter.textContent = "—";
             }
         }
-        weekNote.textContent = available ? (first >= start ? text.since + " " + formatDate(first) : "") : text.noWeek;
+        weekNote.textContent = available ? "" : text.noWeek;
     }
 
     async function refreshStats() {

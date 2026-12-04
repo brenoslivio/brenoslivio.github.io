@@ -24,7 +24,7 @@
   }
 ]
 #linebreak()
-#text(size: 10.5pt)[Computational biology · Biological sequence representation · Machine learning]
+#text(size: 10.5pt)[Computational biology, biological sequence representation, and machine learning]
 #linebreak()
 #field("envelope", url: "mailto:breno@breno.science", alt: "Email")[breno\@breno.science] #h(0.8em)
 #field("location-arrow", alt: "Location")[São Carlos, Brazil]
@@ -69,7 +69,7 @@
 #if short { v(0.3em) }
 #entry([2020 – 2024], title: [*BSc in Computer Science, with specialisations in Data Engineering and Data Science — University of São Paulo*])[
   #linebreak()
-  *Five-year programme* · GPA: 9.4/10 · Rank: 7/116
+  *Five-year programme*, GPA: 9.4/10, rank: 7/116
   #linebreak()
   Research-intensive final year with 600 hours of thesis work.
   Accelerated completion through credit transfer from prior Computer Engineering coursework.
@@ -99,20 +99,20 @@
   AI4PEP collaboration across Brazil, Germany, Canada, and the UK developing accessible AI for epidemic preparedness and biological-data analysis.
   *CAD 362,500 awarded in 2023* for four years, supported by IDRC and UK International Development.
   I contribute to BioAutoML-FAST and publications on AutoAI Hub and Dominique.
-  #link("https://ai4pep.org/brazil/")[AI4PEP Brazil hub] · #link("https://agencia.fapesp.br/projeto-propoe-criar-plataforma-baseada-em-inteligencia-artificial-para-ajudar-no-combate-a-epidemias/44935")[Funding announcement].
+  #link("https://ai4pep.org/brazil/")[AI4PEP Brazil hub], #link("https://agencia.fapesp.br/projeto-propoe-criar-plataforma-baseada-em-inteligencia-artificial-para-ajudar-no-combate-a-epidemias/44935")[Funding announcement].
 ]
 #entry[2024 – Present][
   *#link("https://nfdi4microbiota.de/")[NFDI4Microbiota].*
   German consortium providing FAIR microbial data, analysis tools, and training.
   Initial DFG funding: *approximately EUR 3 million annually for five years from October 2021*, including *approximately EUR 1 million for UFZ* over that period.
   I contribute to microbial genome and metadata deposition and workshop teaching.
-  #link("https://www.ufz.de/index.php?en=36336&webc_pm=50/2021")[Funding and UFZ role] · #link("https://gepris.dfg.de/project/460129525")[DFG project record].
+  #link("https://www.ufz.de/index.php?en=36336&webc_pm=50/2021")[Funding and UFZ role], #link("https://gepris.dfg.de/project/460129525")[DFG project record].
 ]
 #entry[2025 – Present][
   *#link("https://www.ufz.de/index.php?en=102369")[AI MareExplore].*
   Helmholtz Innovation Pool project (2025–2027), led by GEOMAR with UFZ, Forschungszentrum Jülich, and GFZ, using AI to discover marine microbial enzymes for plastic degradation and carbon capture.
   I contribute protein-language-model approaches for microbial protein annotation.
-  #link("https://www.geomar.de/en/research/ongoing-projects/project-details/prj/376660?cHash=87327bc2071186ed874d7d56c68e4400")[Funder, dates, and partners] · #link("https://www.geomar.de/en/news/article/mit-kuenstlicher-intelligenz-neue-marine-enzyme-aufspueren")[Project announcement].
+  #link("https://www.geomar.de/en/research/ongoing-projects/project-details/prj/376660?cHash=87327bc2071186ed874d7d56c68e4400")[Funder, dates, and partners], #link("https://www.geomar.de/en/news/article/mit-kuenstlicher-intelligenz-neue-marine-enzyme-aufspueren")[Project announcement].
 ]
 ]
 
@@ -140,7 +140,7 @@
   #cv-list(
       [Developed a rarefaction workflow for nearly one billion unique small open reading frames (smORFs) across 63,402 samples.],
       ..if short { () } else { ([Compared smORF richness and sampling saturation across habitats, identifying undersampled soil-associated diversity.],) },
-      [Contributed to _A catalog of small proteins from the global microbiome_ (_Nature Communications_, 2024). #link("https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/")[Lab blog post] · #doi-link("https://doi.org/10.1038/s41467-024-51894-6", label: [Paper]).],
+      [Contributed to _A catalog of small proteins from the global microbiome_ (_Nature Communications_, 2024). #link("https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/")[Lab blog post], #doi-link("https://doi.org/10.1038/s41467-024-51894-6", label: [Paper]).],
   )
 
 ]
@@ -203,7 +203,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
     #if type(a.detail) == array {
       if short { a.detail.at(a.selected-sentence) } else { a.detail.join([ ]) }
     } else { a.detail }
-    #a.links.map(((label, url)) => link(url, label)).join([ · ]).
+    #a.links.map(((label, url)) => link(url, label)).join([, ]).
   ]
 }
 #text(size: 8.5pt, fill: rgb("555555"))[
@@ -296,28 +296,28 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
 = Research Software and Resources
 #entry[BioAutoML-FAST][
   *Automated machine learning for biological sequences.* Lead developer; expanded sequence types, prediction tasks, and evaluation within the BioAutoML framework.
-  #link("https://github.com/Bonidia/BioAutoML-FAST")[Code] ·
-  #link("https://bioautoml.icmc.usp.br/")[Web application] ·
+  #link("https://github.com/Bonidia/BioAutoML-FAST")[Code],
+  #link("https://bioautoml.icmc.usp.br/")[Web application],
   #doi-link("https://doi.org/10.64898/2026.04.18.719383", label: [Preprint]).
   #if not short [Provides reusable trained models for genomics, transcriptomics, and proteomics.]
 ]
 #entry[BioAutoML][
   *Automated feature engineering and model selection.* Contributing developer.
   #if not short [Automates sequence-feature extraction and selection, algorithm recommendation, and hyperparameter tuning for biological sequence classification, including bacterial non-coding RNAs.]
-  #link("https://github.com/Bonidia/BioAutoML")[Code] ·
+  #link("https://github.com/Bonidia/BioAutoML")[Code],
   #doi-link("https://doi.org/10.1093/bib/bbac218", label: [Paper]).
 ]
 #entry[BioDeepFuse][
   *Hybrid deep learning for non-coding RNA classification.* Co-first author of the methods paper.
   Combines convolutional or bidirectional LSTM networks with handcrafted sequence features to capture complementary sequence patterns.
   #if not short [Includes training and evaluation scripts, datasets, and experimental results for bacterial RNA classification.]
-  #link("https://github.com/brenoslivio/BioDeepFuse")[Code] ·
+  #link("https://github.com/brenoslivio/BioDeepFuse")[Code],
   #doi-link("https://doi.org/10.1080/15476286.2024.2329451", label: [Paper]).
 ]
 #entry[MAG2ENA][
   *Metagenome-assembled genome submission to the European Nucleotide Archive.* Lead developer; developed within NFDI4Microbiota.
   #if not short [Provides web and command-line workflows for metadata curation, validation, and genome submission using the MIMAG checklist, plus metadata updates for existing ENA records.]
-  #link("https://github.com/NFDI4Microbiota/MAG2ENA")[Code] ·
+  #link("https://github.com/NFDI4Microbiota/MAG2ENA")[Code],
   #link("https://web.app.ufz.de/mag2ena")[Web application].
 ]
 ]

@@ -44,7 +44,7 @@
   set page(paper: "a4", margin: if short { (x: 17mm, y: 15mm) } else { (x: 20mm, y: 17mm) },
     footer: context text(size: 9pt, fill: rgb("555555"))[
       Breno Livio Silva de Almeida #h(1fr)
-      #if short { [Abbreviated CV · ] }#counter(page).display("1 / 1", both: true)
+      #if short { [Abbreviated CV, ] }#counter(page).display("1 / 1", both: true)
     ])
   // Libertinus Serif is embedded in both the Typst CLI and Tinymist.
   set text(font: "Libertinus Serif", size: if short { 10.25pt } else { 10.5pt }, lang: "en", region: "GB")
@@ -124,7 +124,7 @@
       ),
     )
     #text(size: 8.5pt, fill: rgb("555555"))[
-      Google Scholar as of #metrics.google_scholar.as_of ·
+      Google Scholar as of #(metrics.google_scholar.as_of),
       Scopus as of #(metrics.scopus.as_of).
     ]
   ]
