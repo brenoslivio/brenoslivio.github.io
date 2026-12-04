@@ -33,7 +33,7 @@ mkdir -p "$site_dir/capybara"
 # Copy only public assets, never sources or old local preview PDFs.
 cp -- index.html style.css media.css robots.txt sitemap.xml CNAME \
   google*.html "$site_dir/"
-cp -R -- js imgs works events faq pt-br "$site_dir/"
+cp -R -- js imgs research works events faq pt-br "$site_dir/"
 
 echo "Building both CVs with embedded link version $link_version"
 for name in cv cv-short; do

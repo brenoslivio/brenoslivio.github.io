@@ -98,18 +98,18 @@ nav .language-switch a::after {
     width: 0;
     height: 2px;
     background: #de0be6;
-    transition: width .8s ease;
-}
-
-nav .language-switch a:hover {
-    color: #de0be6;
 }
 
 nav .language-switch a[aria-current] {
     color: #eaabec;
 }
 
-nav .language-switch a:is(:hover, :focus-visible, [aria-current])::after {
+nav .social-links a:hover,
+nav .language-switch a:hover {
+    color: #de0be6;
+}
+
+nav .language-switch a[aria-current]::after {
     width: calc(100% - .6rem);
 }
 

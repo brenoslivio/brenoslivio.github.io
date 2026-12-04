@@ -73,10 +73,6 @@ nav .main-links a {
     transition: color 0.8s ease;
 }
 
-nav .social-links a:hover {
-    color: #de0be6;
-}
-
 nav .capybara-link {
     white-space: nowrap;
 }
@@ -101,7 +97,6 @@ nav .main-links a::after {
     transition: width 0.8s ease;
 }
 
-nav .social-links a:hover::after,
 nav .main-links a:hover::after,
 nav .main-links a[aria-current="page"]::after {
     width: 100%;

@@ -336,7 +336,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
 // Verified 2026-10-18: VAAM abstract SL-CM-01; BAGECO flash-talk abstract FT043.
 // The user confirmed presenting the VAAM protein-language-model work in 2026.
 // Helmholtz AI title/authors and 5 June 2025 presentation date come from the
-// personal works/events pages; the official 2025 archive's programme link is unavailable.
+// personal research and events pages; the official 2025 archive's programme link is unavailable.
 #let vaam_oral_event = [#strong[Oral presentation], VAAM Annual Conference, Berlin, Germany, 22–25 March 2026 (SL-CM-01, Computational Microbiology). #link("https://vaam-kongress.de/fileadmin/vaam/2026/docs/2026/VAAM2026_Abstract_booklet.pdf")[Abstract book].]
 #let vaam_oral = [#strong[de Almeida, B. L. S.], Kamath, S., Santos, A. P. A., Bonidia, R. P., Espíndola-Hernández, P., Stadler, P. F., Wierckx, N., Borchert, E., Rother, D., Oliveira, A., de Carvalho, A. C. P. L. F., & Rocha, U. N. Different protein language models uncover 23.21% of the functional dark matter across 16 million open reading frames recovered from thousands of environmental metagenomes. #vaam_oral_event]
 #let helmholtz_oral_event = [#strong[Oral presentation], Helmholtz AI Conference 2025, Messe Karlsruhe, Rheinstetten, Germany, 5 June 2025. #link("https://haicon.cc/conference-2025/")[Conference archive]]
@@ -377,7 +377,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
 #if not short [
   == Conference Abstracts and Posters
   #cv-list(..abstracts)
-  #link("https://breno.science/works/")[Additional conference contributions and abstracts].
+  #link("https://breno.science/research/")[Additional conference contributions and abstracts].
 ]
 ]
 

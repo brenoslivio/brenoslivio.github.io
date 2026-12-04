@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 PAGE_PAIRS = [
     ("/", "/pt-br/"),
-    ("/works/", "/pt-br/publicacoes/"),
+    ("/research/", "/pt-br/publicacoes/"),
     ("/events/", "/pt-br/eventos/"),
     ("/faq/", "/pt-br/perguntas-frequentes/"),
 ]
