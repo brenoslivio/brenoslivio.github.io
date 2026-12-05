@@ -51,7 +51,7 @@ def render(site):
             raise ValueError(f'Unknown starting city for {event["id"]}')
         if "photo" in event and not (site / event["photo"]["src"].lstrip("/")).is_file():
             raise ValueError(f'Missing image for {event["id"]}')
-    for lang, path in [("en", "road/index.html"), ("pt", "pt-br/ate-aqui/index.html")]:
+    for lang, path in [("en", "road/index.html"), ("pt", "pt-br/road/index.html")]:
         en = lang == "en"
         cards = "\n".join(render_card(event, places, lang) for event in events)
         pins = []

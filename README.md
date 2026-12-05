@@ -15,4 +15,4 @@ Portuguese copy. Use `based` for a home-base pin and `from` for a documented
 move. Optional bilingual groups reference event IDs in reading order. The tour sorts
 groups by their newest member and shows ungrouped events individually.
 To preview the generated pages, run `bash capybara/scripts/build.sh`,
-serve `_site/`, and open `/road/` or `/pt-br/ate-aqui/`.
+serve `_site/`, and open `/road/` or `/pt-br/road/`.
