@@ -11,12 +11,10 @@ DATA = Path(__file__).resolve().parents[2] / "data/road.json"
 def render_card(event, places, lang):
     content = event[lang]
     title = escape(content["title"])
-    city = event.get("city", "")
-    place = ""
-    if city:
-        name, country = places[city][lang]
-        prefix = ("Based in " if lang == "en" else "Minha base em ") if event.get("based") else ""
-        place = f'<p class="road-place">{escape(content.get("placeLabel", prefix + name + ", " + country))}</p>'
+    city = event["city"]
+    name, country = places[city][lang]
+    prefix = ("Based in " if lang == "en" else "Minha base em ") if event.get("based") else ""
+    place = content.get("placeLabel") or f"{prefix}{name}, {country}"
     photo = ""
     if "photo" in event:
         img = event["photo"]
@@ -30,7 +28,7 @@ def render_card(event, places, lang):
     return f'''<article id="{escape(event["id"])}" data-city="{escape(city)}" data-from="{escape(event.get("from", ""))}" data-year="{year}">
   <p class="road-date">{escape(when)}</p>
   <h3>{title}</h3>
-  {place}
+  <p class="road-place">{escape(place)}</p>
   <p>{content["body"]}</p>
   {photo}
 </article>'''
@@ -47,8 +45,10 @@ def render(site):
     if len({e["id"] for e in events}) != len(events):
         raise ValueError("Duplicate Road event identifier")
     for event in events:
-        if event.get("from"):
-            assert event["from"] in places and event["city"] in places
+        if event.get("city") not in places:
+            raise ValueError(f'Missing or unknown city for {event["id"]}')
+        if event.get("from") and event["from"] not in places:
+            raise ValueError(f'Unknown starting city for {event["id"]}')
         if "photo" in event and not (site / event["photo"]["src"].lstrip("/")).is_file():
             raise ValueError(f'Missing image for {event["id"]}')
     for lang, path in [("en", "road/index.html"), ("pt", "pt-br/ate-aqui/index.html")]:
