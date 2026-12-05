@@ -101,32 +101,6 @@
         "Emirados Árabes Unidos"
       ]
     },
-    "copenhagen": {
-      "lon": 12.57,
-      "lat": 55.68,
-      "en": [
-        "Copenhagen",
-        "Denmark"
-      ],
-      "pt": [
-        "Copenhague",
-        "Dinamarca"
-      ],
-      "region": "europe"
-    },
-    "hamburg": {
-      "lon": 9.99,
-      "lat": 53.55,
-      "en": [
-        "Hamburg",
-        "Germany"
-      ],
-      "pt": [
-        "Hamburgo",
-        "Alemanha"
-      ],
-      "region": "europe"
-    },
     "chapel-hill": {
       "lon": -79.05,
       "lat": 35.91,
@@ -653,36 +627,6 @@
         "src": "/events/photos/2024/prize.jpg",
         "width": "1280",
         "height": "960"
-      }
-    },
-    {
-      "id": "bageco-2023",
-      "start": "2023-06-26",
-      "city": "copenhagen",
-      "en": {
-        "title": "BioDeepFuse at BAGECO",
-        "date": "26–30 June",
-        "body": "BioDeepFuse was presented as an abstract at the <a href=\"https://bageco.org/\">16th symposium on Genetics and Bacterial Ecology 2023 (BAGECO 2023)</a> in Copenhagen, Denmark."
-      },
-      "pt": {
-        "title": "BioDeepFuse no BAGECO",
-        "date": "26 a 30 de junho",
-        "body": "Apresentamos um resumo sobre o BioDeepFuse no <a href=\"https://bageco.org/\">16º Simpósio de Genética e Ecologia Bacteriana (BAGECO 2023)</a>, em Copenhague, na Dinamarca."
-      }
-    },
-    {
-      "id": "fems-2023",
-      "start": "2023-07-09",
-      "city": "hamburg",
-      "en": {
-        "title": "BioAutoML at FEMS",
-        "date": "9–13 July",
-        "body": "BioAutoML was presented as an abstract at the <a href=\"https://www.fems2023.org/\">10th FEMS Congress of European Microbiologists</a> in Hamburg, Germany."
-      },
-      "pt": {
-        "title": "BioAutoML no FEMS",
-        "date": "9 a 13 de julho",
-        "body": "Apresentamos um resumo sobre o BioAutoML no <a href=\"https://www.fems2023.org/\">10º Congresso da FEMS de Microbiologistas Europeus</a>, em Hamburgo, na Alemanha."
       }
     },
     {
