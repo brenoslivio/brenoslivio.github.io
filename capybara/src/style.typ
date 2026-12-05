@@ -15,6 +15,7 @@
   let symbols = (
     envelope: "envelope",
     globe: "globe-alt",
+    map: "map",
     graduation-cap: "academic-cap",
     mobile: "device-phone-mobile",
     location-arrow: "paper-airplane",
