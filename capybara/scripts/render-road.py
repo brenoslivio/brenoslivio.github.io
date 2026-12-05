@@ -82,8 +82,12 @@ def render(site):
       <a class="road-credit" href="https://www.naturalearthdata.com/">Natural Earth</a>
     </div>
     <div class="clock-panel">
-      <div class="clock-caption"><span class="clock-position"></span><span class="clock-time"></span></div>
-      <progress class="road-clock" max="10000" value="0" aria-label="{'Tempo até o próximo evento' if not en else 'Time until next event'}"></progress>
+      <p class="clock-direction" id="road-direction"></p>
+      <div class="clock-caption">
+        <span class="clock-position"></span>
+        <progress aria-describedby="road-direction" class="road-clock" max="10000" value="0" aria-label="{'Tempo até o próximo evento' if not en else 'Time until next event'}"></progress>
+        <span class="clock-time"></span>
+      </div>
     </div>
     <div class="road-controls">
       <button type="button" class="road-older">‹ {'Older' if en else 'Mais antigo'}</button>

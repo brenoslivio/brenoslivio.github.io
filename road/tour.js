@@ -30,16 +30,24 @@
     const linkedStop = query.get('stop');
     const linkedEvent = query.get('event') || legacyStops.get(linkedStop) || linkedStop;
     const initial = stops.findIndex(stop => stop.id === linkedEvent);
-    let current = Math.max(0, initial);
     let started = initial >= 0;
     let playing = false;
     const clock = tour.querySelector('.road-clock');
     const duration = clock.max;
     const clockText = tour.querySelector('.clock-time');
     const positionText = tour.querySelector('.clock-position');
-    let direction = query.get('order') === 'oldest' ? -1 : 1;
+    const directionText = tour.querySelector('.clock-direction');
+    let direction;
+    function setDirection(order) {
+        direction = order === 'oldest' ? -1 : 1;
+        const newestFirst = pt ? 'Do mais recente ao mais antigo' : 'Newest to oldest';
+        const oldestFirst = pt ? 'Do mais antigo ao mais recente' : 'Oldest to newest';
+        directionText.textContent = direction === 1 ? newestFirst : oldestFirst;
+    }
+    setDirection(query.get('order'));
     const first = () => direction === 1 ? 0 : stops.length - 1;
     const last = () => direction === 1 ? stops.length - 1 : 0;
+    let current = initial >= 0 ? initial : first();
     let elapsed = 0;
     let since = 0;
     let frameId;
@@ -389,7 +397,7 @@
     for (const button of tour.querySelectorAll('[data-start]')) {
         button.addEventListener('click', () => {
             pause();
-            direction = button.dataset.start === 'oldest' ? -1 : 1;
+            setDirection(button.dataset.start);
             showCard(first(), true);
             play.focus({preventScroll: true});
             run();
