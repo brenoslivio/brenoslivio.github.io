@@ -16,14 +16,17 @@ def render_card(event, places, lang):
     if city:
         name, country = places[city][lang]
         prefix = ("Based in " if lang == "en" else "Minha base em ") if event.get("based") else ""
-        place = f'<p class="road-place">{escape(prefix + name + ", " + country)}</p>'
+        place = f'<p class="road-place">{escape(content.get("placeLabel", prefix + name + ", " + country))}</p>'
     photo = ""
     if "photo" in event:
         img = event["photo"]
         photo = (f'<img src="{escape(img["src"])}" width="{int(img["width"])}" height="{int(img["height"])}" '
                  f'alt="{escape(content["alt"])}" title="{escape(content["photoTitle"])}" loading="lazy" decoding="async">')
-    year = event["start"][:4]
+    year = event.get("start", "")[:4]
     when = content["date"] + (" de " if lang == "pt" else " ") + year
+    if len(event.get("start", "")) < 10:
+        when = content["date"]
+        year = "efestus" if not year else year
     return f'''<article id="{escape(event["id"])}" data-city="{escape(city)}" data-from="{escape(event.get("from", ""))}" data-year="{year}">
   <p class="road-date">{escape(when)}</p>
   <h3>{title}</h3>
@@ -57,7 +60,11 @@ def render_group(group, places, by_id, lang):
 def render(site):
     data = json.loads(DATA.read_text())
     places = data["places"]
-    events = sorted(data["events"], key=lambda e: date.fromisoformat(e["start"]), reverse=True)
+    events = sorted((e for e in data["events"] if "start" in e), key=lambda e: e["start"], reverse=True)
+    for event in data["events"]:
+        if "after" in event:
+            anchor = next(i for i, e in enumerate(events) if e["id"] == event["after"])
+            events.insert(anchor, event)
     if len({e["id"] for e in events}) != len(events):
         raise ValueError("Duplicate Road event identifier")
     by_id = {e["id"]: e for e in events}
@@ -106,12 +113,25 @@ def render(site):
       </svg>
       {''.join(pins)}
       <button type="button" class="road-region"></button>
+      <div class="road-zoom" role="group" aria-label="{'Map zoom' if en else 'Zoom do mapa'}">
+        <button type="button" data-zoom="out" aria-label="{'Zoom out' if en else 'Diminuir zoom'}" title="{'Zoom out' if en else 'Diminuir zoom'}">−</button>
+        <button type="button" data-zoom="in" aria-label="{'Zoom in' if en else 'Aumentar zoom'}" title="{'Zoom in' if en else 'Aumentar zoom'}">+</button>
+        <button type="button" data-zoom="reset" aria-label="{'Reset map view' if en else 'Restaurar vista do mapa'}" title="{'Reset map view' if en else 'Restaurar vista do mapa'}">⟲</button>
+      </div>
       <a class="road-credit" href="https://www.naturalearthdata.com/">Natural Earth</a>
+    </div>
+    <div class="clock-panel">
+      <div class="clock-caption"><span class="clock-position"></span><span class="clock-time"></span></div>
+      <progress class="road-clock" max="5000" value="0" aria-label="{'Tempo até o próximo evento' if not en else 'Time until next event'}"></progress>
     </div>
     <div class="road-controls">
       <button type="button" class="road-newer">‹ {'Newer' if en else 'Mais recente'}</button>
       <button type="button" class="road-play"></button>
       <button type="button" class="road-older">{'Older' if en else 'Anterior'} ›</button>
+    </div>
+    <div class="restart-row"><span>{'Restart from' if en else 'Reiniciar a partir de'}</span>
+      <button type="button" data-start="latest">{'Latest' if en else 'Mais recente'}</button>
+      <button type="button" data-start="oldest">{'Oldest' if en else 'Mais antigo'}</button>
     </div>
     <label class="road-picker">{'Choose an event' if en else 'Escolha um evento'}<select></select></label>
     <div class="road-visits" hidden></div>

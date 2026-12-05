@@ -126,6 +126,42 @@
         "Alemanha"
       ],
       "region": "europe"
+    },
+    "chapel-hill": {
+      "lon": -79.05,
+      "lat": 35.91,
+      "en": [
+        "Chapel Hill",
+        "United States"
+      ],
+      "pt": [
+        "Chapel Hill",
+        "Estados Unidos"
+      ]
+    },
+    "shanghai": {
+      "lon": 121.5,
+      "lat": 31.3,
+      "en": [
+        "Shanghai",
+        "China"
+      ],
+      "pt": [
+        "Xangai",
+        "China"
+      ]
+    },
+    "bsb-host": {
+      "lon": -43.97,
+      "lat": -19.87,
+      "en": [
+        "Belo Horizonte",
+        "Brazil"
+      ],
+      "pt": [
+        "Belo Horizonte",
+        "Brasil"
+      ]
     }
   },
   "events": [
@@ -469,17 +505,18 @@
     {
       "id": "big-data-biology",
       "start": "2022-07-01",
-      "city": "sao-carlos",
-      "based": true,
+      "city": "shanghai",
       "en": {
-        "title": "Internship at Big Data Biology Lab",
+        "title": "Research internship at Fudan University",
         "date": "1 July–30 September",
-        "body": "Period of my internship at the <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>. I worked on the rarefaction of small ORFs, and the work can be consulted on this <a href=\"https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/\">blog post</a>."
+        "body": "Period of my internship at the <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>. I worked on the rarefaction of small ORFs, and the work can be consulted on this <a href=\"https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/\">blog post</a>.",
+        "placeLabel": "Fudan University, Shanghai, China"
       },
       "pt": {
-        "title": "Estágio no Big Data Biology Lab",
+        "title": "Estágio de pesquisa na Universidade Fudan",
         "date": "1º de julho a 30 de setembro",
-        "body": "Durante meu estágio no <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>, trabalhei com análise de rarefação de pequenas fases abertas de leitura (smORFs). Contei mais sobre o trabalho <a href=\"https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/\">no blog do laboratório</a>."
+        "body": "Durante meu estágio no <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>, trabalhei com análise de rarefação de pequenas fases abertas de leitura (smORFs). Contei mais sobre o trabalho <a href=\"https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/\">no blog do laboratório</a>.",
+        "placeLabel": "Universidade Fudan, Xangai, China"
       }
     },
     {
@@ -501,17 +538,49 @@
     {
       "id": "bsb-2021",
       "start": "2021-11-22",
-      "city": "sao-carlos",
-      "based": true,
+      "city": "bsb-host",
       "en": {
         "title": "Brazilian Symposium on Bioinformatics",
         "date": "22–26 November",
-        "body": "I presented our work on feature importance analysis of non-coding DNA/RNA sequences at the <a href=\"https://bsb.sbc.org.br/2021/\">Brazilian Symposium on Bioinformatics (BSB) 2021</a>. The presentation can be found <a href=\"https://www.youtube.com/watch?v=soaqoIhuiIU\">here</a> and full paper <a href=\"https://link.springer.com/chapter/10.1007/978-3-030-91814-9_8\">here</a>."
+        "body": "I presented our work on feature importance analysis of non-coding DNA/RNA sequences at the <a href=\"https://bsb.sbc.org.br/2021/\">Brazilian Symposium on Bioinformatics (BSB) 2021</a>. The presentation can be found <a href=\"https://www.youtube.com/watch?v=soaqoIhuiIU\">here</a> and full paper <a href=\"https://link.springer.com/chapter/10.1007/978-3-030-91814-9_8\">here</a>.",
+        "placeLabel": "General chair’s institution: UFMG, Belo Horizonte"
       },
       "pt": {
         "title": "Simpósio Brasileiro de Bioinformática",
         "date": "22 a 26 de novembro",
-        "body": "Apresentei nosso trabalho sobre a importância de atributos em sequências não codificantes de DNA e RNA no <a href=\"https://bsb.sbc.org.br/2021/\">Simpósio Brasileiro de Bioinformática (BSB) de 2021</a>. Estão disponíveis a <a href=\"https://www.youtube.com/watch?v=soaqoIhuiIU\">gravação da apresentação</a> e o <a href=\"https://link.springer.com/chapter/10.1007/978-3-030-91814-9_8\">artigo completo</a>."
+        "body": "Apresentei nosso trabalho sobre a importância de atributos em sequências não codificantes de DNA e RNA no <a href=\"https://bsb.sbc.org.br/2021/\">Simpósio Brasileiro de Bioinformática (BSB) de 2021</a>. Estão disponíveis a <a href=\"https://www.youtube.com/watch?v=soaqoIhuiIU\">gravação da apresentação</a> e o <a href=\"https://link.springer.com/chapter/10.1007/978-3-030-91814-9_8\">artigo completo</a>.",
+        "placeLabel": "Instituição da coordenação geral: UFMG, Belo Horizonte"
+      }
+    },
+    {
+      "id": "efestus",
+      "city": "sao-carlos",
+      "start": "2018",
+      "en": {
+        "title": "How efestus began",
+        "date": "2018",
+        "body": "While studying Computer Engineering in São Carlos, I got involved in social projects. I wanted to bring that work into computing, so I co-founded efestus, a student group exploring how technology could serve our community."
+      },
+      "pt": {
+        "title": "Como nasceu o efestus",
+        "date": "2018",
+        "body": "Enquanto cursava Engenharia de Computação em São Carlos, comecei a participar de projetos sociais. Quis levar esse trabalho para a computação e, com outros estudantes, fundei o efestus para pensar em como a tecnologia poderia ajudar a nossa comunidade."
+      }
+    },
+    {
+      "id": "techshift",
+      "city": "chapel-hill",
+      "after": "efestus",
+      "from": "sao-carlos",
+      "en": {
+        "title": "Taking efestus to TechShift",
+        "date": "During my time with efestus",
+        "body": "I represented efestus at the TechShift Summit in Chapel Hill, North Carolina. The alliance grew out of student groups at Stanford University and Brown University who shared our interest in computing for social good. <a href=\"https://www.techshift.org/about\">About the TechShift Alliance</a>."
+      },
+      "pt": {
+        "title": "Com o efestus no TechShift",
+        "date": "Na época do efestus",
+        "body": "Representei o efestus no TechShift Summit em Chapel Hill, na Carolina do Norte. A aliança surgiu de grupos estudantis da Universidade Stanford e da Universidade Brown que, como nós, queriam usar a computação em projetos sociais. <a href=\"https://www.techshift.org/about\">Conheça a TechShift Alliance</a>."
       }
     }
   ],
@@ -567,25 +636,6 @@
         "title": "Início do doutorado na USP",
         "date": "Julho e agosto de 2024",
         "summary": "Em julho, comecei o doutorado no ICMC-USP. Em agosto, saiu na Nature Communications um trabalho do meu estágio anterior no Big Data Biology Lab."
-      }
-    },
-    {
-      "id": "early-bioinformatics",
-      "events": [
-        "bsb-2021",
-        "bioautoml-paper",
-        "big-data-biology",
-        "tsallis-paper"
-      ],
-      "en": {
-        "title": "Early bioinformatics work",
-        "date": "2021–2022",
-        "summary": "During my degree, I presented research on non-coding sequences, worked on BioAutoML and Tsallis entropy, and studied small open reading frames during an internship."
-      },
-      "pt": {
-        "title": "Primeiros trabalhos em bioinformática",
-        "date": "2021–2022",
-        "summary": "Durante a graduação, apresentei um trabalho sobre sequências não codificantes, pesquisei o BioAutoML e a entropia de Tsallis e estudei pequenas fases abertas de leitura em um estágio."
       }
     }
   ]
