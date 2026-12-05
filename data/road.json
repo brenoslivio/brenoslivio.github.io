@@ -1,0 +1,592 @@
+{
+  "places": {
+    "auckland": {
+      "lon": 174.76,
+      "lat": -36.85,
+      "en": [
+        "Auckland",
+        "New Zealand"
+      ],
+      "pt": [
+        "Auckland",
+        "Nova Zelândia"
+      ]
+    },
+    "leipzig": {
+      "lon": 12.37,
+      "lat": 51.34,
+      "en": [
+        "Leipzig",
+        "Germany"
+      ],
+      "pt": [
+        "Leipzig",
+        "Alemanha"
+      ],
+      "region": "europe"
+    },
+    "sao-carlos": {
+      "lon": -47.89,
+      "lat": -22.02,
+      "en": [
+        "São Carlos",
+        "Brazil"
+      ],
+      "pt": [
+        "São Carlos",
+        "Brasil"
+      ]
+    },
+    "munich": {
+      "lon": 11.59,
+      "lat": 48.14,
+      "en": [
+        "Munich",
+        "Germany"
+      ],
+      "pt": [
+        "Munique",
+        "Alemanha"
+      ],
+      "region": "europe"
+    },
+    "cologne": {
+      "lon": 6.96,
+      "lat": 50.94,
+      "en": [
+        "Cologne",
+        "Germany"
+      ],
+      "pt": [
+        "Colônia",
+        "Alemanha"
+      ],
+      "region": "europe"
+    },
+    "graz": {
+      "lon": 15.44,
+      "lat": 47.07,
+      "en": [
+        "Graz",
+        "Austria"
+      ],
+      "pt": [
+        "Graz",
+        "Áustria"
+      ],
+      "region": "europe"
+    },
+    "rheinstetten": {
+      "lon": 8.3,
+      "lat": 48.97,
+      "en": [
+        "Rheinstetten",
+        "Germany"
+      ],
+      "pt": [
+        "Rheinstetten",
+        "Alemanha"
+      ],
+      "region": "europe"
+    },
+    "dubai": {
+      "lon": 55.27,
+      "lat": 25.2,
+      "en": [
+        "Dubai",
+        "United Arab Emirates"
+      ],
+      "pt": [
+        "Dubai",
+        "Emirados Árabes Unidos"
+      ]
+    },
+    "copenhagen": {
+      "lon": 12.57,
+      "lat": 55.68,
+      "en": [
+        "Copenhagen",
+        "Denmark"
+      ],
+      "pt": [
+        "Copenhague",
+        "Dinamarca"
+      ],
+      "region": "europe"
+    },
+    "hamburg": {
+      "lon": 9.99,
+      "lat": 53.55,
+      "en": [
+        "Hamburg",
+        "Germany"
+      ],
+      "pt": [
+        "Hamburgo",
+        "Alemanha"
+      ],
+      "region": "europe"
+    }
+  },
+  "events": [
+    {
+      "id": "isme20",
+      "start": "2026-08-16",
+      "city": "auckland",
+      "en": {
+        "title": "ISME20",
+        "alt": "Breno giving an oral presentation at ISME20 in Auckland",
+        "photoTitle": "ISME20 oral presentation",
+        "date": "16–21 August",
+        "body": "Attended <a href=\"https://isme-microbes.org/public/conference/isme-20/detail/\">ISME20, the 20th International Symposium on Microbial Ecology</a>, in Auckland, New Zealand. I gave an oral presentation on my work with protein language models and presented a poster on BioAutoML-FAST."
+      },
+      "pt": {
+        "title": "ISME20",
+        "alt": "Breno durante sua apresentação oral no ISME20, em Auckland",
+        "photoTitle": "Apresentação oral no ISME20",
+        "date": "16 a 21 de agosto",
+        "body": "Participei do <a href=\"https://isme-microbes.org/public/conference/isme-20/detail/\">ISME20, o 20º Simpósio Internacional de Ecologia Microbiana</a>, em Auckland, na Nova Zelândia. Fiz uma apresentação oral sobre minha pesquisa com modelos de linguagem de proteínas e apresentei um pôster sobre o BioAutoML-FAST."
+      },
+      "photo": {
+        "src": "/events/photos/2026/isme20_presentation.png",
+        "width": "1280",
+        "height": "960"
+      }
+    },
+    {
+      "id": "ufz-summer-school-2026",
+      "start": "2026-07-13",
+      "city": "leipzig",
+      "en": {
+        "title": "Teaching at the UFZ Summer School",
+        "alt": "Breno teaching multiple sequence alignment at the 2026 UFZ Summer School",
+        "photoTitle": "UFZ Summer School 2026",
+        "date": "13 July–4 August",
+        "body": "Completed an additional research stay at UFZ in Leipzig with support from the <a href=\"https://isme-microbes.org/public/scholar-fund/\">ISME Scholar Mobility Fund</a>. I helped organize the <a href=\"https://www.ufz.de/index.php?en=47299\">UFZ Summer School on Trends in Multi-Omics Data Analysis for Microbial Ecology and Biotechnology</a>, held from 13 to 31 July, and taught Unix, Bash, Git, machine learning, alignment-based methods, and other alignment-free methods for biological sequence analysis."
+      },
+      "pt": {
+        "title": "Aulas na escola de verão do UFZ",
+        "alt": "Breno dando aula de alinhamento múltiplo de sequências na escola de verão do UFZ de 2026",
+        "photoTitle": "Escola de verão do UFZ de 2026",
+        "date": "13 de julho a 4 de agosto",
+        "body": "Fiz uma nova visita de pesquisa ao UFZ, em Leipzig, com apoio do <a href=\"https://isme-microbes.org/public/scholar-fund/\">ISME Scholar Mobility Fund</a>. Ajudei a organizar a <a href=\"https://www.ufz.de/index.php?en=47299\">escola de verão do UFZ sobre análise de dados multiômicos em ecologia microbiana e biotecnologia</a>, realizada de 13 a 31 de julho. Dei aulas de Unix, Bash, Git, aprendizado de máquina e métodos de análise de sequências biológicas com e sem alinhamento."
+      },
+      "photo": {
+        "src": "/events/photos/2026/summer_school.png",
+        "width": "1280",
+        "height": "960"
+      }
+    },
+    {
+      "id": "return-to-brazil",
+      "start": "2026-06-30",
+      "city": "sao-carlos",
+      "from": "leipzig",
+      "en": {
+        "title": "Back in Brazil",
+        "date": "30 June",
+        "body": "Completed my one-year contract at the <a href=\"https://www.ufz.de/\">Helmholtz Centre for Environmental Research (UFZ)</a> and returned to Brazil."
+      },
+      "pt": {
+        "title": "De volta ao Brasil",
+        "date": "30 de junho",
+        "body": "Concluí meu contrato de um ano no <a href=\"https://www.ufz.de/\">Centro Helmholtz de Pesquisa Ambiental (UFZ)</a> e voltei ao Brasil."
+      }
+    },
+    {
+      "id": "isme-mobility-fund",
+      "start": "2025-11-18",
+      "city": "leipzig",
+      "based": true,
+      "en": {
+        "title": "ISME Scholar Mobility Fund",
+        "date": "18 November",
+        "body": "Received the <a href=\"https://isme-microbes.org/public/scholar-fund/\">ISME Scholar Mobility Fund</a> to support an additional research period at UFZ in Leipzig."
+      },
+      "pt": {
+        "title": "ISME Scholar Mobility Fund",
+        "date": "18 de novembro",
+        "body": "Recebi apoio do <a href=\"https://isme-microbes.org/public/scholar-fund/\">ISME Scholar Mobility Fund</a> para uma nova visita de pesquisa ao UFZ, em Leipzig."
+      }
+    },
+    {
+      "id": "helmholtz-munich",
+      "start": "2025-10-28",
+      "city": "munich",
+      "en": {
+        "title": "A research visit to Helmholtz Munich",
+        "date": "28 October",
+        "body": "Visited Helmholtz Munich for a meeting with <a href=\"https://www.helmholtz-munich.de/en/comi/michael-schloter\">Prof. Dr. Michael Schloter</a> and <a href=\"https://www.ufz.de/index.php?en=43142\">Dr. Ulisses Rocha</a> about <a href=\"https://www.helmholtz-munich.de/en/comi/research-topics/microbiome-theory/helmholtz-metadata-collaboration/eremid\">EReMiD</a>, a joint UFZ–Helmholtz Munich project focused on making microbiome data more findable, accessible, interoperable, and reusable."
+      },
+      "pt": {
+        "title": "Visita de pesquisa ao Helmholtz Munich",
+        "date": "28 de outubro",
+        "body": "Visitei o Helmholtz Munich para conversar com o <a href=\"https://www.helmholtz-munich.de/en/comi/michael-schloter\">Prof. Dr. Michael Schloter</a> e o <a href=\"https://www.ufz.de/index.php?en=43142\">Dr. Ulisses Rocha</a> sobre o <a href=\"https://www.helmholtz-munich.de/en/comi/research-topics/microbiome-theory/helmholtz-metadata-collaboration/eremid\">EReMiD</a>. O projeto, uma parceria entre o UFZ e o Helmholtz Munich, busca tornar os dados de microbiomas mais fáceis de encontrar, acessar, integrar e reutilizar."
+      }
+    },
+    {
+      "id": "google-fellowship",
+      "start": "2025-10-23",
+      "city": "leipzig",
+      "based": true,
+      "en": {
+        "title": "Google PhD Fellowship",
+        "date": "23 October",
+        "body": "Received the 2025 Google Latin America PhD Fellowship in Health."
+      },
+      "pt": {
+        "title": "Google PhD Fellowship",
+        "date": "23 de outubro",
+        "body": "Recebi a Google PhD Fellowship de 2025 para a América Latina na área de saúde."
+      }
+    },
+    {
+      "id": "nfdi4microbiota",
+      "start": "2025-09-30",
+      "city": "cologne",
+      "en": {
+        "title": "NFDI4Microbiota Annual Conference",
+        "date": "30 September–2 October",
+        "body": "Attended the NFDI4Microbiota Annual Conference 2025 in Cologne."
+      },
+      "pt": {
+        "title": "Conferência anual da NFDI4Microbiota",
+        "date": "30 de setembro a 2 de outubro",
+        "body": "Participei da conferência anual de 2025 da NFDI4Microbiota, em Colônia."
+      }
+    },
+    {
+      "id": "ufz-summer-school-2025",
+      "start": "2025-07-07",
+      "city": "leipzig",
+      "en": {
+        "title": "UFZ Summer School",
+        "alt": "Breno teaching at the 2025 UFZ Summer School in Leipzig",
+        "photoTitle": "UFZ Summer School 2025",
+        "date": "7–25 July",
+        "body": "Attended the UFZ Summer School - Trends in multi-omics data analysis, also giving lectures."
+      },
+      "pt": {
+        "title": "Escola de verão do UFZ",
+        "alt": "Breno dando aula na escola de verão do UFZ de 2025, em Leipzig",
+        "photoTitle": "Escola de verão do UFZ de 2025",
+        "date": "7 a 25 de julho",
+        "body": "Participei da escola de verão do UFZ sobre tendências em análise de dados multiômicos, onde também dei aulas."
+      },
+      "photo": {
+        "src": "/events/photos/2025/summer_school.jpeg",
+        "width": "1280",
+        "height": "576"
+      }
+    },
+    {
+      "id": "move-to-leipzig",
+      "start": "2025-07-07",
+      "city": "leipzig",
+      "en": {
+        "title": "Moving to Leipzig",
+        "date": "7 July",
+        "body": "My in-person contract with UFZ started and I moved to Leipzig."
+      },
+      "pt": {
+        "title": "Mudança para Leipzig",
+        "date": "7 de julho",
+        "body": "Comecei meu contrato presencial no UFZ e me mudei para Leipzig."
+      }
+    },
+    {
+      "id": "bageco-2025",
+      "start": "2025-07-04",
+      "city": "graz",
+      "en": {
+        "title": "A flash talk at BAGECO",
+        "date": "4 July",
+        "body": "My work was also selected as a flash talk at the <a href=\"https://bageco.org/\">BAGECO 2025</a> (Graz, Austria) to be presented this day."
+      },
+      "pt": {
+        "title": "Apresentação relâmpago no BAGECO",
+        "date": "4 de julho",
+        "body": "Meu trabalho foi selecionado para uma apresentação relâmpago no <a href=\"https://bageco.org/\">BAGECO 2025</a>, em Graz, na Áustria."
+      }
+    },
+    {
+      "id": "helmholtz-ai",
+      "start": "2025-06-05",
+      "city": "rheinstetten",
+      "en": {
+        "title": "Protein language models at Helmholtz AI",
+        "date": "5 June",
+        "body": "My work on protein language models was chosen for presentation at the <a href=\"https://haicon.cc/\">Helmholtz AI 2025 conference</a> (Rheinstetten, Germany), being presented this day."
+      },
+      "pt": {
+        "title": "Modelos de linguagem de proteínas no Helmholtz AI",
+        "date": "5 de junho",
+        "body": "Apresentei meu trabalho sobre modelos de linguagem de proteínas na <a href=\"https://haicon.cc/\">conferência Helmholtz AI 2025</a>, em Rheinstetten, na Alemanha."
+      }
+    },
+    {
+      "id": "prototypes-for-humanity",
+      "start": "2024-11-17",
+      "city": "dubai",
+      "en": {
+        "title": "BioAutoML at Prototypes for Humanity",
+        "alt": "Breno presenting BioAutoML at Prototypes for Humanity in Dubai",
+        "photoTitle": "Prototypes for Humanity",
+        "date": "17–22 November",
+        "body": "BioAutoML was selected by Prototypes for Humanity as one of the top 100 projects from nearly 3,000 applications submitted by graduates from over 100 countries. The project received funding for participation and was presented at the international festival in Dubai. More information is available at: <a href=\"https://www.prototypesforhumanity.com/project/bioautoml/\">BioAutoML on the event website.</a>"
+      },
+      "pt": {
+        "title": "BioAutoML no Prototypes for Humanity",
+        "alt": "Breno apresentando o BioAutoML no Prototypes for Humanity, em Dubai",
+        "photoTitle": "Prototypes for Humanity",
+        "date": "17 a 22 de novembro",
+        "body": "O BioAutoML ficou entre os 100 projetos selecionados pelo Prototypes for Humanity em quase 3 mil inscrições de graduados de mais de 100 países. Recebemos apoio para apresentar o projeto no festival em Dubai. <a href=\"https://www.prototypesforhumanity.com/project/bioautoml/\">Veja o BioAutoML no site do evento.</a>"
+      },
+      "photo": {
+        "src": "/events/photos/2024/dubai.jpeg",
+        "width": "1280",
+        "height": "576"
+      }
+    },
+    {
+      "id": "nature-communications",
+      "start": "2024-08-31",
+      "city": "sao-carlos",
+      "based": true,
+      "en": {
+        "title": "From internship to Nature Communications",
+        "date": "31 August",
+        "body": "Co-authored a <a href=\"https://www.nature.com/articles/s41467-024-51894-6\">paper in Nature Communications</a> based on research during my internship at the <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>."
+      },
+      "pt": {
+        "title": "Do estágio à Nature Communications",
+        "date": "31 de agosto",
+        "body": "Saiu nosso <a href=\"https://www.nature.com/articles/s41467-024-51894-6\">artigo na Nature Communications</a>, fruto de uma pesquisa da qual participei durante meu estágio no <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>."
+      }
+    },
+    {
+      "id": "phd-at-usp",
+      "start": "2024-07-02",
+      "city": "sao-carlos",
+      "en": {
+        "title": "Starting my PhD at USP",
+        "date": "02 July",
+        "body": "I officially joined the PhD program at the Institute of Mathematics and Computer Sciences (ICMC) of the University of São Paulo (USP)."
+      },
+      "pt": {
+        "title": "Início do doutorado na USP",
+        "date": "2 de julho",
+        "body": "Ingressei no doutorado do Instituto de Ciências Matemáticas e de Computação (ICMC) da Universidade de São Paulo (USP)."
+      }
+    },
+    {
+      "id": "biodeepfuse-paper",
+      "start": "2024-03-23",
+      "city": "sao-carlos",
+      "based": true,
+      "en": {
+        "title": "BioDeepFuse in RNA Biology",
+        "date": "23 March",
+        "body": "<a href=\"https://www.tandfonline.com/doi/full/10.1080/15476286.2024.2329451\">BioDeepFuse was published in the RNA Biology journal.</a>"
+      },
+      "pt": {
+        "title": "BioDeepFuse na RNA Biology",
+        "date": "23 de março",
+        "body": "<a href=\"https://www.tandfonline.com/doi/full/10.1080/15476286.2024.2329451\">Nosso artigo sobre o BioDeepFuse foi publicado na revista RNA Biology.</a>"
+      }
+    },
+    {
+      "id": "marar-prize",
+      "start": "2024-02-29",
+      "city": "sao-carlos",
+      "based": true,
+      "en": {
+        "title": "J. F. Marar Prize",
+        "alt": "Breno receiving the J. F. Marar Artificial Intelligence Prize for Undergraduate Research",
+        "photoTitle": "J. F. Marar Artificial Intelligence Prize for Undergraduate Research",
+        "date": "29 February",
+        "body": "I received the J. F. Marar Artificial Intelligence Prize for Undergraduate Research with the project \"BioDeepFuse: Empowering Researchers in Life Sciences with Deep Learning\". Project was selected winner considering criteria such as academic and social relevance, adherence to the United Nations' Sustainable Development Goals (SDGs), and academic performance. More details in Portuguese here: <a href=\"https://www.icmc.usp.br/noticias/6414-projeto-para-empoderar-pesquisadores-em-ciencias-da-vida-vence-premio-j-f-marar-de-inteligencia-artificial-para-a-graduacao\"> News shared by the University of São Paulo.</a>"
+      },
+      "pt": {
+        "title": "Prêmio J. F. Marar",
+        "alt": "Breno recebendo o Prêmio J. F. Marar de Inteligência Artificial para a Graduação",
+        "photoTitle": "Prêmio J. F. Marar de Inteligência Artificial para a Graduação",
+        "date": "29 de fevereiro",
+        "body": "Recebi o Prêmio J. F. Marar de Inteligência Artificial para a Graduação pelo projeto “BioDeepFuse: Empowering Researchers in Life Sciences with Deep Learning”. A seleção considerou a relevância acadêmica e social, a relação com os Objetivos de Desenvolvimento Sustentável da ONU e o desempenho acadêmico. <a href=\"https://www.icmc.usp.br/noticias/6414-projeto-para-empoderar-pesquisadores-em-ciencias-da-vida-vence-premio-j-f-marar-de-inteligencia-artificial-para-a-graduacao\">Leia a notícia da USP.</a>"
+      },
+      "photo": {
+        "src": "/events/photos/2024/prize.jpg",
+        "width": "1280",
+        "height": "960"
+      }
+    },
+    {
+      "id": "bageco-2023",
+      "start": "2023-06-26",
+      "city": "copenhagen",
+      "en": {
+        "title": "BioDeepFuse at BAGECO",
+        "date": "26–30 June",
+        "body": "BioDeepFuse was presented as an abstract at the <a href=\"https://bageco.org/\">16th symposium on Genetics and Bacterial Ecology 2023 (BAGECO 2023)</a> in Copenhagen, Denmark."
+      },
+      "pt": {
+        "title": "BioDeepFuse no BAGECO",
+        "date": "26 a 30 de junho",
+        "body": "Apresentamos um resumo sobre o BioDeepFuse no <a href=\"https://bageco.org/\">16º Simpósio de Genética e Ecologia Bacteriana (BAGECO 2023)</a>, em Copenhague, na Dinamarca."
+      }
+    },
+    {
+      "id": "fems-2023",
+      "start": "2023-07-09",
+      "city": "hamburg",
+      "en": {
+        "title": "BioAutoML at FEMS",
+        "date": "9–13 July",
+        "body": "BioAutoML was presented as an abstract at the <a href=\"https://www.fems2023.org/\">10th FEMS Congress of European Microbiologists</a> in Hamburg, Germany."
+      },
+      "pt": {
+        "title": "BioAutoML no FEMS",
+        "date": "9 a 13 de julho",
+        "body": "Apresentamos um resumo sobre o BioAutoML no <a href=\"https://www.fems2023.org/\">10º Congresso da FEMS de Microbiologistas Europeus</a>, em Hamburgo, na Alemanha."
+      }
+    },
+    {
+      "id": "tsallis-paper",
+      "start": "2022-10-01",
+      "city": "sao-carlos",
+      "based": true,
+      "en": {
+        "title": "Tsallis entropy for biological sequences",
+        "date": "1 October",
+        "body": "<a href=\"https://www.mdpi.com/1099-4300/24/10/1398\">Our work on Tsallis Entropy as a feature extraction method for biological sequences was published in the Entropy journal.</a>"
+      },
+      "pt": {
+        "title": "Entropia de Tsallis para sequências biológicas",
+        "date": "1º de outubro",
+        "body": "<a href=\"https://www.mdpi.com/1099-4300/24/10/1398\">Nosso artigo sobre o uso da entropia de Tsallis para extrair características de sequências biológicas foi publicado na revista Entropy.</a>"
+      }
+    },
+    {
+      "id": "big-data-biology",
+      "start": "2022-07-01",
+      "city": "sao-carlos",
+      "based": true,
+      "en": {
+        "title": "Internship at Big Data Biology Lab",
+        "date": "1 July–30 September",
+        "body": "Period of my internship at the <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>. I worked on the rarefaction of small ORFs, and the work can be consulted on this <a href=\"https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/\">blog post</a>."
+      },
+      "pt": {
+        "title": "Estágio no Big Data Biology Lab",
+        "date": "1º de julho a 30 de setembro",
+        "body": "Durante meu estágio no <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>, trabalhei com análise de rarefação de pequenas fases abertas de leitura (smORFs). Contei mais sobre o trabalho <a href=\"https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/\">no blog do laboratório</a>."
+      }
+    },
+    {
+      "id": "bioautoml-paper",
+      "start": "2022-06-27",
+      "city": "sao-carlos",
+      "based": true,
+      "en": {
+        "title": "BioAutoML in Briefings in Bioinformatics",
+        "date": "27 June",
+        "body": "<a href=\"https://academic.oup.com/bib/article/23/4/bbac218/6618238\">BioAutoML was published in Briefings in Bioinformatics.</a>"
+      },
+      "pt": {
+        "title": "BioAutoML na Briefings in Bioinformatics",
+        "date": "27 de junho",
+        "body": "<a href=\"https://academic.oup.com/bib/article/23/4/bbac218/6618238\">Nosso artigo sobre o BioAutoML foi publicado na revista Briefings in Bioinformatics.</a>"
+      }
+    },
+    {
+      "id": "bsb-2021",
+      "start": "2021-11-22",
+      "city": "sao-carlos",
+      "based": true,
+      "en": {
+        "title": "Brazilian Symposium on Bioinformatics",
+        "date": "22–26 November",
+        "body": "I presented our work on feature importance analysis of non-coding DNA/RNA sequences at the <a href=\"https://bsb.sbc.org.br/2021/\">Brazilian Symposium on Bioinformatics (BSB) 2021</a>. The presentation can be found <a href=\"https://www.youtube.com/watch?v=soaqoIhuiIU\">here</a> and full paper <a href=\"https://link.springer.com/chapter/10.1007/978-3-030-91814-9_8\">here</a>."
+      },
+      "pt": {
+        "title": "Simpósio Brasileiro de Bioinformática",
+        "date": "22 a 26 de novembro",
+        "body": "Apresentei nosso trabalho sobre a importância de atributos em sequências não codificantes de DNA e RNA no <a href=\"https://bsb.sbc.org.br/2021/\">Simpósio Brasileiro de Bioinformática (BSB) de 2021</a>. Estão disponíveis a <a href=\"https://www.youtube.com/watch?v=soaqoIhuiIU\">gravação da apresentação</a> e o <a href=\"https://link.springer.com/chapter/10.1007/978-3-030-91814-9_8\">artigo completo</a>."
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "leipzig-arrival",
+      "events": [
+        "move-to-leipzig",
+        "ufz-summer-school-2025"
+      ],
+      "photoEvent": "ufz-summer-school-2025",
+      "en": {
+        "title": "Moving to Leipzig",
+        "date": "July 2025",
+        "summary": "I moved to Leipzig on 7 July to start working in person at UFZ. The summer school started that same day, and I joined as both a participant and a lecturer."
+      },
+      "pt": {
+        "title": "Mudança para Leipzig",
+        "date": "Julho de 2025",
+        "summary": "Mudei para Leipzig em 7 de julho para começar o trabalho presencial no UFZ. A escola de verão começou no mesmo dia, e, além de assistir às aulas, também dei palestras."
+      }
+    },
+    {
+      "id": "biodeepfuse-sao-carlos",
+      "events": [
+        "marar-prize",
+        "biodeepfuse-paper"
+      ],
+      "photoEvent": "marar-prize",
+      "en": {
+        "title": "BioDeepFuse in São Carlos",
+        "date": "February–March 2024",
+        "summary": "In February, BioDeepFuse earned me the J. F. Marar Prize for undergraduate research. The following month, our paper on the project appeared in RNA Biology."
+      },
+      "pt": {
+        "title": "BioDeepFuse em São Carlos",
+        "date": "Fevereiro e março de 2024",
+        "summary": "Em fevereiro, recebi o Prêmio J. F. Marar de iniciação científica pelo BioDeepFuse. No mês seguinte, nosso artigo sobre o projeto saiu na RNA Biology."
+      }
+    },
+    {
+      "id": "usp-phd-start",
+      "events": [
+        "phd-at-usp",
+        "nature-communications"
+      ],
+      "en": {
+        "title": "Starting my PhD at USP",
+        "date": "July–August 2024",
+        "summary": "I started my PhD at ICMC-USP in July. In August, work from my earlier internship at the Big Data Biology Lab appeared in Nature Communications."
+      },
+      "pt": {
+        "title": "Início do doutorado na USP",
+        "date": "Julho e agosto de 2024",
+        "summary": "Em julho, comecei o doutorado no ICMC-USP. Em agosto, saiu na Nature Communications um trabalho do meu estágio anterior no Big Data Biology Lab."
+      }
+    },
+    {
+      "id": "early-bioinformatics",
+      "events": [
+        "bsb-2021",
+        "bioautoml-paper",
+        "big-data-biology",
+        "tsallis-paper"
+      ],
+      "en": {
+        "title": "Early bioinformatics work",
+        "date": "2021–2022",
+        "summary": "During my degree, I presented research on non-coding sequences, worked on BioAutoML and Tsallis entropy, and studied small open reading frames during an internship."
+      },
+      "pt": {
+        "title": "Primeiros trabalhos em bioinformática",
+        "date": "2021–2022",
+        "summary": "Durante a graduação, apresentei um trabalho sobre sequências não codificantes, pesquisei o BioAutoML e a entropia de Tsallis e estudei pequenas fases abertas de leitura em um estágio."
+      }
+    }
+  ]
+}

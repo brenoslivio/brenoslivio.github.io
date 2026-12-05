@@ -377,7 +377,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
 #if not short [
   == Conference Abstracts and Posters
   #cv-list(..abstracts)
-  #link("https://breno.science/research/")[Additional conference contributions and abstracts].
+  #link("https://breno.science/works/")[Additional conference contributions and abstracts].
 ]
 ]
 
