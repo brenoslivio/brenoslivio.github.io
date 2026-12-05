@@ -14,7 +14,7 @@ The short CV also omits the header's Research Interests paragraph; both versions
 retain the detailed PhD research description under Education.
 The short CV uses 10.25-point body text and 13-point section headings. Dates sit
 in a left column, with titles and descriptions aligned together in the right
-column, as in the full CV. Margins of 17 mm horizontally and 15 mm vertically
+column, as in the full CV. Margins of 17 mm horizontally and 14 mm vertically
 keep the indented layout within two pages.
 The PhD research description appears above the thesis title in both versions.
 The short CV uses 0.4em line leading and 0.4em entry spacing, with larger 0.6em

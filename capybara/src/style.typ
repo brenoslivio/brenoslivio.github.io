@@ -41,7 +41,7 @@
 
 #let cv(body, short: false) = {
   set document(title: "Breno Livio Silva de Almeida — " + if short { "Abbreviated Academic CV" } else { "Curriculum Vitae" }, author: "Breno Livio Silva de Almeida")
-  set page(paper: "a4", margin: if short { (x: 17mm, y: 15mm) } else { (x: 20mm, y: 17mm) },
+  set page(paper: "a4", margin: if short { (x: 17mm, y: 14mm) } else { (x: 20mm, y: 17mm) },
     footer: context text(size: 9pt, fill: rgb("555555"))[
       Breno Livio Silva de Almeida #h(1fr)
       #if short { [Abbreviated CV, ] }#counter(page).display("1 / 1", both: true)
