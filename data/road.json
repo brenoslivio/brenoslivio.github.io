@@ -848,16 +848,16 @@
     {
       "id": "techshift",
       "city": "chapel-hill",
-      "after": "efestus",
+      "start": "2019",
       "from": "sao-carlos",
       "en": {
         "title": "Taking efestus to TechShift",
-        "date": "During my time with efestus",
+        "date": "Early 2019",
         "body": "I represented efestus at the TechShift Summit in Chapel Hill, North Carolina. The alliance grew out of student groups at Stanford University and Brown University who shared our interest in computing for social good. <a href=\"https://www.techshift.org/about\">About the TechShift Alliance</a>."
       },
       "pt": {
         "title": "Com o efestus no TechShift",
-        "date": "Na época do efestus",
+        "date": "Início de 2019",
         "body": "Representei o efestus no TechShift Summit em Chapel Hill, na Carolina do Norte. A aliança surgiu de grupos estudantis da Universidade Stanford e da Universidade Brown que, como nós, queriam usar a computação em projetos sociais. <a href=\"https://www.techshift.org/about\">Conheça a TechShift Alliance</a>."
       }
     }
