@@ -162,9 +162,89 @@
         "Belo Horizonte",
         "Brasil"
       ]
+    },
+    "sao-paulo": {
+      "lon": -46.67,
+      "lat": -23.56,
+      "en": [
+        "São Paulo",
+        "Brazil"
+      ],
+      "pt": [
+        "São Paulo",
+        "Brasil"
+      ]
+    },
+    "berlin": {
+      "lon": 13.4,
+      "lat": 52.52,
+      "en": [
+        "Berlin",
+        "Germany"
+      ],
+      "pt": [
+        "Berlim",
+        "Alemanha"
+      ],
+      "region": "europe"
+    },
+    "joao-pessoa": {
+      "lon": -34.86,
+      "lat": -7.12,
+      "en": [
+        "João Pessoa",
+        "Brazil"
+      ],
+      "pt": [
+        "João Pessoa",
+        "Brasil"
+      ]
     }
   },
   "events": [
+    {
+      "id": "carpentries-instructor",
+      "start": "2026-11-30",
+      "en": {
+        "title": "Becoming a Carpentries instructor",
+        "date": "30 November",
+        "body": "With support from the Helmholtz Information &amp; Data Science Academy, I completed my training and became a certified instructor with <a href=\"https://carpentries.org/community/instructors/\">The Carpentries</a> to teach hands-on computing and data skills."
+      },
+      "pt": {
+        "title": "Certificação como instrutor da Carpentries",
+        "date": "30 de novembro",
+        "body": "Com apoio da Helmholtz Information &amp; Data Science Academy, concluí a formação e me certifiquei como instrutor da <a href=\"https://carpentries.org/community/instructors/\">The Carpentries</a> para ensinar computação e análise de dados na prática."
+      }
+    },
+    {
+      "id": "elixir-goblet-training",
+      "start": "2026-11-23",
+      "en": {
+        "title": "Learning to train other instructors",
+        "date": "23–26 November",
+        "body": "I took the online <a href=\"https://drive.proton.me/urls/5YXJS8X5KR#etMhT9fJz5KU\">ELIXIR–GOBLET Train-the-Trainer course</a>, focused on how to design and teach bioinformatics training."
+      },
+      "pt": {
+        "title": "Aprendendo a formar instrutores",
+        "date": "23 a 26 de novembro",
+        "body": "Participei do curso online <a href=\"https://drive.proton.me/urls/5YXJS8X5KR#etMhT9fJz5KU\">ELIXIR–GOBLET Train-the-Trainer</a>, voltado ao planejamento e à condução de cursos de bioinformática."
+      }
+    },
+    {
+      "id": "siicusp-evaluator",
+      "start": "2026-10",
+      "city": "sao-carlos",
+      "en": {
+        "title": "Returning to SIICUSP as an evaluator",
+        "date": "October 2026",
+        "body": "Four years after presenting my own project, I returned to <a href=\"https://www.icmc.usp.br/noticias/7738-icmc-realiza-primeira-etapa-do-34o-simposio-internacional-de-iniciacao-cientifica-e-tecnologica-da-usp\">SIICUSP</a> as an evaluator. This time I reviewed research by undergraduate students."
+      },
+      "pt": {
+        "title": "De volta ao SIICUSP como avaliador",
+        "date": "Outubro de 2026",
+        "body": "Quatro anos depois de apresentar meu próprio projeto, voltei ao <a href=\"https://www.icmc.usp.br/noticias/7738-icmc-realiza-primeira-etapa-do-34o-simposio-internacional-de-iniciacao-cientifica-e-tecnologica-da-usp\">SIICUSP</a> como avaliador. Dessa vez, avaliei trabalhos de iniciação científica de estudantes de graduação."
+      }
+    },
     {
       "id": "isme20",
       "start": "2026-08-16",
@@ -211,6 +291,35 @@
         "src": "/events/photos/2026/summer_school.png",
         "width": "1280",
         "height": "960"
+      }
+    },
+    {
+      "id": "vaam-2026",
+      "start": "2026-03-22",
+      "city": "berlin",
+      "en": {
+        "title": "Presenting protein language models at VAAM",
+        "date": "22–25 March",
+        "body": "I gave a talk in the <a href=\"https://vaam-kongress.de/fileadmin/vaam/2026/docs/2026/VAAM2026_Abstract_booklet.pdf#page=64\">Computational Microbiology session at VAAM</a> in Berlin. I presented our work on using protein language models to identify previously unrecognized protein families in environmental metagenomes."
+      },
+      "pt": {
+        "title": "Modelos de linguagem de proteínas na VAAM",
+        "date": "22 a 25 de março",
+        "body": "Fiz uma apresentação na <a href=\"https://vaam-kongress.de/fileadmin/vaam/2026/docs/2026/VAAM2026_Abstract_booklet.pdf#page=64\">sessão de Microbiologia Computacional da VAAM</a>, em Berlim. Apresentei nosso trabalho sobre o uso de modelos de linguagem de proteínas para identificar famílias de proteínas até então não reconhecidas em metagenomas ambientais."
+      }
+    },
+    {
+      "id": "ircai-bioautoml",
+      "start": "2026-02-10",
+      "en": {
+        "title": "BioAutoML earns IRCAI’s Outstanding rating",
+        "date": "10 February",
+        "body": "IRCAI announced its 2025 Global Top 100. Our team’s <a href=\"https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/\">BioAutoML project</a> earned an Outstanding rating for making machine learning more accessible to life scientists."
+      },
+      "pt": {
+        "title": "BioAutoML recebe a classificação Outstanding do IRCAI",
+        "date": "10 de fevereiro",
+        "body": "O IRCAI anunciou a edição de 2025 do Global Top 100. O <a href=\"https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/\">BioAutoML</a>, projeto da nossa equipe, recebeu a classificação Outstanding por tornar o aprendizado de máquina mais acessível a quem pesquisa nas ciências da vida."
       }
     },
     {
@@ -292,6 +401,21 @@
       }
     },
     {
+      "id": "isam-data-workshop",
+      "start": "2025-09-25",
+      "city": "leipzig",
+      "en": {
+        "title": "Teaching data submission at ISAM",
+        "date": "25 September",
+        "body": "I taught at the NFDI4Microbiota workshop during the <a href=\"https://www.ufz.de/isam2025/index.php?en=52051\">13th International Symposium on Anaerobic Microbiology</a> in Leipzig. I showed participants how to submit research data and the metadata describing them to public repositories."
+      },
+      "pt": {
+        "title": "Oficina sobre depósito de dados no ISAM",
+        "date": "25 de setembro",
+        "body": "Ministrei parte da oficina do NFDI4Microbiota no <a href=\"https://www.ufz.de/isam2025/index.php?en=52051\">13º Simpósio Internacional de Microbiologia Anaeróbia</a>, em Leipzig. Mostrei aos participantes como depositar dados de pesquisa e os metadados que os descrevem em repositórios públicos."
+      }
+    },
+    {
       "id": "ufz-summer-school-2025",
       "start": "2025-07-07",
       "city": "leipzig",
@@ -313,6 +437,21 @@
         "src": "/events/photos/2025/summer_school.jpeg",
         "width": "1280",
         "height": "576"
+      }
+    },
+    {
+      "id": "usp-leipzig-double-degree",
+      "start": "2025-07-07",
+      "city": "leipzig",
+      "en": {
+        "title": "Starting my double-degree PhD in Leipzig",
+        "date": "July",
+        "body": "When I moved to Germany, I began the double-degree period of my PhD at the University of São Paulo and Leipzig University, under the supervision of André de Carvalho and Peter Stadler."
+      },
+      "pt": {
+        "title": "Início da dupla titulação em Leipzig",
+        "date": "Julho",
+        "body": "Quando me mudei para a Alemanha, iniciei o período de dupla titulação do meu doutorado pela USP e pela Universidade de Leipzig, com orientação de André de Carvalho e Peter Stadler."
       }
     },
     {
@@ -346,6 +485,21 @@
       }
     },
     {
+      "id": "bageco-metagenomics-workshop",
+      "start": "2025-06-30",
+      "city": "graz",
+      "en": {
+        "title": "Teaching metagenomics at BAGECO",
+        "date": "30 June",
+        "body": "I helped organize and teach the <a href=\"https://bageco.org/fileadmin/bageco/2025/docs/Metagenomics_WS.pdf\">BAGECO metagenomics workshop</a> at Graz University of Technology. We worked through experimental design and used BioAutoML to analyze sequence data."
+      },
+      "pt": {
+        "title": "Oficina de metagenômica no BAGECO",
+        "date": "30 de junho",
+        "body": "Ajudei a organizar e ministrar a <a href=\"https://bageco.org/fileadmin/bageco/2025/docs/Metagenomics_WS.pdf\">oficina de metagenômica do BAGECO</a> na Universidade Técnica de Graz. Trabalhamos com planejamento de experimentos e usamos o BioAutoML para analisar sequências."
+      }
+    },
+    {
       "id": "helmholtz-ai",
       "start": "2025-06-05",
       "city": "rheinstetten",
@@ -358,6 +512,21 @@
         "title": "Modelos de linguagem de proteínas no Helmholtz AI",
         "date": "5 de junho",
         "body": "Apresentei meu trabalho sobre modelos de linguagem de proteínas na <a href=\"https://haicon.cc/\">conferência Helmholtz AI 2025</a>, em Rheinstetten, na Alemanha."
+      }
+    },
+    {
+      "id": "fapesp-doctoral-scholarship",
+      "start": "2024-11-01",
+      "city": "sao-carlos",
+      "en": {
+        "title": "FAPESP doctoral scholarship",
+        "date": "1 November",
+        "body": "My <a href=\"https://bv.fapesp.br/en/bolsas/221592/\">FAPESP doctoral scholarship</a> began at ICMC-USP. It supports my research on how language models represent proteins and help classify them."
+      },
+      "pt": {
+        "title": "Bolsa de doutorado da FAPESP",
+        "date": "1º de novembro",
+        "body": "Comecei a receber a <a href=\"https://bv.fapesp.br/en/bolsas/221592/\">bolsa de doutorado da FAPESP</a> no ICMC-USP para investigar como modelos de linguagem representam proteínas e ajudam a classificá-las."
       }
     },
     {
@@ -432,6 +601,36 @@
       }
     },
     {
+      "id": "fmusp-bioinformatics-summer-course",
+      "start": "2024-01-29",
+      "city": "sao-paulo",
+      "en": {
+        "title": "Bioinformatics Summer Course in São Paulo",
+        "date": "29 January–3 February",
+        "body": "I attended the <a href=\"https://drive.proton.me/urls/3Q8P53S39C#gKAaMUKZOLDK\">15th USP Summer Course in Bioinformatics</a> at the USP School of Medicine in São Paulo. The course explored how researchers use computational methods to study biological data."
+      },
+      "pt": {
+        "title": "Curso de Verão em Bioinformática em São Paulo",
+        "date": "29 de janeiro a 3 de fevereiro",
+        "body": "Participei do <a href=\"https://drive.proton.me/urls/3Q8P53S39C#gKAaMUKZOLDK\">XV Curso de Verão em Bioinformática da USP</a>, na Faculdade de Medicina da USP, em São Paulo. O curso abordou o uso de métodos computacionais para estudar dados biológicos."
+      }
+    },
+    {
+      "id": "bsc-graduation",
+      "start": "2024-02",
+      "city": "sao-carlos",
+      "en": {
+        "title": "Completing my BSc at USP",
+        "date": "February 2024",
+        "body": "I completed my BSc in Computer Science at ICMC-USP, with specializations in Data Engineering and Data Science. For my thesis, I worked on BioDeepFuse to classify non-coding RNA."
+      },
+      "pt": {
+        "title": "Conclusão do bacharelado na USP",
+        "date": "Fevereiro de 2024",
+        "body": "Concluí o bacharelado em Ciências de Computação no ICMC-USP, com ênfases em Engenharia de Dados e Ciência de Dados. No trabalho de conclusão de curso, estudei a classificação de RNA não codificante com o BioDeepFuse."
+      }
+    },
+    {
       "id": "marar-prize",
       "start": "2024-02-29",
       "city": "sao-carlos",
@@ -487,6 +686,21 @@
       }
     },
     {
+      "id": "siicusp-2022",
+      "start": "2022-10-26",
+      "city": "sao-carlos",
+      "en": {
+        "title": "Presenting my undergraduate research at SIICUSP",
+        "date": "26 October",
+        "body": "At the <a href=\"https://web.icmc.usp.br/SVAPAC/cpq/SIICUSP/30%20SIICUSP/Apresenta%C3%A7%C3%B5es%20Per%C3%ADodo%20Tarde.pdf\">30th SIICUSP</a>, I presented my undergraduate research on using machine learning to classify bacterial non-coding RNA sequences."
+      },
+      "pt": {
+        "title": "Minha iniciação científica no SIICUSP",
+        "date": "26 de outubro",
+        "body": "No <a href=\"https://web.icmc.usp.br/SVAPAC/cpq/SIICUSP/30%20SIICUSP/Apresenta%C3%A7%C3%B5es%20Per%C3%ADodo%20Tarde.pdf\">30º SIICUSP</a>, apresentei minha pesquisa de iniciação científica sobre o uso de aprendizado de máquina para classificar sequências de RNA não codificante de bactérias."
+      }
+    },
+    {
       "id": "tsallis-paper",
       "start": "2022-10-01",
       "city": "sao-carlos",
@@ -536,6 +750,21 @@
       }
     },
     {
+      "id": "fapesp-undergraduate-scholarship",
+      "start": "2021",
+      "city": "sao-carlos",
+      "en": {
+        "title": "My first FAPESP research scholarship",
+        "date": "2021–2022",
+        "body": "With a <a href=\"https://bv.fapesp.br/en/bolsas/198279/\">FAPESP undergraduate research scholarship</a>, I studied how machine learning could help classify and analyze bacterial non-coding RNA sequences."
+      },
+      "pt": {
+        "title": "Minha primeira bolsa de iniciação científica da FAPESP",
+        "date": "2021–2022",
+        "body": "Com uma <a href=\"https://bv.fapesp.br/en/bolsas/198279/\">bolsa de iniciação científica da FAPESP</a>, estudei como usar aprendizado de máquina para classificar e analisar sequências de RNA não codificante de bactérias."
+      }
+    },
+    {
       "id": "bsb-2021",
       "start": "2021-11-22",
       "city": "bsb-host",
@@ -550,6 +779,55 @@
         "date": "22 a 26 de novembro",
         "body": "Apresentei nosso trabalho sobre a importância de atributos em sequências não codificantes de DNA e RNA no <a href=\"https://bsb.sbc.org.br/2021/\">Simpósio Brasileiro de Bioinformática (BSB) de 2021</a>. Estão disponíveis a <a href=\"https://www.youtube.com/watch?v=soaqoIhuiIU\">gravação da apresentação</a> e o <a href=\"https://link.springer.com/chapter/10.1007/978-3-030-91814-9_8\">artigo completo</a>.",
         "placeLabel": "Instituição da coordenação geral: UFMG, Belo Horizonte"
+      }
+    },
+    {
+      "id": "starting-computational-biology",
+      "start": "2020",
+      "city": "sao-carlos",
+      "from": "chapel-hill",
+      "en": {
+        "title": "My first steps in computational biology",
+        "date": "2020",
+        "body": "Back in São Carlos, I started my BSc in Computer Science at ICMC-USP and transferred credits from Computer Engineering. During my degree, I began studying how to use computing to answer questions in biology."
+      },
+      "pt": {
+        "title": "Meus primeiros passos na biologia computacional",
+        "date": "2020",
+        "body": "De volta a São Carlos, ingressei no bacharelado em Ciências de Computação do ICMC-USP e aproveitei créditos da Engenharia de Computação. Durante o curso, comecei a estudar como usar a computação para responder a perguntas da biologia."
+      }
+    },
+    {
+      "id": "larc-2018",
+      "start": "2018-11-06",
+      "city": "joao-pessoa",
+      "from": "sao-carlos",
+      "en": {
+        "title": "Competing with Warthog at LARC",
+        "date": "6–10 November",
+        "placeLabel": "João Pessoa, Paraíba, Brazil",
+        "body": "I traveled to João Pessoa with Warthog Robotics for the <a href=\"https://jornal.usp.br/universidade/robos-da-usp-sao-carlos-jogam-um-bolao-no-futebol-e-nas-tarefas-do-lar/\">2018 Latin American Robotics Competition</a>, held at the João Pessoa Convention Center."
+      },
+      "pt": {
+        "title": "Com a Warthog na LARC",
+        "date": "6 a 10 de novembro",
+        "placeLabel": "João Pessoa, Paraíba, Brasil",
+        "body": "Viajei com a Warthog Robotics para disputar a <a href=\"https://jornal.usp.br/universidade/robos-da-usp-sao-carlos-jogam-um-bolao-no-futebol-e-nas-tarefas-do-lar/\">Competição Latino-Americana de Robótica de 2018</a> no Centro de Convenções de João Pessoa."
+      }
+    },
+    {
+      "id": "warthog-robotics",
+      "start": "2017",
+      "city": "sao-carlos",
+      "en": {
+        "title": "Joining Warthog Robotics",
+        "date": "2017–2019",
+        "body": "I joined the Warthog Robotics software team at USP in São Carlos and taught Git and object-oriented programming to new members. In November 2018, I competed with the team at the <a href=\"https://jornal.usp.br/universidade/robos-da-usp-sao-carlos-jogam-um-bolao-no-futebol-e-nas-tarefas-do-lar/\">Latin American Robotics Competition (LARC)</a> in João Pessoa, Paraíba."
+      },
+      "pt": {
+        "title": "Minha entrada na Warthog Robotics",
+        "date": "2017–2019",
+        "body": "Entrei para a equipe de software da Warthog Robotics na USP em São Carlos e ensinei Git e programação orientada a objetos a quem chegava ao grupo. Em novembro de 2018, competi com a equipe na <a href=\"https://jornal.usp.br/universidade/robos-da-usp-sao-carlos-jogam-um-bolao-no-futebol-e-nas-tarefas-do-lar/\">Competição Latino-Americana de Robótica (LARC)</a>, em João Pessoa, na Paraíba."
       }
     },
     {
@@ -581,61 +859,6 @@
         "title": "Com o efestus no TechShift",
         "date": "Na época do efestus",
         "body": "Representei o efestus no TechShift Summit em Chapel Hill, na Carolina do Norte. A aliança surgiu de grupos estudantis da Universidade Stanford e da Universidade Brown que, como nós, queriam usar a computação em projetos sociais. <a href=\"https://www.techshift.org/about\">Conheça a TechShift Alliance</a>."
-      }
-    }
-  ],
-  "groups": [
-    {
-      "id": "leipzig-arrival",
-      "events": [
-        "move-to-leipzig",
-        "ufz-summer-school-2025"
-      ],
-      "photoEvent": "ufz-summer-school-2025",
-      "en": {
-        "title": "Moving to Leipzig",
-        "date": "July 2025",
-        "summary": "I moved to Leipzig on 7 July to start working in person at UFZ. The summer school started that same day, and I joined as both a participant and a lecturer."
-      },
-      "pt": {
-        "title": "Mudança para Leipzig",
-        "date": "Julho de 2025",
-        "summary": "Mudei para Leipzig em 7 de julho para começar o trabalho presencial no UFZ. A escola de verão começou no mesmo dia, e, além de assistir às aulas, também dei palestras."
-      }
-    },
-    {
-      "id": "biodeepfuse-sao-carlos",
-      "events": [
-        "marar-prize",
-        "biodeepfuse-paper"
-      ],
-      "photoEvent": "marar-prize",
-      "en": {
-        "title": "BioDeepFuse in São Carlos",
-        "date": "February–March 2024",
-        "summary": "In February, BioDeepFuse earned me the J. F. Marar Prize for undergraduate research. The following month, our paper on the project appeared in RNA Biology."
-      },
-      "pt": {
-        "title": "BioDeepFuse em São Carlos",
-        "date": "Fevereiro e março de 2024",
-        "summary": "Em fevereiro, recebi o Prêmio J. F. Marar de iniciação científica pelo BioDeepFuse. No mês seguinte, nosso artigo sobre o projeto saiu na RNA Biology."
-      }
-    },
-    {
-      "id": "usp-phd-start",
-      "events": [
-        "phd-at-usp",
-        "nature-communications"
-      ],
-      "en": {
-        "title": "Starting my PhD at USP",
-        "date": "July–August 2024",
-        "summary": "I started my PhD at ICMC-USP in July. In August, work from my earlier internship at the Big Data Biology Lab appeared in Nature Communications."
-      },
-      "pt": {
-        "title": "Início do doutorado na USP",
-        "date": "Julho e agosto de 2024",
-        "summary": "Em julho, comecei o doutorado no ICMC-USP. Em agosto, saiu na Nature Communications um trabalho do meu estágio anterior no Big Data Biology Lab."
       }
     }
   ]

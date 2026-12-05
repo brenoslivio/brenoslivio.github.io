@@ -344,28 +344,6 @@ figcaption {
     .road-controls button { white-space: nowrap; padding-inline: .45rem; }
 }
 
-.road-group { margin: 0; }
-.road-disclosure {
-    display: block;
-    margin-top: .9rem;
-    min-height: 44px;
-    padding: .45rem .75rem;
-    color: var(--accent);
-    border: 1px solid var(--line);
-    border-radius: .45rem;
-    background: #302435;
-}
-.road-disclosure::after { content: '⌄'; display: inline-block; margin-left: .6rem; }
-.road-disclosure[aria-expanded="true"]::after { transform: rotate(180deg); }
-.ready .road-members article {
-    margin-top: 1rem;
-    padding: .25rem 0 .25rem .85rem;
-    border-left: 2px solid var(--line);
-}
-.road-members article[aria-current] { border-left-color: var(--accent); }
-.road-members h3 { font-size: 1.12rem; margin: .25rem 0; }
-.road-members .road-place { margin: .25rem 0; }
-.road-members article p:last-child { margin-top: .35rem; }
 .clock-panel { border-top:1px solid var(--line); padding:.7rem .9rem .1rem; }
 .clock-caption { display:flex; justify-content:space-between; color:var(--muted); font: .77rem/1.45 ui-monospace,monospace; font-variant-numeric:tabular-nums; }
 .road-clock { display:block; width:100%; height:5px; margin-top:.38rem; border:0; border-radius:1rem; overflow:hidden; appearance:none; background:#493b4e; accent-color:#e8a2e9; }
@@ -378,9 +356,11 @@ figcaption {
 .restart-row button {min-height:36px; color:var(--accent); border:1px solid var(--line); background:transparent; border-radius:.4rem; padding:.25rem .7rem}
 .restart-row button:hover,.restart-row button:focus-visible {background:#423048}
 .road-pin[data-city="chapel-hill"] span {left:30%;transform:translateY(6px)}
-.road-pin[data-city="sao-carlos"] span {bottom:auto;top:100%;transform:translate(-50%,-6px)}
+.road-pin[data-city="sao-carlos"] span {left:auto;right:65%;bottom:auto;top:50%;transform:none}
+.road-pin[data-city="sao-paulo"] span {left:65%;bottom:auto;top:75%;transform:none}
 .road-pin[data-city="bsb-host"] span {left:40%;transform:translateY(5px)}
 .road-pin[data-city="bsb-host"]:not(:focus-visible):not(:hover) {width:16px;height:16px}
+.road-pin[data-city="sao-paulo"]:not(:focus-visible):not(:hover),
 .road-pin[data-city="sao-carlos"]:not(:focus-visible):not(:hover) {width:16px;height:16px}
 .road-atlas {touch-action:pan-y;}
 .road-atlas.magnified {touch-action:none;cursor:grab;user-select:none;}
@@ -393,3 +373,38 @@ figcaption {
 #road-tour .road-zoom button:focus-visible {outline-offset:-3px;}
 .road-atlas.magnified button.road-pin {min-width:32px;min-height:32px;}
 .road-pin[data-city="shanghai"] span {bottom:auto;top:100%;transform:translate(-50%,-6px);}
+
+.road-explore {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: .55rem .9rem;
+    color: var(--accent);
+    border: 0;
+    background: transparent;
+}
+.road-explore::after {
+    content: '';
+    width: .45rem;
+    height: .45rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    margin-right: .2rem;
+}
+.road-explore[aria-expanded="true"]::after { transform: rotate(225deg); }
+.road-explore:hover { background: #302435; }
+#road-tour .road-explore:focus-visible { outline-offset: -3px; }
+@media (max-width: 370px) {
+    .road-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+    .road-controls .road-older, .road-controls .road-newer {
+        white-space: normal;
+        text-wrap: balance;
+        line-height: 1.15;
+    }
+}

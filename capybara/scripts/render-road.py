@@ -36,27 +36,6 @@ def render_card(event, places, lang):
 </article>'''
 
 
-def render_group(group, places, by_id, lang):
-    members = group["events"]
-    city = by_id[members[0]]["city"]
-    place = ", ".join(places[city][lang])
-    if all(by_id[slug].get("based") for slug in members):
-        place = ("Based in " if lang == "en" else "Minha base em ") + place
-    content = group[lang]
-    slug = escape(group["id"])
-    count = len(members)
-    label = f"See {count} events" if lang == "en" else f"Ver {count} eventos"
-    return f'''<section class="road-group" id="{slug}" data-city="{escape(city)}" hidden
-    data-events="{escape(' '.join(members))}" data-photo="{escape(group.get('photoEvent', ''))}">
-  <p class="road-date">{escape(content["date"])}</p>
-  <h3>{escape(content["title"])}</h3>
-  <p class="road-place">{escape(place)}</p>
-  <p>{escape(content["summary"])}</p>
-  <button type="button" class="road-disclosure" aria-controls="{slug}-events" aria-expanded="false" data-label="{label}">{label}</button>
-  <div id="{slug}-events" class="road-members" hidden></div>
-</section>'''
-
-
 def render(site):
     data = json.loads(DATA.read_text())
     places = data["places"]
@@ -67,23 +46,6 @@ def render(site):
             events.insert(anchor, event)
     if len({e["id"] for e in events}) != len(events):
         raise ValueError("Duplicate Road event identifier")
-    by_id = {e["id"]: e for e in events}
-    groups = data.get("groups", [])
-    used_ids = set(by_id)
-    grouped = set()
-    for group in groups:
-        members = group["events"]
-        if group["id"] in used_ids or len(members) < 2 or len(set(members)) != len(members):
-            raise ValueError(f'Invalid Road group: {group["id"]}')
-        if grouped.intersection(members) or not set(members) <= by_id.keys():
-            raise ValueError(f'Unknown or repeated group member in {group["id"]}')
-        if len({by_id[m]["city"] for m in members}) != 1:
-            raise ValueError(f'Road group spans multiple cities: {group["id"]}')
-        cover = group.get("photoEvent")
-        if cover and (cover not in members or "photo" not in by_id[cover]):
-            raise ValueError(f'Invalid group photo in {group["id"]}')
-        used_ids.add(group["id"])
-        grouped.update(members)
     for event in events:
         if event.get("from"):
             assert event["from"] in places and event["city"] in places
@@ -92,7 +54,6 @@ def render(site):
     for lang, path in [("en", "road/index.html"), ("pt", "pt-br/ate-aqui/index.html")]:
         en = lang == "en"
         cards = "\n".join(render_card(event, places, lang) for event in events)
-        summaries = "\n".join(render_group(group, places, by_id, lang) for group in groups)
         pins = []
         for slug, place in places.items():
             if not any(e.get("city") == slug for e in events):
@@ -122,23 +83,25 @@ def render(site):
     </div>
     <div class="clock-panel">
       <div class="clock-caption"><span class="clock-position"></span><span class="clock-time"></span></div>
-      <progress class="road-clock" max="5000" value="0" aria-label="{'Tempo até o próximo evento' if not en else 'Time until next event'}"></progress>
+      <progress class="road-clock" max="10000" value="0" aria-label="{'Tempo até o próximo evento' if not en else 'Time until next event'}"></progress>
     </div>
     <div class="road-controls">
-      <button type="button" class="road-newer">‹ {'Newer' if en else 'Mais recente'}</button>
+      <button type="button" class="road-older">‹ {'Older' if en else 'Mais antigo'}</button>
       <button type="button" class="road-play"></button>
-      <button type="button" class="road-older">{'Older' if en else 'Anterior'} ›</button>
+      <button type="button" class="road-newer">{'Newer' if en else 'Mais recente'} ›</button>
     </div>
-    <div class="restart-row"><span>{'Restart from' if en else 'Reiniciar a partir de'}</span>
-      <button type="button" data-start="latest">{'Latest' if en else 'Mais recente'}</button>
-      <button type="button" data-start="oldest">{'Oldest' if en else 'Mais antigo'}</button>
+    <button type="button" class="road-explore" aria-expanded="false" aria-controls="road-options">{'Explore events' if en else 'Explorar eventos'}</button>
+    <div id="road-options" hidden>
+      <div class="restart-row"><span>{'Restart from' if en else 'Reiniciar a partir de'}</span>
+        <button type="button" data-start="latest">{'Latest' if en else 'Mais recente'}</button>
+        <button type="button" data-start="oldest">{'Oldest' if en else 'Mais antigo'}</button>
+      </div>
+      <label class="road-picker">{'Choose an event' if en else 'Escolha um evento'}<select></select></label>
     </div>
-    <label class="road-picker">{'Choose an event' if en else 'Escolha um evento'}<select></select></label>
     <div class="road-visits" hidden></div>
     <span class="road-announcement" role="status"></span>
   </div>
-  <div class="road-cards">{cards}
-{summaries}</div>
+  <div class="road-cards">{cards}</div>
 </div>'''
         page = site / path
         source = page.read_text()

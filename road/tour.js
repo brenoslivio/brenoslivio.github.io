@@ -1,23 +1,8 @@
 (() => {
     const tour = document.querySelector('#road-tour');
     if (!tour) return;
-    const entries = Array.from(tour.querySelectorAll('.road-cards article'));
-    if (!entries.length) return;
-    const byId = new Map(entries.map(entry => [entry.id, entry]));
-    for (const group of tour.querySelectorAll('.road-group')) {
-        const members = group.querySelector('.road-members');
-        for (const id of group.dataset.events.split(' ')) {
-            const entry = byId.get(id);
-            entry.tabIndex = -1;
-            members.append(entry);
-        }
-        const cover = byId.get(group.dataset.photo)?.querySelector('img');
-        if (cover) group.append(cover);
-    }
-    const stopFor = entry => entry.closest('.road-group') || entry;
-    // Entries arrive newest first, so each group takes its newest member's position.
-    const stops = [...new Set(entries.map(stopFor))];
-
+    const stops = Array.from(tour.querySelectorAll('.road-cards article'));
+    if (!stops.length) return;
     const pt = document.documentElement.lang === 'pt-BR';
     const tools = tour.querySelector('.road-tools');
     const atlas = tour.querySelector('.road-atlas');
@@ -27,6 +12,8 @@
     const regionButton = atlas.querySelector('.road-region');
     const visits = tour.querySelector('.road-visits');
     const select = tour.querySelector('select');
+    const explore = tour.querySelector('.road-explore');
+    const options = tour.querySelector('#road-options');
     const play = tour.querySelector('.road-play');
     const newer = tour.querySelector('.road-newer');
     const older = tour.querySelector('.road-older');
@@ -34,15 +21,20 @@
     const languages = document.querySelectorAll('.language-switch a');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const query = new URLSearchParams(location.search);
-    const sharedEntry = byId.get(query.get('event'));
-    const initial = sharedEntry ? stops.indexOf(stopFor(sharedEntry)) :
-        stops.findIndex(stop => stop.id === query.get('stop'));
-    let selectedEntry = null;
+    // Keep links to the three former group summaries working.
+    const legacyStops = new Map([
+        ['leipzig-arrival', 'move-to-leipzig'],
+        ['biodeepfuse-sao-carlos', 'marar-prize'],
+        ['usp-phd-start', 'phd-at-usp']
+    ]);
+    const linkedStop = query.get('stop');
+    const linkedEvent = query.get('event') || legacyStops.get(linkedStop) || linkedStop;
+    const initial = stops.findIndex(stop => stop.id === linkedEvent);
     let current = Math.max(0, initial);
     let started = initial >= 0;
     let playing = false;
-    const duration = 5000;
     const clock = tour.querySelector('.road-clock');
+    const duration = clock.max;
     const clockText = tour.querySelector('.clock-time');
     const positionText = tour.querySelector('.clock-position');
     let direction = query.get('order') === 'oldest' ? -1 : 1;
@@ -55,7 +47,7 @@
     let animation;
     let region;
     let expandedCity;
-    let visible = false;
+    let atlasInView = false;
     let motion;
     let shownFrame;
     let zoomLevel = 1;
@@ -75,11 +67,8 @@
     const title = card => card.querySelector('h3').textContent;
     const date = card => card.querySelector('.road-date').textContent;
     const pinFor = city => pins.find(pin => pin.dataset.city === city);
-    const overview = new Option('', '');
-    overview.hidden = overview.disabled = true;
-    select.append(overview);
     let group;
-    for (const card of entries) {
+    for (const card of stops) {
         if (group?.label !== card.dataset.year) {
             group = document.createElement('optgroup');
             group.label = card.dataset.year;
@@ -308,36 +297,36 @@
         visits.replaceChildren();
     }
 
-    function syncSelection() {
-        const stop = stops[current];
-        overview.textContent = title(stop);
-        select.value = selectedEntry?.id || '';
+    function syncSelection(stop) {
+        select.value = stop.id;
         for (const link of languages) {
             const url = new URL(link.href);
-            for (const key of ['event', 'stop', 'details']) url.searchParams.delete(key);
             url.searchParams.set('order', direction === 1 ? 'latest' : 'oldest');
-            if (selectedEntry) url.searchParams.set('event', selectedEntry.id);
-            else {
-                url.searchParams.set('stop', stop.id);
-                if (!stop.querySelector('.road-members').hidden) url.searchParams.set('details', '1');
-            }
+            url.searchParams.set('event', stop.id);
             link.href = url.href;
         }
     }
 
-    function setDetails(stop, open) {
-        const button = stop.querySelector('.road-disclosure');
-        const members = stop.querySelector('.road-members');
-        members.hidden = !open;
-        button.setAttribute('aria-expanded', String(open));
-        button.textContent = open ? (pt ? 'Ocultar eventos' : 'Hide events') : button.dataset.label;
-        for (const entry of members.children) {
-            if (entry === selectedEntry && open) entry.setAttribute('aria-current', 'true');
-            else entry.removeAttribute('aria-current');
-        }
+    function closeOptions() {
+        if (options.hidden) return;
+        if (options.contains(document.activeElement)) explore.focus({preventScroll: true});
+        options.hidden = true;
+        explore.setAttribute('aria-expanded', 'false');
     }
 
-    function showCard(index, announce = false, entry = null, expanded = false) {
+    explore.addEventListener('click', () => {
+        if (options.hidden) {
+            reading();
+            closeCity();
+            options.hidden = false;
+            explore.setAttribute('aria-expanded', 'true');
+        } else {
+            closeOptions();
+        }
+    });
+
+    function showCard(index, announce = false) {
+        closeOptions();
         const previousCity = stops[current].dataset.city;
         current = index;
         elapsed = 0;
@@ -345,40 +334,17 @@
         paintClock(0);
         const stop = stops[index];
         for (const item of stops) item.hidden = item !== stop;
-        const grouped = stop.classList.contains('road-group');
-        selectedEntry = grouped ? entry : stop;
-        if (grouped) setDetails(stop, !!entry || expanded);
-        syncSelection();
+        syncSelection(stop);
         const pin = pinFor(stop.dataset.city);
         drawMap(stop.dataset.from ? 'world' : pin?.dataset.region || region || 'world', previousCity);
         closeCity();
         updateControls();
-        const active = selectedEntry || stop;
-        if (announce) status.textContent = title(active) + ', ' + date(active);
+        if (announce) status.textContent = title(stop) + ', ' + date(stop);
     }
 
-    function choose(index, entry = null) {
+    function choose(index) {
         reading();
-        showCard(index, true, entry);
-    }
-
-    function revealEntry(entry) {
-        const stop = stopFor(entry);
-        choose(stops.indexOf(stop), entry);
-        if (stop !== entry) {
-            entry.focus({preventScroll: true});
-            entry.scrollIntoView({block: 'nearest'});
-        }
-    }
-
-    for (const button of tour.querySelectorAll('.road-disclosure')) {
-        button.addEventListener('click', () => {
-            reading();
-            selectedEntry = null;
-            const open = button.getAttribute('aria-expanded') !== 'true';
-            setDetails(stops[current], open);
-            syncSelection();
-        });
+        showCard(index, true);
     }
 
     function paintClock(ms) {
@@ -409,6 +375,7 @@
 
     function run() {
         if (playing) return;
+        closeOptions();
         if (current === last()) showCard(first());
         started = playing = true;
         since = performance.now() - elapsed;
@@ -424,6 +391,7 @@
             pause();
             direction = button.dataset.start === 'oldest' ? -1 : 1;
             showCard(first(), true);
+            play.focus({preventScroll: true});
             run();
         });
     }
@@ -432,10 +400,10 @@
         pin.addEventListener('click', () => {
             const city = pin.dataset.city;
             if (expandedCity === city) { closeCity(); return; }
-            const events = entries.filter(entry => entry.dataset.city === city);
-            const active = selectedEntry?.dataset.city === city ? selectedEntry : events[0];
-            if (events.length === 1) { revealEntry(active); return; }
-            choose(stops.indexOf(stopFor(active)));
+            const events = stops.filter(entry => entry.dataset.city === city);
+            const active = stops[current].dataset.city === city ? stops[current] : events[0];
+            choose(stops.indexOf(active));
+            if (events.length === 1) return;
             expandedCity = city;
             const heading = document.createElement('p');
             heading.textContent = pin.textContent.trim();
@@ -446,8 +414,8 @@
                 button.textContent = date(entry) + ' — ' + title(entry);
                 if (entry === active) button.setAttribute('aria-current', 'step');
                 button.addEventListener('click', () => {
-                    revealEntry(entry);
-                    if (stopFor(entry) === entry) pin.focus({preventScroll: true});
+                    choose(stops.indexOf(entry));
+                    pin.focus({preventScroll: true});
                 });
                 visits.append(button);
             }
@@ -465,7 +433,13 @@
     newer.addEventListener('click', () => choose(current - 1));
     older.addEventListener('click', () => choose(current + 1));
     play.addEventListener('click', () => playing ? pause() : run());
-    select.addEventListener('change', () => revealEntry(byId.get(select.value)));
+    select.addEventListener('change', () => {
+        choose(select.selectedIndex);
+        const card = stops[current];
+        card.tabIndex = -1;
+        card.focus({preventScroll: true});
+        card.scrollIntoView({block: 'nearest'});
+    });
     function reading() { started = true; pause(); }
     select.addEventListener('focus', reading);
     select.addEventListener('pointerdown', reading);
@@ -474,20 +448,19 @@
     stories.addEventListener('click', reading);
     for (const pin of pins) pin.addEventListener('focus', reading);
     function checkVisibility() {
-        if (!visible || document.hidden) pause();
-        else if (!started && !reduced.matches) run();
+        if (document.hidden) pause();
+        else if (atlasInView && !started && !reduced.matches) run();
     }
     document.addEventListener('visibilitychange', checkVisibility);
     reduced.addEventListener('change', () => {
         if (reduced.matches) { pause(); drawMap(region); }
     });
 
-    showCard(current, false, sharedEntry, initial >= 0 && query.get('details') === '1');
+    showCard(current);
     tools.hidden = false;
     tour.classList.add('ready');
-    if (sharedEntry && stopFor(sharedEntry) !== sharedEntry) sharedEntry.scrollIntoView({block: 'nearest'});
     const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.intersectionRatio >= .5;
+        atlasInView = entry.intersectionRatio >= .5;
         checkVisibility();
     }, {threshold: [0, .5]});
     observer.observe(atlas);
