@@ -770,12 +770,12 @@
       "en": {
         "title": "Joining Warthog Robotics",
         "date": "2017–2019",
-        "body": "I joined the Warthog Robotics software team at USP in São Carlos and taught Git and object-oriented programming to new members. In November 2018, I competed with the team at the <a href=\"https://jornal.usp.br/universidade/robos-da-usp-sao-carlos-jogam-um-bolao-no-futebol-e-nas-tarefas-do-lar/\">Latin American Robotics Competition (LARC)</a> in João Pessoa, Paraíba."
+        "body": "I joined the Warthog Robotics software team at USP in São Carlos and taught Git and object-oriented programming to new members."
       },
       "pt": {
         "title": "Minha entrada na Warthog Robotics",
         "date": "2017–2019",
-        "body": "Entrei para a equipe de software da Warthog Robotics na USP em São Carlos e ensinei Git e programação orientada a objetos a quem chegava ao grupo. Em novembro de 2018, competi com a equipe na <a href=\"https://jornal.usp.br/universidade/robos-da-usp-sao-carlos-jogam-um-bolao-no-futebol-e-nas-tarefas-do-lar/\">Competição Latino-Americana de Robótica (LARC)</a>, em João Pessoa, na Paraíba."
+        "body": "Entrei para a equipe de software da Warthog Robotics na USP em São Carlos e ensinei Git e programação orientada a objetos a quem chegava ao grupo."
       }
     },
     {
@@ -785,12 +785,12 @@
       "en": {
         "title": "How efestus began",
         "date": "2018",
-        "body": "While studying Computer Engineering in São Carlos, I got involved in social projects. I wanted to bring that work into computing, so I co-founded efestus, a student group exploring how technology could serve our community."
+        "body": "I co-founded <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">efestus</a>, a student outreach group at USP in São Carlos. We wanted a place to discuss who benefits from the technology we build, who it might leave out, and how to bring computing education to people outside the university."
       },
       "pt": {
         "title": "Como nasceu o efestus",
         "date": "2018",
-        "body": "Enquanto cursava Engenharia de Computação em São Carlos, comecei a participar de projetos sociais. Quis levar esse trabalho para a computação e, com outros estudantes, fundei o efestus para pensar em como a tecnologia poderia ajudar a nossa comunidade."
+        "body": "Ajudei a fundar o <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">efestus</a>, um grupo de extensão da USP em São Carlos. Queríamos um espaço para discutir quem se beneficia da tecnologia que criamos, quem pode ficar de fora e como levar o ensino de computação para além da universidade."
       }
     },
     {
@@ -801,12 +801,21 @@
       "en": {
         "title": "Taking efestus to TechShift",
         "date": "Early 2019",
-        "body": "I represented efestus at the TechShift Summit in Chapel Hill, North Carolina. The alliance grew out of student groups at Stanford University and Brown University who shared our interest in computing for social good. <a href=\"https://www.techshift.org/about\">About the TechShift Alliance</a>."
+        "body": "I represented efestus at the TechShift Summit in Chapel Hill, North Carolina. The alliance grew out of student groups at Stanford University and Brown University who shared our interest in computing for social good. <a href=\"https://www.techshift.org/about\">About the TechShift Alliance</a>.",
+        "alt": "TechShift participants sit in small groups during a discussion in Chapel Hill.",
+        "photoTitle": "TechShift Summit in Chapel Hill, early 2019"
       },
       "pt": {
         "title": "Com o efestus no TechShift",
         "date": "Início de 2019",
-        "body": "Representei o efestus no TechShift Summit em Chapel Hill, na Carolina do Norte. A aliança surgiu de grupos estudantis da Universidade Stanford e da Universidade Brown que, como nós, queriam usar a computação em projetos sociais. <a href=\"https://www.techshift.org/about\">Conheça a TechShift Alliance</a>."
+        "body": "Representei o efestus no TechShift Summit em Chapel Hill, na Carolina do Norte. A aliança surgiu de grupos estudantis da Universidade Stanford e da Universidade Brown que, como nós, queriam usar a computação em projetos sociais. <a href=\"https://www.techshift.org/about\">Conheça a TechShift Alliance</a>.",
+        "alt": "Participantes do TechShift conversam em pequenos grupos em Chapel Hill.",
+        "photoTitle": "TechShift Summit em Chapel Hill, início de 2019"
+      },
+      "photo": {
+        "src": "/events/photos/2019/techshift-chapel-hill.jpg",
+        "width": 1280,
+        "height": 853
       }
     }
   ]
