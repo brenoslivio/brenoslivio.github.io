@@ -966,7 +966,7 @@
       "en": {
         "title": "Teaching Git with efestus",
         "date": "18 May",
-        "body": "I taught a three-hour Git class with efestus. Over the years, we also gave talks and brought people together to discuss how computing affects society. We even created a podcast with <a href=\"https://tecs.ime.usp.br/quem-somos/\">Tecs</a>, a student group at USP in São Paulo that shared our interest in the social impact of computing.",
+        "body": "I taught a three-hour Git class with efestus. Over the years, we also gave talks and brought people together to discuss how computing affects society. We even created a podcast with Tecs, a student group at USP in São Paulo that shared our interest in the social impact of computing.",
         "alt": "A presenter points to the output of a Git command on a classroom projector screen.",
         "photoTitle": "Demonstrating Git",
         "photoCaption": "Showing the class how to list branches in Git."
@@ -974,7 +974,7 @@
       "pt": {
         "title": "Ensinando Git com o efestus",
         "date": "18 de maio",
-        "body": "Dei uma aula de três horas sobre Git com o efestus. Ao longo dos anos, também demos palestras e reunimos pessoas para conversar sobre o impacto da computação na sociedade. Chegamos até a criar um podcast com o <a href=\"https://tecs.ime.usp.br/quem-somos/\">Tecs</a>, um grupo de estudantes da USP em São Paulo que compartilhava desse interesse.",
+        "body": "Dei uma aula de três horas sobre Git com o efestus. Ao longo dos anos, também demos palestras e reunimos pessoas para conversar sobre o impacto da computação na sociedade. Chegamos até a criar um podcast com o Tecs, um grupo de estudantes da USP em São Paulo que compartilhava desse interesse.",
         "alt": "Um instrutor aponta para o resultado de um comando do Git projetado na sala de aula.",
         "photoTitle": "Demonstração de Git",
         "photoCaption": "Mostrando à turma como listar as branches no Git."
