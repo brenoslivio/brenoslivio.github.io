@@ -90,16 +90,6 @@ nav .language-switch a {
     mask-image: url("/imgs/language-pt-br.svg");
 }
 
-nav .language-switch a::after {
-    content: "";
-    position: absolute;
-    left: .3rem;
-    bottom: calc(50% - .85rem);
-    width: 0;
-    height: 2px;
-    background: #de0be6;
-}
-
 nav .language-switch a[aria-current] {
     color: #eaabec;
 }
@@ -107,10 +97,6 @@ nav .language-switch a[aria-current] {
 nav .social-links a:hover,
 nav .language-switch a:hover {
     color: #de0be6;
-}
-
-nav .language-switch a[aria-current]::after {
-    width: calc(100% - .6rem);
 }
 
 .language-switch a:focus-visible {

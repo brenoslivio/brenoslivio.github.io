@@ -277,22 +277,6 @@
       }
     },
     {
-      "id": "brazil-before-isme20",
-      "after": "ufz-summer-school-2026",
-      "city": "sao-carlos",
-      "from": "leipzig",
-      "en": {
-        "title": "Back in Brazil before ISME20",
-        "date": "August 2026",
-        "body": "After teaching at the UFZ summer school in Leipzig, I spent time back in São Carlos before travelling to Auckland for ISME20."
-      },
-      "pt": {
-        "title": "De volta ao Brasil antes do ISME20",
-        "date": "Agosto de 2026",
-        "body": "Depois de dar aulas na escola de verão do UFZ, em Leipzig, voltei a São Carlos. De lá, segui para Auckland para participar do ISME20."
-      }
-    },
-    {
       "id": "ufz-summer-school-2026",
       "start": "2026-07-13",
       "city": "leipzig",
@@ -367,22 +351,6 @@
         "height": 244,
         "enlarge": true,
         "sourceUrl": "https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/"
-      }
-    },
-    {
-      "id": "return-to-brazil",
-      "start": "2026-06-30",
-      "city": "sao-carlos",
-      "from": "leipzig",
-      "en": {
-        "title": "Back in Brazil",
-        "date": "30 June",
-        "body": "Completed my one-year contract at the <a href=\"https://www.ufz.de/\">Helmholtz Centre for Environmental Research (UFZ)</a> and returned to Brazil."
-      },
-      "pt": {
-        "title": "De volta ao Brasil",
-        "date": "30 de junho",
-        "body": "Concluí meu contrato de um ano no <a href=\"https://www.ufz.de/\">Centro Helmholtz de Pesquisa Ambiental (UFZ)</a> e voltei ao Brasil."
       }
     },
     {
@@ -533,14 +501,14 @@
       "en": {
         "title": "Moving to Leipzig",
         "date": "7 July",
-        "body": "My in-person contract with UFZ started and I moved to Leipzig.",
+        "body": "On 7 July 2025, I moved to Leipzig to work at the <a href=\"https://www.ufz.de/\">Helmholtz Centre for Environmental Research (UFZ)</a>. My contract ran through 30 June 2026.",
         "alt": "Selfie by the reflecting pool, with Leipzig’s stone monument visible behind me.",
         "photoCaption": "In Leipzig, with the Monument to the Battle of the Nations (Völkerschlachtdenkmal) behind me."
       },
       "pt": {
         "title": "Mudança para Leipzig",
         "date": "7 de julho",
-        "body": "Comecei meu contrato presencial no UFZ e me mudei para Leipzig.",
+        "body": "Em 7 de julho de 2025, mudei para Leipzig para trabalhar no <a href=\"https://www.ufz.de/\">Centro Helmholtz de Pesquisa Ambiental (UFZ)</a>. Meu contrato foi até 30 de junho de 2026.",
         "alt": "Selfie junto ao espelho d’água, com o monumento de pedra ao fundo.",
         "photoCaption": "Em Leipzig, com o Monumento à Batalha das Nações (Völkerschlachtdenkmal) ao fundo."
       },
@@ -603,22 +571,6 @@
       }
     },
     {
-      "id": "brazil-between-helmholtz-and-bageco",
-      "after": "helmholtz-ai",
-      "city": "sao-carlos",
-      "from": "rheinstetten",
-      "en": {
-        "title": "Home between Helmholtz AI and BAGECO",
-        "date": "June 2025",
-        "body": "After my talk at Helmholtz AI, I returned to São Carlos. Later that month I travelled from Brazil to Graz to teach at the BAGECO metagenomics workshop."
-      },
-      "pt": {
-        "title": "Em casa entre o Helmholtz AI e o BAGECO",
-        "date": "Junho de 2025",
-        "body": "Depois da minha apresentação no Helmholtz AI, voltei a São Carlos. Ainda naquele mês, saí do Brasil rumo a Graz para dar aula na oficina de metagenômica do BAGECO."
-      }
-    },
-    {
       "id": "helmholtz-ai",
       "start": "2025-06-05",
       "city": "rheinstetten",
@@ -642,22 +594,6 @@
         "height": 990,
         "enlarge": true,
         "sourceUrl": "https://www.helmholtz.de/assets/ai/Conference_programme_HAICON25.pdf#page=12"
-      }
-    },
-    {
-      "id": "phd-in-brazil-after-dubai",
-      "start": "2025",
-      "city": "sao-carlos",
-      "from": "dubai",
-      "en": {
-        "title": "Back in Brazil for my PhD",
-        "date": "Before June 2025",
-        "body": "After presenting BioAutoML in Dubai, I returned to São Carlos. At ICMC-USP, I continued my doctoral research on how protein language models can help identify the functions of microbial proteins."
-      },
-      "pt": {
-        "title": "De volta ao Brasil para o doutorado",
-        "date": "Antes de junho de 2025",
-        "body": "Depois de apresentar o BioAutoML em Dubai, voltei a São Carlos. No ICMC-USP, continuei minha pesquisa de doutorado sobre como usar modelos de linguagem de proteínas para identificar a função de proteínas microbianas."
       }
     },
     {
@@ -753,6 +689,32 @@
       }
     },
     {
+      "id": "fapesp-technical-training-scholarship",
+      "start": "2024-04-01",
+      "city": "sao-carlos",
+      "en": {
+        "title": "FAPESP technical training scholarship",
+        "date": "1 April",
+        "body": "With support from FAPESP, I worked on making machine learning tools more accessible to life scientists and using language models to annotate protein families.",
+        "alt": "English FAPESP record for grant 24/03304-5, listing Breno Livio Silva de Almeida as the grantee.",
+        "photoCaption": "My technical training scholarship in the FAPESP Virtual Library."
+      },
+      "pt": {
+        "title": "Bolsa de treinamento técnico da FAPESP",
+        "date": "1º de abril",
+        "body": "Com apoio da FAPESP, trabalhei para tornar as ferramentas de aprendizado de máquina mais acessíveis a pesquisadores das ciências da vida e para aplicar modelos de linguagem à anotação de famílias de proteínas.",
+        "alt": "Registro em inglês da bolsa 24/03304-5 na FAPESP, com Breno Livio Silva de Almeida como bolsista.",
+        "photoCaption": "Minha bolsa de treinamento técnico na Biblioteca Virtual da FAPESP."
+      },
+      "photo": {
+        "src": "/events/photos/2024/fapesp-technical-training.webp",
+        "width": 1202,
+        "height": 429,
+        "enlarge": true,
+        "sourceUrl": "https://bv.fapesp.br/en/bolsas/216410/democratization-of-machine-learning-in-life-sciences-and-annotation-of-protein-families/"
+      }
+    },
+    {
       "id": "biodeepfuse-paper",
       "start": "2024-03-23",
       "city": "sao-carlos",
@@ -843,6 +805,32 @@
         "src": "/events/photos/2024/prize.jpg",
         "width": "1280",
         "height": "960"
+      }
+    },
+    {
+      "id": "fapesp-multiomics-scholarship",
+      "start": "2023-04-01",
+      "city": "sao-carlos",
+      "en": {
+        "title": "My second FAPESP undergraduate research scholarship",
+        "date": "1 April",
+        "body": "With my second FAPESP scholarship, I explored how machine learning could bring together different kinds of omics data to study microbial communities.",
+        "alt": "English FAPESP record for grant 23/00264-0, listing Breno Livio Silva de Almeida as the grantee.",
+        "photoCaption": "My second undergraduate research scholarship in the FAPESP Virtual Library."
+      },
+      "pt": {
+        "title": "Minha segunda bolsa de iniciação científica da FAPESP",
+        "date": "1º de abril",
+        "body": "Com minha segunda bolsa da FAPESP, explorei como usar aprendizado de máquina para integrar diferentes tipos de dados ômicos e estudar comunidades microbianas.",
+        "alt": "Registro em inglês da bolsa 23/00264-0 na FAPESP, com Breno Livio Silva de Almeida como bolsista.",
+        "photoCaption": "Minha segunda bolsa de iniciação científica na Biblioteca Virtual da FAPESP."
+      },
+      "photo": {
+        "src": "/events/photos/2023/fapesp-multiomics.webp",
+        "width": 1202,
+        "height": 429,
+        "enlarge": true,
+        "sourceUrl": "https://bv.fapesp.br/en/bolsas/208213/machine-learning-applied-to-multiomics-analysis-for-exploration-of-microbial-communities/"
       }
     },
     {
@@ -1017,14 +1005,14 @@
       "city": "sao-carlos",
       "from": "chapel-hill",
       "en": {
-        "title": "Back in São Carlos with efestus",
+        "title": "Introducing efestus to students at ICMC",
         "date": "3 April",
-        "body": "After Chapel Hill, I was back in Brazil working with efestus. In April our group <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">invited students to meet us at ICMC-USP</a> and talk about how computing could serve people beyond the university."
+        "body": "At ICMC-USP, our group <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">invited students to learn about efestus</a> and talk about how computing could serve people beyond the university."
       },
       "pt": {
-        "title": "De volta a São Carlos com o efestus",
+        "title": "Apresentando o efestus aos estudantes do ICMC",
         "date": "3 de abril",
-        "body": "Depois do encontro em Chapel Hill, voltei ao Brasil e continuei trabalhando com o efestus. Em abril, o grupo <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">convidou estudantes para um encontro no ICMC-USP</a> sobre como a computação poderia beneficiar quem estava fora da universidade."
+        "body": "No ICMC-USP, nosso grupo <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">convidou estudantes para conhecer o efestus</a> e conversar sobre como a computação poderia beneficiar quem estava fora da universidade."
       }
     },
     {
