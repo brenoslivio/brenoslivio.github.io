@@ -1024,22 +1024,6 @@
       }
     },
     {
-      "id": "efestus-after-techshift",
-      "start": "2019-04-03",
-      "city": "sao-carlos",
-      "from": "chapel-hill",
-      "en": {
-        "title": "Introducing efestus to students at ICMC",
-        "date": "3 April",
-        "body": "At ICMC-USP, our group <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">invited students to learn about efestus</a> and talk about how computing could serve people beyond the university."
-      },
-      "pt": {
-        "title": "Apresentando o efestus aos estudantes do ICMC",
-        "date": "3 de abril",
-        "body": "No ICMC-USP, nosso grupo <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">convidou estudantes para conhecer o efestus</a> e conversar sobre como a computação poderia beneficiar quem estava fora da universidade."
-      }
-    },
-    {
       "id": "larc-2018",
       "start": "2018-11-06",
       "city": "joao-pessoa",
