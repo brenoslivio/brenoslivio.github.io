@@ -1000,6 +1000,30 @@
       }
     },
     {
+      "id": "efestus-git-class",
+      "start": "2019-05-18",
+      "city": "sao-carlos",
+      "en": {
+        "title": "Teaching Git with efestus",
+        "date": "18 May",
+        "body": "I taught a three-hour Git class with efestus. Here I’m showing the class how to list branches in a repository.",
+        "alt": "A presenter points to the output of a Git command on a classroom projector screen.",
+        "photoTitle": "Demonstrating Git"
+      },
+      "pt": {
+        "title": "Ensinando Git com o efestus",
+        "date": "18 de maio",
+        "body": "Dei uma aula de três horas sobre Git com o efestus. Na foto, estou mostrando à turma como listar as branches de um repositório.",
+        "alt": "Um instrutor aponta para o resultado de um comando do Git projetado na sala de aula.",
+        "photoTitle": "Demonstração de Git"
+      },
+      "photo": {
+        "src": "/events/photos/2018/efestus-git-workshop.jpg",
+        "width": 1280,
+        "height": 960
+      }
+    },
+    {
       "id": "efestus-after-techshift",
       "start": "2019-04-03",
       "city": "sao-carlos",
@@ -1067,20 +1091,20 @@
         "title": "Computing for social good with efestus",
         "date": "2018",
         "body": "I was already interested in how computer science could serve the public good. That interest led me to co-found <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">efestus</a> with other students at USP in São Carlos. Teaching at Warthog had shown me how much I enjoyed helping people get started. With efestus, we wanted to bring computing education to people outside the university and ask who benefits from the technology we build.",
-        "alt": "A presenter points to the output of a Git command on a classroom projector screen.",
-        "photoTitle": "Demonstrating Git"
+        "alt": "A speaker stands beside a slide about social media bots. Students sit in the foreground, and the orange efestus logo appears on the left.",
+        "photoCaption": "An efestus presentation on how bots can shape perceptions of public support online."
       },
       "pt": {
         "title": "Computação para o bem social com o efestus",
         "date": "2018",
         "body": "Eu já me interessava por como a computação poderia contribuir para o bem comum. Foi isso que me levou a fundar o <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">efestus</a> com outros estudantes da USP em São Carlos. Ensinando na Warthog, descobri o quanto gostava de ajudar quem estava começando. Com o efestus, queríamos levar o ensino de computação para além da universidade e discutir quem se beneficia das tecnologias que criamos.",
-        "alt": "Um instrutor aponta para o resultado de um comando do Git projetado na sala de aula.",
-        "photoTitle": "Demonstração de Git"
+        "alt": "Um palestrante está ao lado de um slide sobre bots nas redes sociais. Há estudantes em primeiro plano e o logotipo laranja do efestus à esquerda.",
+        "photoCaption": "Uma apresentação do efestus sobre como os bots podem influenciar a percepção de apoio popular nas redes sociais."
       },
       "photo": {
-        "src": "/events/photos/2018/efestus-git-workshop.jpg",
-        "width": 1280,
-        "height": 960
+        "src": "/events/photos/2018/efestus-bots-presentation.webp",
+        "width": 2048,
+        "height": 1536
       }
     },
     {
