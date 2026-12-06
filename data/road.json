@@ -228,31 +228,6 @@
       }
     },
     {
-      "id": "siicusp-evaluator",
-      "start": "2026-10",
-      "city": "sao-carlos",
-      "en": {
-        "title": "Returning to SIICUSP as an evaluator",
-        "date": "October 2026",
-        "body": "By October I was back in São Carlos, Brazil. Four years after presenting my own project, I returned to <a href=\"https://www.icmc.usp.br/noticias/7738-icmc-realiza-primeira-etapa-do-34o-simposio-internacional-de-iniciacao-cientifica-e-tecnologica-da-usp\">SIICUSP</a> as an evaluator. This time I reviewed research by undergraduate students.",
-        "alt": "USP confirms that Breno Livio Silva de Almeida served as an evaluator at the 34th SIICUSP in 2026.",
-        "photoCaption": "My evaluator certificate from the University of São Paulo."
-      },
-      "pt": {
-        "title": "De volta ao SIICUSP como avaliador",
-        "date": "Outubro de 2026",
-        "body": "Em outubro, eu já estava de volta a São Carlos. Quatro anos depois de apresentar meu próprio projeto, voltei ao <a href=\"https://www.icmc.usp.br/noticias/7738-icmc-realiza-primeira-etapa-do-34o-simposio-internacional-de-iniciacao-cientifica-e-tecnologica-da-usp\">SIICUSP</a> como avaliador. Dessa vez, avaliei trabalhos de iniciação científica de estudantes de graduação.",
-        "alt": "Declaração da USP que confirma a participação de Breno Livio Silva de Almeida como avaliador no 34º SIICUSP, em 2026.",
-        "photoCaption": "Minha declaração de participação como avaliador, emitida pela USP."
-      },
-      "photo": {
-        "src": "/events/photos/2026/siicusp-evaluator.webp",
-        "width": 1131,
-        "height": 1600,
-        "enlarge": true
-      }
-    },
-    {
       "id": "isme20",
       "start": "2026-08-16",
       "city": "auckland",
@@ -831,21 +806,6 @@
         "height": 429,
         "enlarge": true,
         "sourceUrl": "https://bv.fapesp.br/en/bolsas/208213/machine-learning-applied-to-multiomics-analysis-for-exploration-of-microbial-communities/"
-      }
-    },
-    {
-      "id": "siicusp-2022",
-      "start": "2022-10-26",
-      "city": "sao-carlos",
-      "en": {
-        "title": "Presenting my undergraduate research at SIICUSP",
-        "date": "26 October",
-        "body": "At the <a href=\"https://web.icmc.usp.br/SVAPAC/cpq/SIICUSP/30%20SIICUSP/Apresenta%C3%A7%C3%B5es%20Per%C3%ADodo%20Tarde.pdf\">30th SIICUSP</a>, I presented my undergraduate research on using machine learning to classify bacterial non-coding RNA sequences."
-      },
-      "pt": {
-        "title": "Minha iniciação científica no SIICUSP",
-        "date": "26 de outubro",
-        "body": "No <a href=\"https://web.icmc.usp.br/SVAPAC/cpq/SIICUSP/30%20SIICUSP/Apresenta%C3%A7%C3%B5es%20Per%C3%ADodo%20Tarde.pdf\">30º SIICUSP</a>, apresentei minha pesquisa de iniciação científica sobre o uso de aprendizado de máquina para classificar sequências de RNA não codificante de bactérias."
       }
     },
     {
