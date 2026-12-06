@@ -283,6 +283,10 @@ figcaption {
 .road-cards .road-date { margin: 0; color: var(--muted); font: .84rem/1.5 ui-monospace, monospace; }
 .road-cards .road-place { color: var(--accent); font-size: .93rem; margin: .35rem 0 .9rem; }
 .road-cards img { display: block; width: auto; height: auto; max-width: 100%; max-height: 22rem; border-radius: .45rem; margin-top: 1rem; }
+.road-cards figure { position: static; width: auto; margin: 0; text-align: start; }
+.road-cards figure > a { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
+#google-fellowship img { width: 29rem; max-height: none; }
+.road-cards figcaption { margin-top: .4rem; color: var(--muted); font-size: .85rem; }
 #road-tour.ready { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); background: #221e24; border: 1px solid var(--line); border-radius: .85rem; overflow: hidden; }
 .ready .road-tools { min-width: 0; background: #201b22; }
 .ready .road-cards { padding: clamp(1.1rem, 2.3vw, 2rem); border-left: 1px solid var(--line); }

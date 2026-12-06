@@ -183,12 +183,22 @@
       "en": {
         "title": "Becoming a Carpentries instructor",
         "date": "30 November",
-        "body": "With support from the Helmholtz Information &amp; Data Science Academy, I completed my training and became a certified instructor with <a href=\"https://carpentries.org/community/instructors/\">The Carpentries</a> to teach hands-on computing and data skills."
+        "body": "With support from the Helmholtz Information &amp; Data Science Academy, I completed my training and became a certified instructor with <a href=\"https://carpentries.org/community/instructors/\">The Carpentries</a> to teach hands-on computing and data skills.",
+        "alt": "The Carpentries instructor certificate issued to Breno Livio Silva de Almeida on 30 November 2026.",
+        "photoCaption": "My instructor training certificate from The Carpentries."
       },
       "pt": {
         "title": "Certificação como instrutor da Carpentries",
         "date": "30 de novembro",
-        "body": "Com apoio da Helmholtz Information &amp; Data Science Academy, concluí a formação e me certifiquei como instrutor da <a href=\"https://carpentries.org/community/instructors/\">The Carpentries</a> para ensinar computação e análise de dados na prática."
+        "body": "Com apoio da Helmholtz Information &amp; Data Science Academy, concluí a formação e me certifiquei como instrutor da <a href=\"https://carpentries.org/community/instructors/\">The Carpentries</a> para ensinar computação e análise de dados na prática.",
+        "alt": "Certificado de formação de instrutores da Carpentries emitido em nome de Breno Livio Silva de Almeida em 30 de novembro de 2026.",
+        "photoCaption": "Meu certificado de formação de instrutores da Carpentries."
+      },
+      "photo": {
+        "src": "/events/photos/2026/carpentries-certificate.webp",
+        "width": 1600,
+        "height": 1237,
+        "enlarge": true
       }
     },
     {
@@ -198,12 +208,23 @@
       "en": {
         "title": "Designing bioinformatics lessons",
         "date": "23–26 November",
-        "body": "I attended the online <a href=\"https://www.sib.swiss/training/course/20261123_TTTCH\">ELIXIR–GOBLET Train-the-Trainer course</a>. We explored how people learn, how to plan a bioinformatics lesson, and how to use feedback to improve it. <a href=\"https://drive.proton.me/urls/5YXJS8X5KR#etMhT9fJz5KU\">Certificate of attendance</a>."
+        "body": "I attended the online <a href=\"https://www.sib.swiss/training/course/20261123_TTTCH\">ELIXIR–GOBLET Train-the-Trainer course</a>. We explored how people learn, how to plan a bioinformatics lesson, and how to use feedback to improve it.",
+        "alt": "Certificate confirming Breno Livio Silva de Almeida attended ELIXIR–GOBLET Train-the-Trainer, 23–26 November 2026.",
+        "photoCaption": "My certificate of attendance from the SIB Swiss Institute of Bioinformatics."
       },
       "pt": {
         "title": "Planejando aulas de bioinformática",
         "date": "23 a 26 de novembro",
-        "body": "Participei do <a href=\"https://www.sib.swiss/training/course/20261123_TTTCH\">curso online ELIXIR–GOBLET Train-the-Trainer</a>. Estudamos como as pessoas aprendem, como planejar uma aula de bioinformática e como usar as sugestões dos alunos para melhorá-la. <a href=\"https://drive.proton.me/urls/5YXJS8X5KR#etMhT9fJz5KU\">Certificado de participação</a>."
+        "body": "Participei do <a href=\"https://www.sib.swiss/training/course/20261123_TTTCH\">curso online ELIXIR–GOBLET Train-the-Trainer</a>. Estudamos como as pessoas aprendem, como planejar uma aula de bioinformática e como usar as sugestões dos alunos para melhorá-la.",
+        "alt": "Certificado de participação de Breno Livio Silva de Almeida no curso ELIXIR–GOBLET Train-the-Trainer, de 23 a 26 de novembro de 2026.",
+        "photoCaption": "Meu certificado de participação emitido pelo Instituto Suíço de Bioinformática (SIB)."
+      },
+      "photo": {
+        "src": "/events/photos/2026/elixir-goblet-certificate.webp",
+        "width": 1600,
+        "height": 1132,
+        "enlarge": true,
+        "sourceUrl": "https://drive.proton.me/urls/5YXJS8X5KR#etMhT9fJz5KU"
       }
     },
     {
@@ -213,12 +234,22 @@
       "en": {
         "title": "Returning to SIICUSP as an evaluator",
         "date": "October 2026",
-        "body": "Four years after presenting my own project, I returned to <a href=\"https://www.icmc.usp.br/noticias/7738-icmc-realiza-primeira-etapa-do-34o-simposio-internacional-de-iniciacao-cientifica-e-tecnologica-da-usp\">SIICUSP</a> as an evaluator. This time I reviewed research by undergraduate students."
+        "body": "By October I was back in São Carlos, Brazil. Four years after presenting my own project, I returned to <a href=\"https://www.icmc.usp.br/noticias/7738-icmc-realiza-primeira-etapa-do-34o-simposio-internacional-de-iniciacao-cientifica-e-tecnologica-da-usp\">SIICUSP</a> as an evaluator. This time I reviewed research by undergraduate students.",
+        "alt": "USP confirms that Breno Livio Silva de Almeida served as an evaluator at the 34th SIICUSP in 2026.",
+        "photoCaption": "My evaluator certificate from the University of São Paulo."
       },
       "pt": {
         "title": "De volta ao SIICUSP como avaliador",
         "date": "Outubro de 2026",
-        "body": "Quatro anos depois de apresentar meu próprio projeto, voltei ao <a href=\"https://www.icmc.usp.br/noticias/7738-icmc-realiza-primeira-etapa-do-34o-simposio-internacional-de-iniciacao-cientifica-e-tecnologica-da-usp\">SIICUSP</a> como avaliador. Dessa vez, avaliei trabalhos de iniciação científica de estudantes de graduação."
+        "body": "Em outubro, eu já estava de volta a São Carlos. Quatro anos depois de apresentar meu próprio projeto, voltei ao <a href=\"https://www.icmc.usp.br/noticias/7738-icmc-realiza-primeira-etapa-do-34o-simposio-internacional-de-iniciacao-cientifica-e-tecnologica-da-usp\">SIICUSP</a> como avaliador. Dessa vez, avaliei trabalhos de iniciação científica de estudantes de graduação.",
+        "alt": "Declaração da USP que confirma a participação de Breno Livio Silva de Almeida como avaliador no 34º SIICUSP, em 2026.",
+        "photoCaption": "Minha declaração de participação como avaliador, emitida pela USP."
+      },
+      "photo": {
+        "src": "/events/photos/2026/siicusp-evaluator.webp",
+        "width": 1131,
+        "height": 1600,
+        "enlarge": true
       }
     },
     {
@@ -243,6 +274,22 @@
         "src": "/events/photos/2026/isme20_presentation.png",
         "width": "1280",
         "height": "960"
+      }
+    },
+    {
+      "id": "brazil-before-isme20",
+      "after": "ufz-summer-school-2026",
+      "city": "sao-carlos",
+      "from": "leipzig",
+      "en": {
+        "title": "Back in Brazil before ISME20",
+        "date": "August 2026",
+        "body": "After teaching at the UFZ summer school in Leipzig, I spent time back in São Carlos before travelling to Auckland for ISME20."
+      },
+      "pt": {
+        "title": "De volta ao Brasil antes do ISME20",
+        "date": "Agosto de 2026",
+        "body": "Depois de dar aulas na escola de verão do UFZ, em Leipzig, voltei a São Carlos. De lá, segui para Auckland para participar do ISME20."
       }
     },
     {
@@ -276,12 +323,23 @@
       "en": {
         "title": "Presenting protein language models at VAAM",
         "date": "22–25 March",
-        "body": "I gave a talk in the <a href=\"https://vaam-kongress.de/fileadmin/vaam/2026/docs/2026/VAAM2026_Abstract_booklet.pdf#page=64\">Computational Microbiology session at VAAM</a> in Berlin. I presented our work on using protein language models to identify previously unrecognized protein families in environmental metagenomes."
+        "body": "I gave a talk in the <a href=\"https://vaam-kongress.de/fileadmin/vaam/2026/docs/2026/VAAM2026_Abstract_booklet.pdf#page=64\">Computational Microbiology session at VAAM</a> in Berlin. I presented our work on using protein language models to identify previously unrecognized protein families in environmental metagenomes.",
+        "alt": "Abstract SL-CM-01 lists B. L. Silva de Almeida as the presenting author of a talk on protein language models.",
+        "photoCaption": "My talk in the Computational Microbiology session at VAAM 2026."
       },
       "pt": {
         "title": "Modelos de linguagem de proteínas na VAAM",
         "date": "22 a 25 de março",
-        "body": "Fiz uma apresentação na <a href=\"https://vaam-kongress.de/fileadmin/vaam/2026/docs/2026/VAAM2026_Abstract_booklet.pdf#page=64\">sessão de Microbiologia Computacional da VAAM</a>, em Berlim. Apresentei nosso trabalho sobre o uso de modelos de linguagem de proteínas para identificar famílias de proteínas até então não reconhecidas em metagenomas ambientais."
+        "body": "Fiz uma apresentação na <a href=\"https://vaam-kongress.de/fileadmin/vaam/2026/docs/2026/VAAM2026_Abstract_booklet.pdf#page=64\">sessão de Microbiologia Computacional da VAAM</a>, em Berlim. Apresentei nosso trabalho sobre o uso de modelos de linguagem de proteínas para identificar famílias de proteínas até então não reconhecidas em metagenomas ambientais.",
+        "alt": "O resumo SL-CM-01 identifica B. L. Silva de Almeida como apresentador do trabalho sobre modelos de linguagem de proteínas.",
+        "photoCaption": "Minha apresentação na sessão de Microbiologia Computacional da VAAM 2026."
+      },
+      "photo": {
+        "src": "/events/photos/2026/vaam-programme.webp",
+        "width": 1035,
+        "height": 482,
+        "enlarge": true,
+        "sourceUrl": "https://vaam-kongress.de/fileadmin/vaam/2026/docs/2026/VAAM2026_Abstract_booklet.pdf#page=64"
       }
     },
     {
@@ -292,12 +350,23 @@
       "en": {
         "title": "BioAutoML earns IRCAI’s Outstanding rating",
         "date": "10 February",
-        "body": "IRCAI announced its 2025 Global Top 100. Our team’s <a href=\"https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/\">BioAutoML project</a> earned an Outstanding rating for making machine learning more accessible to life scientists."
+        "body": "IRCAI announced its 2025 Global Top 100. Our team’s <a href=\"https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/\">BioAutoML project</a> earned an Outstanding rating for making machine learning more accessible to life scientists.",
+        "alt": "IRCAI lists BioAutoML under Brazil and Health with an Outstanding rating for 2025.",
+        "photoCaption": "Our team’s BioAutoML entry in IRCAI’s 2025 Global Top 100."
       },
       "pt": {
         "title": "BioAutoML recebe a classificação Outstanding do IRCAI",
         "date": "10 de fevereiro",
-        "body": "O IRCAI anunciou a edição de 2025 do Global Top 100. O <a href=\"https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/\">BioAutoML</a>, projeto da nossa equipe, recebeu a classificação Outstanding por tornar o aprendizado de máquina mais acessível a quem pesquisa nas ciências da vida."
+        "body": "O IRCAI anunciou a edição de 2025 do Global Top 100. O <a href=\"https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/\">BioAutoML</a>, projeto da nossa equipe, recebeu a classificação Outstanding por tornar o aprendizado de máquina mais acessível a quem pesquisa nas ciências da vida.",
+        "alt": "O IRCAI lista o BioAutoML na área de saúde, pelo Brasil, com a classificação Outstanding em 2025.",
+        "photoCaption": "O BioAutoML da nossa equipe no Global Top 100 de 2025 do IRCAI."
+      },
+      "photo": {
+        "src": "/events/photos/2026/ircai-bioautoml.webp",
+        "width": 1140,
+        "height": 244,
+        "enlarge": true,
+        "sourceUrl": "https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/"
       }
     },
     {
@@ -355,12 +424,23 @@
       "en": {
         "title": "Google PhD Fellowship",
         "date": "23 October",
-        "body": "Received the 2025 Google Latin America PhD Fellowship in Health."
+        "body": "Received the 2025 Google Latin America PhD Fellowship in Health.",
+        "alt": "Google Research’s PhD Fellowship recipients page with 2025 selected and Breno Livio Silva de Almeida, University of São Paulo, listed under Health Research.",
+        "photoCaption": "My entry in Google’s 2025 PhD Fellowship recipient list."
       },
       "pt": {
         "title": "Google PhD Fellowship",
         "date": "23 de outubro",
-        "body": "Recebi a Google PhD Fellowship de 2025 para a América Latina na área de saúde."
+        "body": "Recebi a Google PhD Fellowship de 2025 para a América Latina na área de saúde.",
+        "alt": "Página de bolsistas do Google Research com 2025 selecionado e Breno Livio Silva de Almeida, da Universidade de São Paulo, listado em Health Research.",
+        "photoCaption": "Meu nome na lista de bolsistas do Google PhD Fellowship de 2025."
+      },
+      "photo": {
+        "src": "/events/photos/2025/google-fellowship.webp",
+        "width": 1060,
+        "height": 1352,
+        "enlarge": true,
+        "sourceUrl": "https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2025"
       }
     },
     {
@@ -385,12 +465,23 @@
       "en": {
         "title": "Teaching data submission at ISAM",
         "date": "25 September",
-        "body": "I taught at the NFDI4Microbiota workshop during the <a href=\"https://www.ufz.de/isam2025/index.php?en=52051\">13th International Symposium on Anaerobic Microbiology</a> in Leipzig. I showed participants how to submit research data and the metadata describing them to public repositories."
+        "body": "I taught at the NFDI4Microbiota workshop during the <a href=\"https://www.ufz.de/isam2025/index.php?en=52051\">13th International Symposium on Anaerobic Microbiology</a> in Leipzig. I showed participants how to submit research data and the metadata describing them to public repositories.",
+        "alt": "Workshop outline section on submitting data and metadata to public repositories, including ENA, and choosing metadata standards.",
+        "photoCaption": "The data submission section of the ISAM 2025 workshop outline."
       },
       "pt": {
         "title": "Oficina sobre depósito de dados no ISAM",
         "date": "25 de setembro",
-        "body": "Ministrei parte da oficina do NFDI4Microbiota no <a href=\"https://www.ufz.de/isam2025/index.php?en=52051\">13º Simpósio Internacional de Microbiologia Anaeróbia</a>, em Leipzig. Mostrei aos participantes como depositar dados de pesquisa e os metadados que os descrevem em repositórios públicos."
+        "body": "Ministrei parte da oficina do NFDI4Microbiota no <a href=\"https://www.ufz.de/isam2025/index.php?en=52051\">13º Simpósio Internacional de Microbiologia Anaeróbia</a>, em Leipzig. Mostrei aos participantes como depositar dados de pesquisa e os metadados que os descrevem em repositórios públicos.",
+        "alt": "Trecho do roteiro da oficina sobre como depositar dados e metadados em repositórios públicos, como o ENA, e escolher padrões de metadados.",
+        "photoCaption": "A parte do roteiro da oficina do ISAM 2025 sobre depósito de dados."
+      },
+      "photo": {
+        "src": "/events/photos/2025/isam-data-submission.webp",
+        "width": 897,
+        "height": 455,
+        "enlarge": true,
+        "sourceUrl": "https://www.ufz.de/export/data/511/300457_Workshop_Unlocking%20the%20Power%20of%20Omics%20in%20Anaerobic%20Microbiology.pdf#page=2"
       }
     },
     {
@@ -402,19 +493,22 @@
         "alt": "Breno teaching at the 2025 UFZ Summer School in Leipzig",
         "photoTitle": "UFZ Summer School 2025",
         "date": "7–25 July",
-        "body": "Attended the UFZ Summer School - Trends in multi-omics data analysis, also giving lectures."
+        "body": "Attended the UFZ Summer School - Trends in multi-omics data analysis, also giving lectures.",
+        "photoCaption": "My certificate of attendance and participation in the 2025 UFZ Summer School."
       },
       "pt": {
         "title": "Escola de verão do UFZ",
         "alt": "Breno dando aula na escola de verão do UFZ de 2025, em Leipzig",
         "photoTitle": "Escola de verão do UFZ de 2025",
         "date": "7 a 25 de julho",
-        "body": "Participei da escola de verão do UFZ sobre tendências em análise de dados multiômicos, onde também dei aulas."
+        "body": "Participei da escola de verão do UFZ sobre tendências em análise de dados multiômicos, onde também dei aulas.",
+        "photoCaption": "Meu certificado de participação na escola de verão do UFZ de 2025."
       },
       "photo": {
         "src": "/events/photos/2025/summer_school.jpeg",
         "width": "1280",
-        "height": "576"
+        "height": "576",
+        "sourceUrl": "https://drive.proton.me/urls/2DR0TW13D0#i0pmO2VAL82l"
       }
     },
     {
@@ -439,12 +533,21 @@
       "en": {
         "title": "Moving to Leipzig",
         "date": "7 July",
-        "body": "My in-person contract with UFZ started and I moved to Leipzig."
+        "body": "My in-person contract with UFZ started and I moved to Leipzig.",
+        "alt": "Selfie by the reflecting pool, with Leipzig’s stone monument visible behind me.",
+        "photoCaption": "In Leipzig, with the Monument to the Battle of the Nations (Völkerschlachtdenkmal) behind me."
       },
       "pt": {
         "title": "Mudança para Leipzig",
         "date": "7 de julho",
-        "body": "Comecei meu contrato presencial no UFZ e me mudei para Leipzig."
+        "body": "Comecei meu contrato presencial no UFZ e me mudei para Leipzig.",
+        "alt": "Selfie junto ao espelho d’água, com o monumento de pedra ao fundo.",
+        "photoCaption": "Em Leipzig, com o Monumento à Batalha das Nações (Völkerschlachtdenkmal) ao fundo."
+      },
+      "photo": {
+        "src": "/events/photos/2025/leipzig-monument.jpg",
+        "width": 960,
+        "height": 1280
       }
     },
     {
@@ -454,12 +557,23 @@
       "en": {
         "title": "A flash talk at BAGECO",
         "date": "4 July",
-        "body": "My work was also selected as a flash talk at the <a href=\"https://bageco.org/\">BAGECO 2025</a> (Graz, Austria) to be presented this day."
+        "body": "My work was also selected as a flash talk at the <a href=\"https://bageco.org/\">BAGECO 2025</a> (Graz, Austria) to be presented this day.",
+        "alt": "The BAGECO abstract lists B. L. Silva de Almeida first among the authors of flash talk FT043 on protein language models.",
+        "photoCaption": "Our flash-talk abstract (FT043) in the BAGECO 2025 abstract book."
       },
       "pt": {
         "title": "Apresentação relâmpago no BAGECO",
         "date": "4 de julho",
-        "body": "Meu trabalho foi selecionado para uma apresentação relâmpago no <a href=\"https://bageco.org/\">BAGECO 2025</a>, em Graz, na Áustria."
+        "body": "Meu trabalho foi selecionado para uma apresentação relâmpago no <a href=\"https://bageco.org/\">BAGECO 2025</a>, em Graz, na Áustria.",
+        "alt": "O resumo do BAGECO traz B. L. Silva de Almeida como primeiro autor da apresentação relâmpago FT043 sobre modelos de linguagem de proteínas.",
+        "photoCaption": "Nosso resumo da apresentação relâmpago (FT043) no caderno de resumos do BAGECO 2025."
+      },
+      "photo": {
+        "src": "/events/photos/2025/bageco-flash-talk.webp",
+        "width": 1250,
+        "height": 745,
+        "enlarge": true,
+        "sourceUrl": "https://bageco.org/fileadmin/bageco/2025/BAGECO2025_Abstractbooklet.pdf#page=257"
       }
     },
     {
@@ -469,12 +583,39 @@
       "en": {
         "title": "Teaching metagenomics at BAGECO",
         "date": "30 June",
-        "body": "I helped organize and teach the <a href=\"https://bageco.org/fileadmin/bageco/2025/docs/Metagenomics_WS.pdf\">BAGECO metagenomics workshop</a> at Graz University of Technology. We worked through experimental design and used BioAutoML to analyze sequence data."
+        "body": "I helped organize and teach the <a href=\"https://bageco.org/fileadmin/bageco/2025/docs/Metagenomics_WS.pdf\">BAGECO metagenomics workshop</a> at Graz University of Technology. We worked through experimental design and used BioAutoML to analyze sequence data.",
+        "alt": "BAGECO 2025 workshop programme listing Breno Livio Silva de Almeida among the four organisers.",
+        "photoCaption": "Our organising team in the BAGECO metagenomics workshop programme."
       },
       "pt": {
         "title": "Oficina de metagenômica no BAGECO",
         "date": "30 de junho",
-        "body": "Ajudei a organizar e ministrar a <a href=\"https://bageco.org/fileadmin/bageco/2025/docs/Metagenomics_WS.pdf\">oficina de metagenômica do BAGECO</a> na Universidade Técnica de Graz. Trabalhamos com planejamento de experimentos e usamos o BioAutoML para analisar sequências."
+        "body": "Ajudei a organizar e ministrar a <a href=\"https://bageco.org/fileadmin/bageco/2025/docs/Metagenomics_WS.pdf\">oficina de metagenômica do BAGECO</a> na Universidade Técnica de Graz. Trabalhamos com planejamento de experimentos e usamos o BioAutoML para analisar sequências.",
+        "alt": "Programa da oficina do BAGECO 2025 com Breno Livio Silva de Almeida entre os quatro organizadores.",
+        "photoCaption": "Nossa equipe de organização no programa da oficina de metagenômica do BAGECO."
+      },
+      "photo": {
+        "src": "/events/photos/2025/bageco-workshop.webp",
+        "width": 1238,
+        "height": 807,
+        "enlarge": true,
+        "sourceUrl": "https://bageco.org/fileadmin/bageco/2025/docs/Metagenomics_WS.pdf"
+      }
+    },
+    {
+      "id": "brazil-between-helmholtz-and-bageco",
+      "after": "helmholtz-ai",
+      "city": "sao-carlos",
+      "from": "rheinstetten",
+      "en": {
+        "title": "Home between Helmholtz AI and BAGECO",
+        "date": "June 2025",
+        "body": "After my talk at Helmholtz AI, I returned to São Carlos. Later that month I travelled from Brazil to Graz to teach at the BAGECO metagenomics workshop."
+      },
+      "pt": {
+        "title": "Em casa entre o Helmholtz AI e o BAGECO",
+        "date": "Junho de 2025",
+        "body": "Depois da minha apresentação no Helmholtz AI, voltei a São Carlos. Ainda naquele mês, saí do Brasil rumo a Graz para dar aula na oficina de metagenômica do BAGECO."
       }
     },
     {
@@ -484,12 +625,39 @@
       "en": {
         "title": "Protein language models at Helmholtz AI",
         "date": "5 June",
-        "body": "My work on protein language models was chosen for presentation at the <a href=\"https://haicon.cc/\">Helmholtz AI 2025 conference</a> (Rheinstetten, Germany), being presented this day."
+        "body": "I presented our work on using protein language models to identify protein domains and families in environmental metagenomes at the Helmholtz AI Conference in Rheinstetten, Germany.",
+        "alt": "The Thursday schedule lists Breno Livio de Almeida (UFZ) at 09:30 in the Foundation Models II session.",
+        "photoCaption": "My talk in the Helmholtz AI Conference 2025 programme, 5 June."
       },
       "pt": {
         "title": "Modelos de linguagem de proteínas no Helmholtz AI",
         "date": "5 de junho",
-        "body": "Apresentei meu trabalho sobre modelos de linguagem de proteínas na <a href=\"https://haicon.cc/\">conferência Helmholtz AI 2025</a>, em Rheinstetten, na Alemanha."
+        "body": "Apresentei nosso trabalho sobre o uso de modelos de linguagem de proteínas para identificar domínios e famílias de proteínas em metagenomas ambientais na Helmholtz AI Conference, em Rheinstetten, na Alemanha.",
+        "alt": "A programação de quinta-feira traz Breno Livio de Almeida (UFZ) às 9h30 na sessão Foundation Models II.",
+        "photoCaption": "Minha apresentação no programa da Helmholtz AI Conference 2025, em 5 de junho."
+      },
+      "photo": {
+        "src": "/events/photos/2025/helmholtz-ai-programme.webp",
+        "width": 1140,
+        "height": 990,
+        "enlarge": true,
+        "sourceUrl": "https://www.helmholtz.de/assets/ai/Conference_programme_HAICON25.pdf#page=12"
+      }
+    },
+    {
+      "id": "phd-in-brazil-after-dubai",
+      "start": "2025",
+      "city": "sao-carlos",
+      "from": "dubai",
+      "en": {
+        "title": "Back in Brazil for my PhD",
+        "date": "Before June 2025",
+        "body": "After presenting BioAutoML in Dubai, I returned to São Carlos. At ICMC-USP, I continued my doctoral research on how protein language models can help identify the functions of microbial proteins."
+      },
+      "pt": {
+        "title": "De volta ao Brasil para o doutorado",
+        "date": "Antes de junho de 2025",
+        "body": "Depois de apresentar o BioAutoML em Dubai, voltei a São Carlos. No ICMC-USP, continuei minha pesquisa de doutorado sobre como usar modelos de linguagem de proteínas para identificar a função de proteínas microbianas."
       }
     },
     {
@@ -499,12 +667,23 @@
       "en": {
         "title": "FAPESP doctoral scholarship",
         "date": "1 November",
-        "body": "My <a href=\"https://bv.fapesp.br/en/bolsas/221592/\">FAPESP doctoral scholarship</a> began at ICMC-USP. It supports my research on how language models represent proteins and help classify them."
+        "body": "My <a href=\"https://bv.fapesp.br/en/bolsas/221592/\">FAPESP doctoral scholarship</a> began at ICMC-USP. It supports my research on how language models represent proteins and help classify them.",
+        "alt": "English FAPESP record for grant 24/10958-1 on protein language models, naming Breno Livio Silva de Almeida as the doctoral grantee.",
+        "photoCaption": "My doctoral scholarship in the FAPESP Virtual Library."
       },
       "pt": {
         "title": "Bolsa de doutorado da FAPESP",
         "date": "1º de novembro",
-        "body": "Comecei a receber a <a href=\"https://bv.fapesp.br/en/bolsas/221592/\">bolsa de doutorado da FAPESP</a> no ICMC-USP para investigar como modelos de linguagem representam proteínas e ajudam a classificá-las."
+        "body": "Comecei a receber a <a href=\"https://bv.fapesp.br/en/bolsas/221592/\">bolsa de doutorado da FAPESP</a> no ICMC-USP para investigar como modelos de linguagem representam proteínas e ajudam a classificá-las.",
+        "alt": "Registro em inglês da bolsa 24/10958-1 sobre modelos de linguagem de proteínas, com Breno Livio Silva de Almeida como bolsista de doutorado.",
+        "photoCaption": "Minha bolsa de doutorado na Biblioteca Virtual da FAPESP."
+      },
+      "photo": {
+        "src": "/events/photos/2024/fapesp-doctoral.webp",
+        "width": 1202,
+        "height": 429,
+        "enlarge": true,
+        "sourceUrl": "https://bv.fapesp.br/en/bolsas/221592/"
       }
     },
     {
@@ -539,12 +718,23 @@
       "en": {
         "title": "From internship to Nature Communications",
         "date": "31 August",
-        "body": "Co-authored a <a href=\"https://www.nature.com/articles/s41467-024-51894-6\">paper in Nature Communications</a> based on research during my internship at the <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>."
+        "body": "Co-authored a <a href=\"https://www.nature.com/articles/s41467-024-51894-6\">paper in Nature Communications</a> based on research during my internship at the <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>.",
+        "alt": "Nature Communications lists the title and authors of A catalog of small proteins from the global microbiome.",
+        "photoCaption": "Our small-protein catalogue in Nature Communications."
       },
       "pt": {
         "title": "Do estágio à Nature Communications",
         "date": "31 de agosto",
-        "body": "Saiu nosso <a href=\"https://www.nature.com/articles/s41467-024-51894-6\">artigo na Nature Communications</a>, fruto de uma pesquisa da qual participei durante meu estágio no <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>."
+        "body": "Saiu nosso <a href=\"https://www.nature.com/articles/s41467-024-51894-6\">artigo na Nature Communications</a>, fruto de uma pesquisa da qual participei durante meu estágio no <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>.",
+        "alt": "Página da Nature Communications com o título e os autores de A catalog of small proteins from the global microbiome.",
+        "photoCaption": "Nosso catálogo de pequenas proteínas na Nature Communications."
+      },
+      "photo": {
+        "src": "/events/photos/2024/small-proteins-paper.webp",
+        "width": 1120,
+        "height": 394,
+        "enlarge": true,
+        "sourceUrl": "https://www.nature.com/articles/s41467-024-51894-6"
       }
     },
     {
@@ -570,12 +760,23 @@
       "en": {
         "title": "BioDeepFuse in RNA Biology",
         "date": "23 March",
-        "body": "<a href=\"https://www.tandfonline.com/doi/full/10.1080/15476286.2024.2329451\">BioDeepFuse was published in the RNA Biology journal.</a>"
+        "body": "<a href=\"https://www.tandfonline.com/doi/full/10.1080/15476286.2024.2329451\">BioDeepFuse was published in the RNA Biology journal.</a>",
+        "alt": "RNA Biology article header with the BioDeepFuse title and the authors, beginning with Anderson P. Avila Santos and Breno L. S. de Almeida.",
+        "photoCaption": "Our BioDeepFuse paper in RNA Biology."
       },
       "pt": {
         "title": "BioDeepFuse na RNA Biology",
         "date": "23 de março",
-        "body": "<a href=\"https://www.tandfonline.com/doi/full/10.1080/15476286.2024.2329451\">Nosso artigo sobre o BioDeepFuse foi publicado na revista RNA Biology.</a>"
+        "body": "<a href=\"https://www.tandfonline.com/doi/full/10.1080/15476286.2024.2329451\">Nosso artigo sobre o BioDeepFuse foi publicado na revista RNA Biology.</a>",
+        "alt": "Cabeçalho do artigo sobre o BioDeepFuse na RNA Biology, com o título e a lista de autores iniciada por Anderson P. Avila Santos e Breno L. S. de Almeida.",
+        "photoCaption": "Nosso artigo sobre o BioDeepFuse na RNA Biology."
+      },
+      "photo": {
+        "src": "/events/photos/2024/biodeepfuse-paper.webp",
+        "width": 1250,
+        "height": 316,
+        "enlarge": true,
+        "sourceUrl": "https://doi.org/10.1080/15476286.2024.2329451"
       }
     },
     {
@@ -585,12 +786,23 @@
       "en": {
         "title": "Bioinformatics Summer Course in São Paulo",
         "date": "29 January–3 February",
-        "body": "I attended the <a href=\"https://drive.proton.me/urls/3Q8P53S39C#gKAaMUKZOLDK\">15th USP Summer Course in Bioinformatics</a> at the USP School of Medicine in São Paulo. The course explored how researchers use computational methods to study biological data."
+        "body": "I attended the <a href=\"https://drive.proton.me/urls/3Q8P53S39C#gKAaMUKZOLDK\">15th USP Summer Course in Bioinformatics</a> at the USP School of Medicine in São Paulo. The course explored how researchers use computational methods to study biological data.",
+        "alt": "Certificate for Breno Lívio Silva de Almeida’s 24 hours at the XV USP Summer Course in Bioinformatics.",
+        "photoCaption": "My certificate from the 2024 USP Summer Course in Bioinformatics."
       },
       "pt": {
         "title": "Curso de Verão em Bioinformática em São Paulo",
         "date": "29 de janeiro a 3 de fevereiro",
-        "body": "Participei do <a href=\"https://drive.proton.me/urls/3Q8P53S39C#gKAaMUKZOLDK\">XV Curso de Verão em Bioinformática da USP</a>, na Faculdade de Medicina da USP, em São Paulo. O curso abordou o uso de métodos computacionais para estudar dados biológicos."
+        "body": "Participei do <a href=\"https://drive.proton.me/urls/3Q8P53S39C#gKAaMUKZOLDK\">XV Curso de Verão em Bioinformática da USP</a>, na Faculdade de Medicina da USP, em São Paulo. O curso abordou o uso de métodos computacionais para estudar dados biológicos.",
+        "alt": "Certificado de 24 horas em nome de Breno Lívio Silva de Almeida no XV Curso de Verão em Bioinformática da USP.",
+        "photoCaption": "Meu certificado do Curso de Verão em Bioinformática da USP de 2024."
+      },
+      "photo": {
+        "src": "/events/photos/2024/fmusp-certificate.webp",
+        "width": 1600,
+        "height": 1119,
+        "enlarge": true,
+        "sourceUrl": "https://drive.proton.me/urls/3Q8P53S39C#gKAaMUKZOLDK"
       }
     },
     {
@@ -656,12 +868,23 @@
       "en": {
         "title": "Tsallis entropy for biological sequences",
         "date": "1 October",
-        "body": "<a href=\"https://www.mdpi.com/1099-4300/24/10/1398\">Our work on Tsallis Entropy as a feature extraction method for biological sequences was published in the Entropy journal.</a>"
+        "body": "<a href=\"https://www.mdpi.com/1099-4300/24/10/1398\">Our work on Tsallis Entropy as a feature extraction method for biological sequences was published in the Entropy journal.</a>",
+        "alt": "First page of the Entropy paper on feature extraction with Tsallis entropy, showing the title and all seven authors.",
+        "photoCaption": "Our paper on Tsallis entropy in the journal Entropy."
       },
       "pt": {
         "title": "Entropia de Tsallis para sequências biológicas",
         "date": "1º de outubro",
-        "body": "<a href=\"https://www.mdpi.com/1099-4300/24/10/1398\">Nosso artigo sobre o uso da entropia de Tsallis para extrair características de sequências biológicas foi publicado na revista Entropy.</a>"
+        "body": "<a href=\"https://www.mdpi.com/1099-4300/24/10/1398\">Nosso artigo sobre o uso da entropia de Tsallis para extrair características de sequências biológicas foi publicado na revista Entropy.</a>",
+        "alt": "Primeira página do artigo da Entropy sobre extração de atributos com a entropia de Tsallis, com o título e os sete autores.",
+        "photoCaption": "Nosso artigo sobre a entropia de Tsallis na revista Entropy."
+      },
+      "photo": {
+        "src": "/events/photos/2022/tsallis-entropy.webp",
+        "width": 1200,
+        "height": 357,
+        "enlarge": true,
+        "sourceUrl": "https://doi.org/10.3390/e24101398"
       }
     },
     {
@@ -672,13 +895,24 @@
         "title": "Research internship at Fudan University",
         "date": "1 July–30 September",
         "body": "Period of my internship at the <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>. I worked on the rarefaction of small ORFs, and the work can be consulted on this <a href=\"https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/\">blog post</a>.",
-        "placeLabel": "Fudan University, Shanghai, China"
+        "placeLabel": "Fudan University, Shanghai, China",
+        "alt": "Big Data Biology Lab blog post about gene rarefaction for small open reading frames, with my name first in the byline.",
+        "photoCaption": "The lab blog post I co-wrote during my Fudan internship."
       },
       "pt": {
         "title": "Estágio de pesquisa na Universidade Fudan",
         "date": "1º de julho a 30 de setembro",
         "body": "Durante meu estágio no <a href=\"https://www.big-data-biology.org/\">Big Data Biology Lab</a>, trabalhei com análise de rarefação de pequenas fases abertas de leitura (smORFs). Contei mais sobre o trabalho <a href=\"https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/\">no blog do laboratório</a>.",
-        "placeLabel": "Universidade Fudan, Xangai, China"
+        "placeLabel": "Universidade Fudan, Xangai, China",
+        "alt": "Post do Big Data Biology Lab sobre rarefação de pequenas fases abertas de leitura, com meu nome abrindo a lista de autores.",
+        "photoCaption": "O texto que escrevi com colegas para o blog do laboratório durante meu estágio na Fudan."
+      },
+      "photo": {
+        "src": "/events/photos/2022/fudan-lab-post.webp",
+        "width": 1394,
+        "height": 254,
+        "enlarge": true,
+        "sourceUrl": "https://www.big-data-biology.org/blog/2022/09/29/smorfs_rarefaction/"
       }
     },
     {
@@ -689,12 +923,23 @@
       "en": {
         "title": "BioAutoML in Briefings in Bioinformatics",
         "date": "27 June",
-        "body": "<a href=\"https://academic.oup.com/bib/article/23/4/bbac218/6618238\">BioAutoML was published in Briefings in Bioinformatics.</a>"
+        "body": "<a href=\"https://academic.oup.com/bib/article/23/4/bbac218/6618238\">BioAutoML was published in Briefings in Bioinformatics.</a>",
+        "alt": "Briefings in Bioinformatics article header with the BioAutoML title and author list, including Breno L. S. de Almeida.",
+        "photoCaption": "Our BioAutoML paper in Briefings in Bioinformatics."
       },
       "pt": {
         "title": "BioAutoML na Briefings in Bioinformatics",
         "date": "27 de junho",
-        "body": "<a href=\"https://academic.oup.com/bib/article/23/4/bbac218/6618238\">Nosso artigo sobre o BioAutoML foi publicado na revista Briefings in Bioinformatics.</a>"
+        "body": "<a href=\"https://academic.oup.com/bib/article/23/4/bbac218/6618238\">Nosso artigo sobre o BioAutoML foi publicado na revista Briefings in Bioinformatics.</a>",
+        "alt": "Cabeçalho do artigo sobre o BioAutoML na Briefings in Bioinformatics, com o título e a lista de autores, incluindo Breno L. S. de Almeida.",
+        "photoCaption": "Nosso artigo sobre o BioAutoML na Briefings in Bioinformatics."
+      },
+      "photo": {
+        "src": "/events/photos/2022/bioautoml-paper.webp",
+        "width": 1250,
+        "height": 458,
+        "enlarge": true,
+        "sourceUrl": "https://doi.org/10.1093/bib/bbac218"
       }
     },
     {
@@ -704,12 +949,23 @@
       "en": {
         "title": "My first FAPESP research scholarship",
         "date": "2021–2022",
-        "body": "With a <a href=\"https://bv.fapesp.br/en/bolsas/198279/\">FAPESP undergraduate research scholarship</a>, I studied how machine learning could help classify and analyze bacterial non-coding RNA sequences."
+        "body": "With a <a href=\"https://bv.fapesp.br/en/bolsas/198279/\">FAPESP undergraduate research scholarship</a>, I studied how machine learning could help classify and analyze bacterial non-coding RNA sequences.",
+        "alt": "English FAPESP record for grant 21/08561-8 on bacterial non-coding RNA. Breno Livio Silva de Almeida is listed as the grantee.",
+        "photoCaption": "My undergraduate research scholarship in the FAPESP Virtual Library."
       },
       "pt": {
         "title": "Minha primeira bolsa de iniciação científica da FAPESP",
         "date": "2021–2022",
-        "body": "Com uma <a href=\"https://bv.fapesp.br/en/bolsas/198279/\">bolsa de iniciação científica da FAPESP</a>, estudei como usar aprendizado de máquina para classificar e analisar sequências de RNA não codificante de bactérias."
+        "body": "Com uma <a href=\"https://bv.fapesp.br/en/bolsas/198279/\">bolsa de iniciação científica da FAPESP</a>, estudei como usar aprendizado de máquina para classificar e analisar sequências de RNA não codificante de bactérias.",
+        "alt": "Registro em inglês da bolsa 21/08561-8 sobre RNA não codificante de bactérias, com Breno Livio Silva de Almeida como bolsista.",
+        "photoCaption": "Minha bolsa de iniciação científica na Biblioteca Virtual da FAPESP."
+      },
+      "photo": {
+        "src": "/events/photos/2021/fapesp-undergraduate.webp",
+        "width": 1202,
+        "height": 429,
+        "enlarge": true,
+        "sourceUrl": "https://bv.fapesp.br/en/bolsas/198279/"
       }
     },
     {
@@ -720,29 +976,55 @@
         "title": "Brazilian Symposium on Bioinformatics",
         "date": "22–26 November",
         "body": "I presented our work on feature importance analysis of non-coding DNA/RNA sequences at the <a href=\"https://bsb.sbc.org.br/2021/\">Brazilian Symposium on Bioinformatics (BSB) 2021</a>. The presentation can be found <a href=\"https://www.youtube.com/watch?v=soaqoIhuiIU\">here</a> and full paper <a href=\"https://link.springer.com/chapter/10.1007/978-3-030-91814-9_8\">here</a>.",
-        "placeLabel": "General chair’s institution: UFMG, Belo Horizonte"
+        "placeLabel": "General chair’s institution: UFMG, Belo Horizonte",
+        "alt": "Springer lists our paper on feature importance for non-coding DNA and RNA, its authors, and the Brazilian Symposium on Bioinformatics.",
+        "photoCaption": "Our paper in the proceedings of BSB 2021."
       },
       "pt": {
         "title": "Simpósio Brasileiro de Bioinformática",
         "date": "22 a 26 de novembro",
         "body": "Apresentei nosso trabalho sobre a importância de atributos em sequências não codificantes de DNA e RNA no <a href=\"https://bsb.sbc.org.br/2021/\">Simpósio Brasileiro de Bioinformática (BSB) de 2021</a>. Estão disponíveis a <a href=\"https://www.youtube.com/watch?v=soaqoIhuiIU\">gravação da apresentação</a> e o <a href=\"https://link.springer.com/chapter/10.1007/978-3-030-91814-9_8\">artigo completo</a>.",
-        "placeLabel": "Instituição da coordenação geral: UFMG, Belo Horizonte"
+        "placeLabel": "Instituição da coordenação geral: UFMG, Belo Horizonte",
+        "alt": "Página da Springer com o título do trabalho sobre importância de atributos em DNA e RNA não codificantes, os autores e o nome do simpósio.",
+        "photoCaption": "Nosso artigo nos anais do BSB 2021."
+      },
+      "photo": {
+        "src": "/events/photos/2021/bsb-proceedings.webp",
+        "width": 1120,
+        "height": 1014,
+        "enlarge": true,
+        "sourceUrl": "https://link.springer.com/chapter/10.1007/978-3-030-91814-9_8"
       }
     },
     {
       "id": "starting-computational-biology",
       "start": "2020",
       "city": "sao-carlos",
-      "from": "chapel-hill",
       "en": {
-        "title": "My first steps in computational biology",
+        "title": "Why I chose Computer Science",
         "date": "2020",
-        "body": "Back in São Carlos, I started my BSc in Computer Science at ICMC-USP and transferred credits from Computer Engineering. During my degree, I began studying how to use computing to answer questions in biology."
+        "body": "By 2020, I knew I wanted to study AI and data science in more depth. I switched from Computer Engineering to the BSc in Computer Science at ICMC-USP because its curriculum was a better fit for what I wanted to learn. I carried over credits from my engineering coursework and pursued two specializations offered by ICMC as part of the degree, one in Data Science and one in Data Engineering. I also began exploring how machine learning could help answer biological questions."
       },
       "pt": {
-        "title": "Meus primeiros passos na biologia computacional",
+        "title": "Por que escolhi Ciências de Computação",
         "date": "2020",
-        "body": "De volta a São Carlos, ingressei no bacharelado em Ciências de Computação do ICMC-USP e aproveitei créditos da Engenharia de Computação. Durante o curso, comecei a estudar como usar a computação para responder a perguntas da biologia."
+        "body": "Em 2020, eu já sabia que queria estudar inteligência artificial e ciência de dados mais a fundo. Mudei da Engenharia de Computação para o bacharelado em Ciências de Computação do ICMC-USP porque a grade combinava melhor com o que eu queria aprender. Aproveitei disciplinas que já tinha cursado na Engenharia e cursei duas ênfases oferecidas pelo ICMC durante o bacharelado, uma em Ciência de Dados e outra em Engenharia de Dados. Também comecei a investigar como o aprendizado de máquina poderia ajudar a responder perguntas da biologia."
+      }
+    },
+    {
+      "id": "efestus-after-techshift",
+      "start": "2019-04-03",
+      "city": "sao-carlos",
+      "from": "chapel-hill",
+      "en": {
+        "title": "Back in São Carlos with efestus",
+        "date": "3 April",
+        "body": "After Chapel Hill, I was back in Brazil working with efestus. In April our group <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">invited students to meet us at ICMC-USP</a> and talk about how computing could serve people beyond the university."
+      },
+      "pt": {
+        "title": "De volta a São Carlos com o efestus",
+        "date": "3 de abril",
+        "body": "Depois do encontro em Chapel Hill, voltei ao Brasil e continuei trabalhando com o efestus. Em abril, o grupo <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">convidou estudantes para um encontro no ICMC-USP</a> sobre como a computação poderia beneficiar quem estava fora da universidade."
       }
     },
     {
@@ -751,16 +1033,27 @@
       "city": "joao-pessoa",
       "from": "sao-carlos",
       "en": {
-        "title": "Competing with Warthog at LARC",
+        "title": "Winning the Small Size League",
         "date": "6–10 November",
         "placeLabel": "João Pessoa, Paraíba, Brazil",
-        "body": "I traveled to João Pessoa with Warthog Robotics for the <a href=\"https://jornal.usp.br/universidade/robos-da-usp-sao-carlos-jogam-um-bolao-no-futebol-e-nas-tarefas-do-lar/\">2018 Latin American Robotics Competition</a>, held at the João Pessoa Convention Center."
+        "body": "I travelled to João Pessoa with Warthog Robotics for the Latin American Robotics Competition. Our team won the Small Size League, where autonomous robots play soccer.",
+        "alt": "Warthog Robotics teammates pose on the podium with their trophies and team banners.",
+        "photoTitle": "Warthog Robotics on the podium in João Pessoa, 2018"
       },
       "pt": {
-        "title": "Com a Warthog na LARC",
+        "title": "A conquista da Small Size League em João Pessoa",
         "date": "6 a 10 de novembro",
         "placeLabel": "João Pessoa, Paraíba, Brasil",
-        "body": "Viajei com a Warthog Robotics para disputar a <a href=\"https://jornal.usp.br/universidade/robos-da-usp-sao-carlos-jogam-um-bolao-no-futebol-e-nas-tarefas-do-lar/\">Competição Latino-Americana de Robótica de 2018</a> no Centro de Convenções de João Pessoa."
+        "body": "Viajei com a Warthog Robotics para disputar a Competição Latino-Americana de Robótica em João Pessoa. Nossa equipe venceu a Small Size League, categoria em que robôs autônomos jogam futebol.",
+        "alt": "Integrantes da Warthog Robotics posam no pódio com os troféus e as bandeiras da equipe.",
+        "photoTitle": "Warthog Robotics no pódio em João Pessoa, 2018"
+      },
+      "photo": {
+        "src": "/events/photos/2018/warthog-larc-podium.jpg",
+        "width": 1600,
+        "height": 1038,
+        "credit": "Henrique Megid / Warthog Robotics",
+        "creditUrl": "https://icmc.usp.br/noticias/4028-robos-da-usp-sao-carlos-jogam-um-bolao-no-futebol-e-nas-tarefas-do-lar"
       }
     },
     {
@@ -768,14 +1061,14 @@
       "start": "2017",
       "city": "sao-carlos",
       "en": {
-        "title": "Joining Warthog Robotics",
+        "title": "Discovering AI and teaching at Warthog Robotics",
         "date": "2017–2019",
-        "body": "I joined the Warthog Robotics software team at USP in São Carlos and taught Git and object-oriented programming to new members."
+        "body": "While studying Computer Engineering at USP, I joined the Warthog Robotics software team. Working with the team sparked my interest in AI, and robot soccer gave me my first chance to put it into practice. Warthog was also where I started teaching. I helped new teammates learn Git and object-oriented programming so they could contribute to the team’s software."
       },
       "pt": {
-        "title": "Minha entrada na Warthog Robotics",
+        "title": "Meus primeiros passos com IA e ensino na Warthog Robotics",
         "date": "2017–2019",
-        "body": "Entrei para a equipe de software da Warthog Robotics na USP em São Carlos e ensinei Git e programação orientada a objetos a quem chegava ao grupo."
+        "body": "Quando cursava Engenharia de Computação na USP, entrei para a equipe de software da Warthog Robotics. Foi trabalhando com a equipe que comecei a me interessar por inteligência artificial, e o futebol de robôs me deu a primeira oportunidade de colocar isso em prática. Também comecei a ensinar na Warthog. Ajudei quem chegava à equipe a aprender Git e programação orientada a objetos para poder contribuir com o nosso software."
       }
     },
     {
@@ -783,34 +1076,43 @@
       "city": "sao-carlos",
       "start": "2018",
       "en": {
-        "title": "How efestus began",
+        "title": "Computing for social good with efestus",
         "date": "2018",
-        "body": "I co-founded <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">efestus</a>, a student outreach group at USP in São Carlos. We wanted a place to discuss who benefits from the technology we build, who it might leave out, and how to bring computing education to people outside the university."
+        "body": "I was already interested in how computer science could serve the public good. That interest led me to co-found <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">efestus</a> with other students at USP in São Carlos. Teaching at Warthog had shown me how much I enjoyed helping people get started. With efestus, we wanted to bring computing education to people outside the university and ask who benefits from the technology we build.",
+        "alt": "A presenter points to the output of a Git command on a classroom projector screen.",
+        "photoTitle": "Demonstrating Git"
       },
       "pt": {
-        "title": "Como nasceu o efestus",
+        "title": "Computação para o bem social com o efestus",
         "date": "2018",
-        "body": "Ajudei a fundar o <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">efestus</a>, um grupo de extensão da USP em São Carlos. Queríamos um espaço para discutir quem se beneficia da tecnologia que criamos, quem pode ficar de fora e como levar o ensino de computação para além da universidade."
+        "body": "Eu já me interessava por como a computação poderia contribuir para o bem comum. Foi isso que me levou a fundar o <a href=\"https://www.icmc.usp.br/eventos/4182-apresentacao-do-grupo-de-extensao-efestus-computacao-social\">efestus</a> com outros estudantes da USP em São Carlos. Ensinando na Warthog, descobri o quanto gostava de ajudar quem estava começando. Com o efestus, queríamos levar o ensino de computação para além da universidade e discutir quem se beneficia das tecnologias que criamos.",
+        "alt": "Um instrutor aponta para o resultado de um comando do Git projetado na sala de aula.",
+        "photoTitle": "Demonstração de Git"
+      },
+      "photo": {
+        "src": "/events/photos/2018/efestus-git-workshop.jpg",
+        "width": 1280,
+        "height": 960
       }
     },
     {
       "id": "techshift",
       "city": "chapel-hill",
-      "start": "2019",
+      "start": "2019-01",
       "from": "sao-carlos",
       "en": {
         "title": "Taking efestus to TechShift",
-        "date": "Early 2019",
+        "date": "January 2019",
         "body": "I represented efestus at the TechShift Summit in Chapel Hill, North Carolina. The alliance grew out of student groups at Stanford University and Brown University who shared our interest in computing for social good. <a href=\"https://www.techshift.org/about\">About the TechShift Alliance</a>.",
         "alt": "TechShift participants sit in small groups during a discussion in Chapel Hill.",
-        "photoTitle": "TechShift Summit in Chapel Hill, early 2019"
+        "photoTitle": "TechShift Summit in Chapel Hill, January 2019"
       },
       "pt": {
         "title": "Com o efestus no TechShift",
-        "date": "Início de 2019",
+        "date": "Janeiro de 2019",
         "body": "Representei o efestus no TechShift Summit em Chapel Hill, na Carolina do Norte. A aliança surgiu de grupos estudantis da Universidade Stanford e da Universidade Brown que, como nós, queriam usar a computação em projetos sociais. <a href=\"https://www.techshift.org/about\">Conheça a TechShift Alliance</a>.",
         "alt": "Participantes do TechShift conversam em pequenos grupos em Chapel Hill.",
-        "photoTitle": "TechShift Summit em Chapel Hill, início de 2019"
+        "photoTitle": "TechShift Summit em Chapel Hill, janeiro de 2019"
       },
       "photo": {
         "src": "/events/photos/2019/techshift-chapel-hill.jpg",

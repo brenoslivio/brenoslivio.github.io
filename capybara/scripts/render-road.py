@@ -18,13 +18,26 @@ def render_card(event, places, lang):
     photo = ""
     if "photo" in event:
         img = event["photo"]
-        photo = (f'<img src="{escape(img["src"])}" width="{int(img["width"])}" height="{int(img["height"])}" '
-                 f'alt="{escape(content["alt"])}" title="{escape(content["photoTitle"])}" loading="lazy" decoding="async">')
+        src = escape(img["src"])
+        tooltip = f' title="{escape(content["photoTitle"])}"' if "photoTitle" in content else ""
+        photo = (f'<img src="{src}" width="{int(img["width"])}" height="{int(img["height"])}" '
+                 f'alt="{escape(content["alt"])}"{tooltip} loading="lazy" decoding="async">')
+        caption = escape(content.get("photoCaption", ""))
+        if img.get("enlarge"):
+            label = "Open full-size image" if lang == "en" else "Abrir imagem em tamanho original"
+            photo = f'<a href="{src}" aria-label="{label}: {escape(content["alt"])}">{photo}</a>'
+        if "sourceUrl" in img:
+            caption = f'<a href="{escape(img["sourceUrl"])}">{caption}</a>'
+        if "credit" in img:
+            label = "Photo" if lang == "en" else "Foto"
+            credit = f'<a href="{escape(img["creditUrl"])}">{escape(img["credit"])}</a>'
+            caption = f'{label}: {credit}'
+        if caption:
+            photo = f'<figure>{photo}<figcaption>{caption}</figcaption></figure>'
     year = event.get("start", "")[:4]
     when = content["date"] + (" de " if lang == "pt" else " ") + year
     if len(event.get("start", "")) < 10:
         when = content["date"]
-        year = "efestus" if not year else year
     return f'''<article id="{escape(event["id"])}" data-city="{escape(city)}" data-from="{escape(event.get("from", ""))}" data-year="{year}">
   <p class="road-date">{escape(when)}</p>
   <h3>{title}</h3>
@@ -41,7 +54,8 @@ def render(site):
     for event in data["events"]:
         if "after" in event:
             anchor = next(i for i, e in enumerate(events) if e["id"] == event["after"])
-            events.insert(anchor, event)
+            # The anchor supplies the year for the picker. The card keeps its own date label.
+            events.insert(anchor, {**event, "start": events[anchor]["start"][:4]})
     if len({e["id"] for e in events}) != len(events):
         raise ValueError("Duplicate Road event identifier")
     for event in events:
