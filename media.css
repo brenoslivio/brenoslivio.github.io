@@ -2,6 +2,7 @@
 header {
     position: relative;
     z-index: 10000;
+    box-shadow: 0 0.2rem 1rem rgba(222, 11, 230, 0.25);
 }
 
 header .social-links {
