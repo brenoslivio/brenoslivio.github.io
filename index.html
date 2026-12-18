@@ -57,8 +57,8 @@
       root.classList.add("terminal-intro-pending");
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=home-6">
   <link rel="stylesheet" href="/media.css">
+  <link rel="stylesheet" href="/style.css?v=home-13">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script type="application/ld+json">
   {
@@ -126,7 +126,7 @@
 </head>
 <body>
   <header>
-    <nav>
+    <nav aria-label="Main">
         <div class="language-switch" role="group" aria-label="Language">
             <a href="/" lang="en" hreflang="en" aria-label="English" title="English" aria-current="true">EN</a>
             <span aria-hidden="true">/</span>
@@ -141,11 +141,11 @@
         </div>
 
         <div class="social-links">
-            <a href="https://scholar.google.com/citations?user=g0zZ_U4AAAAJ" title="Google Scholar" target="_blank"><i class="fas fa-graduation-cap"></i></a>
-            <a href="https://orcid.org/0000-0002-2041-9170" title="ORCID" target="_blank"><i class="fab fa-orcid"></i></a>
-            <a href="https://www.linkedin.com/in/brenoslivio" title="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/brenoslivio" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="mailto:breno@breno.science" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://scholar.google.com/citations?user=g0zZ_U4AAAAJ" title="Google Scholar" aria-label="Google Scholar" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+            <a href="https://orcid.org/0000-0002-2041-9170" title="ORCID" aria-label="ORCID" target="_blank"><i class="fab fa-orcid"></i></a>
+            <a href="https://www.linkedin.com/in/brenoslivio" title="LinkedIn" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/brenoslivio" title="GitHub" aria-label="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:breno@breno.science" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
         <div class="media-widget" hidden>
             <button class="media-trigger" type="button" aria-expanded="false" aria-controls="media-panel">
@@ -155,7 +155,7 @@
             </button>
             <div class="media-panel" id="media-panel" role="region" aria-labelledby="media-heading" hidden>
                 <div class="media-card">
-                    <h2 id="media-heading">What I’ve been playing on my VPS</h2>
+                    <h2 id="media-heading">What I’ve been playing on my NixOS VPS</h2>
                     <div class="media-rows">Checking playback…</div>
                     <section class="media-week" aria-labelledby="media-week-title">
                         <div class="media-week-header"><h3 id="media-week-title">This week</h3><span class="media-range"></span></div>
@@ -173,75 +173,81 @@
   </header>
 
   <div class="container">
-    <!-- <aside>
-      <h3>ABOUT ME</h3>
-      <ul>
-        <li><a href="/publications">Publications</a></li>
-        <li><a href="/capybara/cv.pdf">Capybara (CV)</a></li>
-      </ul>
-
-      <h3>SOFTWARE</h3>
-      <ul>
-        <li><a href="#">blabla</a></li>
-        <li><a href="#">blabla</a></li>
-      </ul>
-
-      <h3>OTHER STUFF</h3>
-      <ul>
-        <li><a href="#">FAQ</a></li>
-        <li><a href="#">Linux</a></li>
-      </ul>
-    </aside> -->
-
     <main>
       <section>
-        <h1 class="visually-hidden">Breno Livio Silva de Almeida — Computational Biologist</h1>
-
         <div class="terminal" aria-label="Interactive Who Am I terminal">
+          <button class="skip-intro" type="button" hidden>Skip<span> animation</span></button>
           <div class="terminal-history" id="terminalHistory" aria-live="polite">
             <div class="terminal-command">
-              <span class="terminal-user">brenoslivio@ahimsa</span><span>:</span><span class="terminal-path">~</span><span>$</span><span class="terminal-command-text">whoami</span>
+              <span class="terminal-user">brenoslivio<span>@ahimsa</span></span><span>:</span><span class="terminal-path">~</span><span>$</span><span class="terminal-command-text">whoami</span>
             </div>
 
             <div class="terminal-output" id="whoamiOutput">
-              <figure class="float-right">
+              <div class="bio">
+                <h1 class="profile-name">Breno Livio Silva de Almeida</h1>
+                <p class="profile-role">Computational biologist <span>(he/him)</span></p>
+                <p class="bio-intro">I’m a Brazilian researcher and Linux nerd. I’m a dual-degree PhD candidate at the <a href="https://www5.usp.br/">University of São Paulo</a> (<a href="https://www.icmc.usp.br/">ICMC</a>) and <a href="https://www.uni-leipzig.de/en">Leipzig University</a>.</p>
+                <p class="bio-intro">My research explores the limits of biological sequence representation, combining handcrafted descriptors, foundation models and automated machine learning to investigate how biological information is encoded and how reliably it can be recovered.</p>
+              </div>
+              <figure class="portrait">
                 <img src="imgs/me_square.jpg" alt="Breno in front of his hobbit-hole" width="954" height="920" class="profile-pic" data-profile-toggle role="button" tabindex="0" aria-label="Switch between Breno's photo and his dog Tião" fetchpriority="high" decoding="async">
                 <figcaption class="profile-caption">Me in front of my hobbit-hole (try clicking on me)</figcaption>
               </figure>
+              <div class="bio-more">
+                <p class="bio-intro">I also lead the development of open-source software for <a href="https://github.com/autoaihub/BioAutoML-FAST" title="BioAutoML-FAST">predictive modeling</a> across genomics, transcriptomics and proteomics, as well as for the reproducible <a href="https://github.com/NFDI4Microbiota/MAG2ENA" title="MAG2ENA">curation and deposition of microbial genomes</a> and their associated metadata.</p>
+                <p class="bio-intro">My research is supported by the São Paulo Research Foundation (FAPESP), through <a href="https://bv.fapesp.br/en/bolsas/221592/decoding-the-language-of-life-towards-protein-classification-and-design-through-large-language-model/">grant 2024/10958-1</a>, and the <a href="https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2025">Google PhD Fellowship in Health Research</a>.</p>
+                <details class="journey">
+                  <summary>More about my academic journey</summary>
+                  <p>Before my PhD, I completed my BSc Degree in Computer Science at the ICMC-USP, where I first explored machine-learning applications in bioinformatics. During this time, I had the privilege of working under the guidance of <a href="https://scholar.google.com/citations?user=Jx_5GrgAAAAJ">Prof. Dr. André de Carvalho</a>, who played an important role in shaping my research interests. Now, as a PhD candidate, I am fortunate to pursue this academic path with him as one of my co-advisors, alongside <a href="https://scholar.google.com/citations?user=pVnGRlkAAAAJ">Prof. Dr. Peter Stadler</a> from Leipzig University.</p>
+                  <p>My thesis is titled <em lang="en">Decoding the Language of Life: Towards the Limits of Biological Sequence Representation</em>.</p>
+                  <p>During my PhD, I spent a year in Germany on a <a href="https://www.ufz.de/index.php?en=52216">research stay</a> with <a href="https://scholar.google.com/citations?user=BOIkqjQAAAAJ">Dr. Ulisses Rocha</a>’s Microbial Data Science group at the <a href="https://www.ufz.de/">Helmholtz Centre for Environmental Research (UFZ)</a>. Ulisses and I continue to work together on protein function discovery and on tools that make it easier to share metagenome-assembled genomes and their metadata reproducibly.</p>
+                  <p>I’m also a <a href="https://carpentries.org/community/instructors/">Certified Carpentries Instructor</a>.</p>
+                </details>
+                <div class="profile-actions">
+                  <a href="/works/">Publications &amp; projects <span aria-hidden="true">→</span></a>
+                  <a href="/capybara/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+            </div>
 
-              <p>
-                I’m Breno Livio Silva de Almeida (he/him), a Brazilian researcher (and Linux nerd).
-                I’m a dual-degree PhD candidate at the <a href="https://www5.usp.br/">University of São Paulo</a>’s
-                <a href="https://www.icmc.usp.br/">ICMC</a> and <a href="https://www.uni-leipzig.de/en">Leipzig
-                University</a>. In my thesis, <em>Decoding the Language of Life: Towards the Limits of Biological
-                Sequence Representation</em>, I study what biological information different representations of DNA
-                and protein sequences capture without sequence alignment. I work with handcrafted descriptors,
-                foundation models and automated machine learning, with the aim of making these methods more
-                accessible. During my PhD, I spent a year in Germany on a <a
-                href="https://www.ufz.de/index.php?en=52216">research stay</a> with <a
-                href="https://scholar.google.com/citations?user=BOIkqjQAAAAJ">Dr. Ulisses Rocha</a>’s Microbial
-                Data Science group at the <a href="https://www.ufz.de/">Helmholtz Centre for Environmental
-                Research (UFZ)</a>. Ulisses and I continue to work together on protein function discovery and on
-                tools that make it easier to share metagenome-assembled genomes and their metadata reproducibly.
-                FAPESP (<a href="https://bv.fapesp.br/en/bolsas/221592/decoding-the-language-of-life-towards-protein-classification-and-design-through-large-language-model/">grant
-                2024/10958-1</a>) and the <a
-                href="https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2025">Google
-                PhD Fellowship in Health Research</a> support my work. I’m also a <a
-                href="https://carpentries.org/community/instructors/">Certified Carpentries Instructor</a>.
-              </p>
+            <div class="terminal-command guitar-command">
+              <span class="terminal-user">brenoslivio<span>@ahimsa</span></span><span>:</span><span class="terminal-path">~</span><span>$</span><span class="terminal-command-text">guitar</span>
+            </div>
 
-              <p>
-                Before my PhD, I completed my BSc Degree in Computer Science at the ICMC-USP, where I first
-                explored machine-learning applications in bioinformatics. During this time, I had the
-                privilege of working under the guidance of <a
-                href="https://scholar.google.com/citations?user=Jx_5GrgAAAAJ">Prof. Dr. André de
-                Carvalho</a>, who played an important role in shaping my research interests. Now, as a PhD
-                candidate, I am fortunate to pursue this academic path with him as one of my co-advisors,
-                alongside <a href="https://scholar.google.com/citations?user=pVnGRlkAAAAJ">Prof. Dr. Peter
-                Stadler</a> from Leipzig University.
-              </p>
-
-              <p>Outside of research, I like listening to and playing progressive rock and jazz fusion. <a href="/faq/#music">Here’s my guitar cover of Al Di Meola</a>.</p>
+            <div class="solo" id="solo" role="group" aria-labelledby="solo-title">
+              <div class="solo-copy">
+                <h2 id="solo-title">
+                  <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M2 9v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/>
+                  </svg>
+                  A sequence for six strings
+                </h2>
+                <p>Outside of research, I like listening to and playing progressive rock and jazz fusion.</p>
+                <p class="solo-track"><cite>Race with Devil on Spanish Highway</cite>Al Di Meola</p>
+                <a class="solo-full" href="https://www.youtube.com/watch?v=BuedKSRedQ4" target="_blank" rel="noopener" aria-label="Watch my full cover on YouTube">Watch my full cover <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="solo-player">
+                <a class="solo-screen" href="https://www.youtube.com/watch?v=BuedKSRedQ4" target="_blank" rel="noopener" tabindex="-1" aria-label="Watch my full cover on YouTube">
+                  <video hidden width="1280" height="720" muted playsinline preload="none" poster="/imgs/guitar-solo.webp" src="/imgs/guitar-solo.mp4"></video>
+                  <noscript><img src="/imgs/guitar-solo.webp" width="800" height="450" alt="Breno playing the guitar solo"></noscript>
+                </a>
+                <div class="solo-controls" role="group" aria-label="Guitar solo controls" hidden>
+                  <div class="solo-strings" aria-hidden="true"></div>
+                  <button class="solo-play" type="button" aria-label="Play solo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M6 3v18l15-9Z"/>
+                    </svg>
+                  </button>
+                  <button class="solo-sound" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 9h4l6-5v16l-6-5H3Z"/>
+                      <path d="M17 9q3 3 0 6m3-9q5 6 0 12"/>
+                    </svg>
+                    <span>Hear the solo</span>
+                  </button>
+                  <span class="solo-time" aria-hidden="true">0:17</span>
+                </div>
+              </div>
             </div>
 
             <form class="terminal-input-row" id="terminalForm">
@@ -258,27 +264,6 @@
 
       </section>
 
-      <section class="invitations" id="workshops-and-talks" aria-labelledby="workshops-title">
-        <h2 class="section-heading" id="workshops-title">Teaching, talks &amp; peer review</h2>
-        <p class="intro">I welcome invitations to teach workshops and summer courses, give research talks, and review manuscripts. I teach and give talks in <strong>English and Brazilian Portuguese</strong>.</p>
-        <div class="invite-row">
-          <h3>Carpentries workshops</h3>
-          <p>I’m a <a href="https://carpentries.org/community/instructors/">Certified Carpentries Instructor</a>. The Carpentries trains instructors worldwide, including staff at Stanford University and the University of Cambridge, to teach researchers programming and data analysis. You can invite me to teach Python, the Unix shell, or version control with Git, including for participants writing their first scripts.</p>
-        </div>
-        <div class="invite-row">
-          <h3>Bioinformatics courses and summer schools</h3>
-          <p>I teach introductory bioinformatics, biological data analysis in Python, and machine learning for DNA and protein sequences. At the <a href="https://www.ufz.de/index.php?en=47299">UFZ Summer School on multi-omics data analysis</a> in Leipzig, I taught Unix, Bash, and Git alongside machine learning for biological sequence analysis.</p>
-        </div>
-        <div class="invite-row">
-          <h3>Research talks and guest lectures</h3>
-          <p>What can we learn about a protein’s function from its sequence alone? That question runs through my PhD. I give talks on foundation models for biological sequences, what protein language models capture and miss, and how we can use them to study proteins in microbial genomes and metagenomes.</p>
-        </div>
-        <div class="invite-row" id="academic-service">
-          <h3 id="academic-service-title">Journal peer review</h3>
-          <p>I’ve reviewed manuscripts for <em>Briefings in Bioinformatics</em>, <em>Computational and Structural Biotechnology Journal</em>, and <em>Journal of Thermal Biology</em>. I welcome invitations from journal editors to review manuscripts on machine learning for bioinformatics, biological sequence analysis, protein function prediction, and microbial genomics.</p>
-        </div>
-      </section>
-
       <figure class="xkcd-figure">
         <a class="xkcd-image-link" href="imgs/dna.png" aria-label="View the DNA comic at full size">
           <img src="imgs/dna.png" alt="XKCD comic about DNA" width="701" height="323" loading="lazy" decoding="async">
@@ -286,155 +271,108 @@
         <figcaption><a href="https://xkcd.com/1605/">Randall Munroe, xkcd #1605</a></figcaption>
       </figure>
 
-      <section>
-        <h2 class="section-heading">Research Interests</h2>
-        <p>
-          My interest in using computer science for social good started in high school when I built a very
-          simple chatbot to support autism spectrum interventions. In college, my interest in biology and
-          nutrition led me to go and look at some of the research into the links between the human gut
-          microbiome, autism and bipolar disorder, drawing on machine learning and bioinformatics (and
-          interestingly enough, I found out quite early in my PhD that I am autistic myself).
-        </p>
-
-        <p>
-          Since 2021 I've been working on this by developing computational methods and accessible tools for
-          biological research. My work combines machine learning, bioinformatics and open-source software
-          aimed at helping researchers to make sense of their biological data, to find new knowledge and to
-          make their analysis more reproducible.
-        </p>
-
-        <div class="boxed">
-          <p>
-            My current research interests, in a more <b>technical version</b>:
-          </p>
-  
-          <p>
-            My research is about a representation problem: how much biologically relevant information can
-            alignment-free methods recover from a DNA or protein sequence, and what remains beyond their
-            reach? I compare handcrafted descriptors (which encode explicit compositional, physicochemical
-            and mathematical properties) and embeddings learned by foundation models (which learn
-            higher-order patterns from large collections of sequences). I look at what each representation
-            encodes, where it breaks down and how useful it is across different datasets and evolutionary
-            distances.
-          </p>
-
-          <p>
-            I use automated machine learning to select the appropriate representations and predictive models
-            for individual biological tasks, thereby reducing the amount of expertise and resources required
-            to apply these methods. I'm also using protein language models and hierarchical classification to
-            examine proteins that resist annotation with traditional alignment-based methods in environmental
-            metagenomes, and I'm building the infrastructure to enable reproducible public deposition of the
-            underlying genomes and associated ecological metadata. The end game is to work out the
-            representational limits of sequence-based prediction and to determine when additional context or
-            experimental validation is required.
-          </p>
-  
-        </div>
-
-        <div class="boxed">
-          <p>
-            Now, in a <b>less technical version that I could explain to my mom and impress her</b>:
-          </p>
-
-          <p>
-            Proteins are molecules that do all sorts of things in humans, in other organisms and in the
-            environment. A lot of them still have no known function, though. They're sometimes referred to as
-            “functional dark matter” <a
-            href="https://merenlab.org/2017/06/22/microbial-dark-matter/">(although I'm told some people are
-            quite against that term!)</a>.
-          </p>
-
-          <p>
-            The standard way of working out what a protein does is to compare its sequence to that of
-            proteins whose function we already know. That works pretty well for proteins that are very
-            similar to the ones we have a handle on, but it can fail to pick up proteins which have changed
-            significantly through evolution. To the comparison tool they may appear entirely unrelated even
-            though they might have similar structure or function.
-          </p>
-
-          <p>
-            My thesis is about how we can turn a biological sequence into information that a computer can
-            learn from. One approach is to describe the properties that we already know how to measure (e.g.
-            composition, physicochemical properties). Another approach is to use language models which learn
-            the patterns in the data from millions of sequences (in much the same way that language models
-            learn the relationships between words). Neither of these approaches is complete so I look at what
-            each one tells us and where each one breaks down.
-          </p>
-
-        </div>
-        
+      <section class="reading research" id="research-interests">
+        <h2 class="section-heading">Research interests</h2>
+        <h3>What can we learn from a biological sequence alone?</h3>
+        <p>The order of letters in nucleotide and amino acid sequences can give us clues about molecular function. Take proteins, for example. We still don’t know the functions of many of them. These proteins are sometimes called “functional dark matter” <a href="https://merenlab.org/2017/06/22/microbial-dark-matter/">(although I'm told some people are quite against that term!)</a>.</p>
+        <p>To find out what a protein does, we can compare its sequence with those of proteins we already understand. That works well for close relatives. After millions of years of evolution, though, two proteins can have very different sequences and still fold into similar shapes or do similar jobs.</p>
+        <p>In my PhD, I study two ways to describe a sequence to a computer. We can measure properties such as its chemical composition, or we can let a language model learn patterns from millions of sequences. I want to understand which clues each approach picks up and which ones it misses.</p>
+        <details>
+          <summary>The technical version</summary>
+          <p>My research is about a representation problem: how much biologically relevant information can alignment-free methods recover from a nucleotide or amino acid sequence, and what remains beyond their reach? I compare handcrafted descriptors (which encode explicit compositional, physicochemical and mathematical properties) and embeddings learned by foundation models (which learn higher-order patterns from large collections of sequences). I look at what each representation encodes, where it breaks down and how useful it is across different datasets and evolutionary distances.</p>
+          <p>I use automated machine learning to select the appropriate representations and predictive models for individual biological tasks, thereby reducing the amount of expertise and resources required to apply these methods.</p>
+          <p>I'm also using protein language models and hierarchical classification to examine proteins that resist annotation with traditional alignment-based methods in environmental metagenomes, and I'm building the infrastructure to enable reproducible public deposition of the underlying genomes and associated ecological metadata. The end game is to work out the representational limits of sequence-based prediction and to determine when additional context or experimental validation is required.</p>
+        </details>
+        <details>
+          <summary>How I got interested in bioinformatics</summary>
+          <p>My interest in using computer science for social good started in high school when I built a very simple chatbot to support autism spectrum interventions. In college, my interest in biology and nutrition led me to go and look at some of the research into the links between the human gut microbiome, autism and bipolar disorder, drawing on machine learning and bioinformatics (and interestingly enough, I found out quite early in my PhD that I am autistic myself).</p>
+          <p>Since 2021 I've been working on this by developing computational methods and accessible tools for biological research. My work combines machine learning, bioinformatics and open-source software aimed at helping researchers to make sense of their biological data, to find new knowledge and to make their analysis more reproducible.</p>
+        </details>
       </section>
 
-      <section id="awards">
-        <h2 class="section-heading">Awards and Recognition</h2>
+      <section class="reading invitations" id="workshops-and-talks" aria-labelledby="workshops-title">
+        <h2 class="section-heading" id="workshops-title">Teaching, talks &amp; peer review</h2>
+        <p class="intro">I welcome invitations to teach workshops and summer courses, give research talks, and review manuscripts. I teach and give talks in <strong>English and Brazilian Portuguese</strong>. <a href="mailto:breno@breno.science">Get in touch</a>.</p>
+        <details class="invite-row">
+          <summary><strong>Carpentries workshops</strong><span>Python, the Unix shell and Git for researchers writing their first scripts.</span></summary>
+          <p>I’m a <a href="https://carpentries.org/community/instructors/">Certified Carpentries Instructor</a>. The Carpentries trains instructors worldwide, including staff at Stanford University and the University of Cambridge, to teach researchers programming and data analysis. You can invite me to teach Python, the Unix shell, or version control with Git, including for participants writing their first scripts.</p>
+        </details>
+        <details class="invite-row">
+          <summary><strong>Bioinformatics courses and summer schools</strong><span>From introductory bioinformatics to machine learning for nucleotide and amino acid sequences.</span></summary>
+          <p>I teach introductory bioinformatics, biological data analysis in Python, and machine learning for nucleotide and amino acid sequences. At the <a href="https://www.ufz.de/index.php?en=47299">UFZ Summer School on multi-omics data analysis</a> in Leipzig, I taught Unix, Bash, and Git alongside machine learning for biological sequence analysis.</p>
+        </details>
+        <details class="invite-row">
+          <summary><strong>Research talks and guest lectures</strong><span>What protein language models can tell us about microbes and their proteins.</span></summary>
+          <p>What can we learn about a protein’s function from its sequence alone? That question runs through my PhD. I give talks on foundation models for biological sequences, what protein language models capture and miss, and how we can use them to study proteins in microbial genomes and metagenomes.</p>
+        </details>
+        <details class="invite-row" id="academic-service">
+          <summary id="academic-service-title"><strong>Journal peer review</strong><span>I review manuscripts on bioinformatics, protein function and microbial genomics.</span></summary>
+          <p>I’ve reviewed manuscripts for <em>Briefings in Bioinformatics</em>, <em>Computational and Structural Biotechnology Journal</em>, and <em>Journal of Thermal Biology</em>. I welcome invitations from journal editors to review manuscripts on machine learning for bioinformatics, biological sequence analysis, protein function prediction, and microbial genomics.</p>
+        </details>
+      </section>
+
+      <section class="reading" id="awards">
+        <h2 class="section-heading">Awards and recognition</h2>
         <ul class="award-list">
           <li>
-            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-            <div>
-              <h3>Google PhD Fellowship</h3>
-              <p>
-              Received the 2025 Google Latin America
-              PhD Fellowship in Health. The Google PhD Fellowship Program was created to recognize outstanding graduate students
-              doing exceptional and innovative research in areas relevant to computer science and related fields.
-              Find all the fellows here: <a href="https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2025">
-              Google PhD Fellowship 2025 recipients.</a>
-              </p>
-            </div>
+            <details>
+              <summary>
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <strong>Google PhD Fellowship</strong>
+                <time datetime="2025">2025</time>
+              </summary>
+              <p>Received the 2025 Google Latin America PhD Fellowship in Health. The Google PhD Fellowship Program was created to recognize outstanding graduate students doing exceptional and innovative research in areas relevant to computer science and related fields. <a href="https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2025">Google PhD Fellowship 2025 recipients.</a></p>
+            </details>
           </li>
           <li>
-            <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
-            <div>
-              <h3>Certified Carpentries Instructor</h3>
-              <p>
-              Selected in 2026 for one of 15 annually sponsored training places offered by the Helmholtz Information &amp; Data Science
-              Academy (HIDA) to Helmholtz researchers. The estimated training value was USD 1,600. The program provides evidence-based training in scientific and data science instruction.
-              </p>
-            </div>
+            <details>
+              <summary>
+                <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+                <strong>Certified Carpentries Instructor</strong>
+                <time datetime="2026">2026</time>
+              </summary>
+              <p>Selected in 2026 for one of 15 annually sponsored training places offered by the Helmholtz Information &amp; Data Science Academy (HIDA) to Helmholtz researchers. The estimated training value was USD 1,600. The program provides evidence-based training in scientific and data science instruction.</p>
+            </details>
           </li>
           <li>
-            <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
-            <div>
-              <h3>ISME Scholar Mobility Fund</h3>
-              <p>
-              Awarded in 2025 with &euro;2,300 in funding for a research
-              period in July 2026 at the Helmholtz Centre for Environmental Research (UFZ) in Leipzig, Germany.
-              </p>
-            </div>
+            <details>
+              <summary>
+                <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+                <strong>ISME Scholar Mobility Fund</strong>
+                <time datetime="2025">2025</time>
+              </summary>
+              <p>Awarded in 2025 with &euro;2,300 in funding for a research period in July 2026 at the Helmholtz Centre for Environmental Research (UFZ) in Leipzig, Germany.</p>
+            </details>
           </li>
           <li>
-            <i class="fa-solid fa-medal" aria-hidden="true"></i>
-            <div>
-              <h3>IRCAI Global Top 100 — Outstanding</h3>
-              <p>In 2026, our BioAutoML team earned an Outstanding rating in the 2025 edition of the IRCAI Global Top 100 for making machine learning more accessible to life scientists. The International Research Centre on Artificial Intelligence (IRCAI) operates under the auspices of UNESCO. I contributed to BioAutoML and now lead development of BioAutoML-FAST.
-              <a href="https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/">See BioAutoML on the IRCAI website.</a></p>
-            </div>
+            <details>
+              <summary>
+                <i class="fa-solid fa-medal" aria-hidden="true"></i>
+                <strong>IRCAI Global Top 100 — Outstanding</strong>
+                <time datetime="2026">2026</time>
+              </summary>
+              <p>In 2026, our BioAutoML team earned an Outstanding rating in the 2025 edition of the IRCAI Global Top 100 for making machine learning more accessible to life scientists. The International Research Centre on Artificial Intelligence (IRCAI) operates under the auspices of UNESCO. I contributed to BioAutoML and now lead development of BioAutoML-FAST. <a href="https://ircai.org/top100/entry/bioautoml-democratizing-machine-learning-in-life-sciences/">See BioAutoML on the IRCAI website.</a></p>
+            </details>
           </li>
           <li>
-            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
-            <div>
-              <h3>J. F. Marar Artificial Intelligence Prize for Undergraduate Research</h3>
-              <p>
-              Winner project "BioDeepFuse:
-              Empowering Researchers in Life Sciences with Deep Learning". Project was
-              selected winner considering criteria such as academic and social relevance,
-              adherence to the United Nations' Sustainable Development Goals (SDGs), and
-              academic performance. More details in Portuguese here: <a href="https://www.icmc.usp.br/noticias/6414-projeto-para-empoderar-pesquisadores-em-ciencias-da-vida-vence-premio-j-f-marar-de-inteligencia-artificial-para-a-graduacao">
-              News shared by the University of São Paulo.</a>
-              </p>
-            </div>
+            <details>
+              <summary>
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                <strong>J. F. Marar Artificial Intelligence Prize for Undergraduate Research</strong>
+                <time datetime="2024">2024</time>
+              </summary>
+              <p>I won this prize for “BioDeepFuse: Empowering Researchers in Life Sciences with Deep Learning”. The selection committee considered academic and social relevance, alignment with the United Nations’ Sustainable Development Goals and academic performance. <a href="https://www.icmc.usp.br/noticias/6414-projeto-para-empoderar-pesquisadores-em-ciencias-da-vida-vence-premio-j-f-marar-de-inteligencia-artificial-para-a-graduacao">News shared by the University of São Paulo.</a></p>
+            </details>
           </li>
           <li>
-            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
-            <div>
-              <h3>Prototypes for Humanity</h3>
-              <p>
-              BioAutoML was selected by Prototypes for
-              Humanity as one of the top 100 projects from nearly 3,000 applications
-              submitted by graduates from over 100 countries. The project received
-              funding for participation and was presented at the international festival
-              in Dubai. More information is available at: <a href="https://www.prototypesforhumanity.com/project/bioautoml/">BioAutoML on the event website.</a>
-              </p>
-            </div>
+            <details>
+              <summary>
+                <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                <strong>Prototypes for Humanity</strong>
+                <time datetime="2024">2024</time>
+              </summary>
+              <p>BioAutoML was selected by Prototypes for Humanity as one of the top 100 projects from nearly 3,000 applications submitted by graduates from over 100 countries. The project received funding for participation and was presented at the international festival in Dubai. <a href="https://www.prototypesforhumanity.com/project/bioautoml/">BioAutoML on the event website.</a></p>
+            </details>
           </li>
         </ul>
       </section>
@@ -445,6 +383,6 @@
   </footer>
   <script src="/js/site.js?v=footer-1"></script>
   <script src="/js/media.js"></script>
-  <script src="js/script.js?v=language-1"></script>
+  <script src="js/script.js?v=home-12"></script>
 </body>
 </html>

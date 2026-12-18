@@ -63,7 +63,7 @@
   *Double-degree programme*
   #if short { linebreak() }
   #cv-list(
-    [Researching biological sequence representations through automated machine learning and foundation models, using orthologous groups from over 23,000 high-quality metagenome-assembled genomes to connect functional annotation with shared evolutionary ancestry. Work also includes metagenomic metadata curation and submission to public archives. Currently investigating whether sequence representations capture evidence of small-protein evolutionary origins.],
+    [Investigating the limits of biological sequence representation by comparing handcrafted descriptors with representations learned by foundation models. Applying automated machine learning to sequence classification and functional annotation, using data from over 23,000 high-quality metagenome-assembled genomes. Work also includes metagenomic metadata curation and submission to public archives.],
     [*Thesis:* Decoding the Language of Life: Towards the Limits of Biological Sequence Representation.],
     [*Supervisors:* #andre and #peter.],
   )
@@ -298,7 +298,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
 = Research Software and Resources
 #entry[BioAutoML-FAST][
   *Automated machine learning for biological sequences.* Lead developer; expanded sequence types, prediction tasks, and evaluation within the BioAutoML framework.
-  #link("https://github.com/Bonidia/BioAutoML-FAST")[Code],
+  #link("https://github.com/autoaihub/BioAutoML-FAST")[Code],
   #link("https://bioautoml.icmc.usp.br/")[Web application],
   #doi-link("https://doi.org/10.64898/2026.04.18.719383", label: [Preprint]).
   #if not short [Provides reusable trained models for genomics, transcriptomics, and proteomics.]

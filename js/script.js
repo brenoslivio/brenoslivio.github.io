@@ -1,11 +1,11 @@
 const portuguese = document.documentElement.lang === "pt-BR";
 const terminalText = portuguese ? {
-    help: "Comandos disponíveis:\n  whoami   mostrar minha biografia\n  funfact  mostrar uma curiosidade sobre mim\n  neofetch consultar o sistema\n  help     listar os comandos\n  clear    limpar o terminal",
+    help: "Comandos disponíveis:\n  whoami   mostrar minha biografia\n  guitar   tocar meu solo de guitarra com som\n  funfact  mostrar uma curiosidade sobre mim\n  neofetch consultar o sistema\n  help     listar os comandos\n  clear    limpar o terminal",
     funfact: "Uso Linux desde 2010, sou vegano desde 2018 e autista desde sempre.",
     neofetch: "Você está num site, cara.",
     unknown: command => `Comando não encontrado: ${command}. Digite 'help' para ver os comandos disponíveis.`
 } : {
-    help: "Available commands:\n  whoami   show my biography\n  funfact  show a personal fun fact\n  neofetch inspect the system\n  help     list available commands\n  clear    clear the terminal",
+    help: "Available commands:\n  whoami   show my biography\n  guitar   play my guitar solo with sound\n  funfact  show a personal fun fact\n  neofetch inspect the system\n  help     list available commands\n  clear    clear the terminal",
     funfact: "Linux user since 2010, vegan since 2018, autistic since forever.",
     neofetch: "Dude, you are on a website.",
     unknown: command => `command not found: ${command}. Type 'help' to see the available commands.`
@@ -40,7 +40,7 @@ function initializeProfileToggles(root = document) {
             image.dataset.switching = "true";
             const showingDefault = image.src === defaultProfile.image;
             const nextProfile = showingDefault ? alternateProfile : defaultProfile;
-            const transitionTime = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500;
+            const transitionTime = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 250;
 
             image.style.opacity = 0;
 
@@ -65,6 +65,89 @@ function initializeProfileToggles(root = document) {
     });
 }
 
+function initializeSolo(solo, motionPreference) {
+    const video = solo.querySelector("video");
+    const controls = solo.querySelector(".solo-controls");
+    const play = solo.querySelector(".solo-play");
+    const icon = play.querySelector("path");
+    const sound = solo.querySelector(".solo-sound");
+    const soundText = sound.querySelector("span");
+    const hearLabel = soundText.textContent;
+    const time = solo.querySelector(".solo-time");
+    const strings = solo.querySelector(".solo-strings");
+    const labels = portuguese
+        ? { play: "Reproduzir o solo", pause: "Pausar", replay: "Repetir", mute: "Silenciar" }
+        : { play: "Play solo", pause: "Pause", replay: "Replay", mute: "Mute" };
+    let autoPreview = !motionPreference.matches && !navigator.connection?.saveData;
+
+    const updateControls = () => {
+        const action = video.ended ? "replay" : video.paused ? "play" : "pause";
+        play.setAttribute("aria-label", labels[action]);
+        play.title = labels[action];
+        icon.setAttribute("d", {
+            play: "M6 3v18l15-9Z",
+            pause: "M5 4h5v16H5zM14 4h5v16h-5z",
+            replay: "M12 5V1L6 7l6 6V8a6 6 0 1 1-6 6H3a9 9 0 1 0 9-9Z"
+        }[action]);
+        soundText.textContent = video.muted ? hearLabel : labels.mute;
+    };
+
+    const start = () => {
+        autoPreview = false;
+        // A blocked autoplay still leaves a usable play button.
+        video.play().catch(updateControls);
+    };
+
+    const hearSolo = () => {
+        video.currentTime = 0;
+        video.muted = false;
+        start();
+    };
+
+    play.addEventListener("click", () => {
+        if (video.paused) start();
+        else video.pause();
+    });
+    sound.addEventListener("click", () => {
+        if (video.muted) hearSolo();
+        else video.muted = true;
+    });
+    for (const event of ["play", "pause", "ended", "volumechange"]) {
+        video.addEventListener(event, updateControls);
+    }
+    video.addEventListener("timeupdate", () => {
+        if (!video.duration) return;
+        strings.style.setProperty("--played", (100 * video.currentTime / video.duration) + "%");
+        const seconds = Math.ceil(video.duration - video.currentTime);
+        time.textContent = "0:" + String(seconds).padStart(2, "0");
+    });
+    video.addEventListener("error", () => {
+        controls.hidden = true;
+    });
+    video.hidden = false;
+    controls.hidden = Boolean(video.error);
+    updateControls();
+
+    let previewObserver;
+    const observePreview = () => {
+        if (previewObserver || !("IntersectionObserver" in window)) return;
+        previewObserver = new IntersectionObserver(([entry]) => {
+            if (entry.intersectionRatio < 0.15) video.pause();
+            else if (entry.intersectionRatio >= 0.6 && autoPreview && !document.hidden) start();
+        }, { threshold: [0.15, 0.6] });
+        previewObserver.observe(video);
+    };
+    solo.querySelectorAll("a").forEach(link => link.addEventListener("click", () => video.pause()));
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) video.pause();
+    });
+    motionPreference.addEventListener("change", () => {
+        autoPreview = false;
+        video.pause();
+    });
+    return { video, hearSolo, observePreview };
+}
+
 const terminalForm = document.getElementById("terminalForm");
 const terminalInput = document.getElementById("terminalInput");
 const terminalHistory = document.getElementById("terminalHistory");
@@ -74,144 +157,147 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
     const whoamiMarkup = initialWhoamiOutput.innerHTML;
     const terminal = terminalHistory.closest(".terminal");
     const initialCommandText = terminalHistory.querySelector(".terminal-command .terminal-command-text");
+    const guitarCommand = terminalHistory.querySelector(".guitar-command");
+    const guitarCommandText = guitarCommand.querySelector(".terminal-command-text");
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const wait = (milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds));
-    const nextFrame = () => new Promise((resolve) => window.requestAnimationFrame(resolve));
-    const focusTerminalInput = () => terminalInput.focus({ preventScroll: true });
-    let introCancelled = false;
-
-    const revealOutput = () => {
-        window.releaseTerminalIntro?.();
-        window.CSS?.highlights?.delete("terminal-unrevealed");
-        window.CSS?.highlights?.delete("terminal-typing-caret");
-        initialWhoamiOutput.classList.remove("terminal-output-streaming", "terminal-output-streaming-active");
-        terminal?.classList.remove("terminal-intro-running");
-    };
-
-    const cancelIntro = () => {
-        introCancelled = true;
-        revealOutput();
-    };
-
-    const handleMotionChange = (event) => {
-        if (event.matches) cancelIntro();
-    };
-
-    const prepareOutputStream = (output) => {
-        // Highlight ranges affect only the paint, never the original text or links.
-        const unrevealed = new Highlight();
-        const groups = Array.from(output.querySelectorAll(":scope > p")).map((paragraph) => {
-            const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-            const textNodes = [];
-            let node = walker.nextNode();
-
-            while (node) {
-                const text = node.nodeValue;
-                if (text.trim()) {
-                    const range = document.createRange();
-                    range.selectNodeContents(node);
-                    unrevealed.add(range);
-                    textNodes.push({ node, text, range });
-                }
-                node = walker.nextNode();
-            }
-
-            return { paragraph, textNodes };
-        });
-
-        const characterCount = groups.reduce(
-            (total, group) => total + group.textNodes.reduce((subtotal, item) => subtotal + item.text.length, 0),
-            0
-        );
-
-        CSS.highlights.set("terminal-unrevealed", unrevealed);
-        return { groups, characterCount, unrevealed };
-    };
-
-    const streamOutput = async (output, outputStream) => {
-        const { groups, characterCount, unrevealed } = outputStream;
-        const charactersPerFrame = Math.max(1, Math.ceil(characterCount / 230));
-        const caret = document.createRange();
-
-        await wait(180);
-        if (introCancelled) return;
-        output.classList.add("terminal-output-streaming-active");
-        CSS.highlights.set("terminal-typing-caret", new Highlight(caret));
-
-        for (const { textNodes } of groups) {
-            for (const { node, text, range } of textNodes) {
-                let position = 0;
-
-                while (position < text.length) {
-                    if (introCancelled) return;
-                    const variableBatch = Math.max(
-                        1,
-                        Math.round(charactersPerFrame * (0.75 + Math.random() * 0.5))
-                    );
-                    position = Math.min(position + variableBatch, text.length);
-                    range.setStart(node, position);
-                    caret.setStart(node, position);
-                    caret.setEnd(node, Math.min(position + 1, text.length));
-                    await nextFrame();
-                }
-                unrevealed.delete(range);
-            }
-        }
-
-        CSS.highlights.delete("terminal-typing-caret");
-        await wait(180);
-    };
-
-    const playTerminalIntro = async () => {
-        const supportsTextReveal = window.CSS?.highlights && typeof window.Highlight === "function"
-            && CSS.supports("selector(::highlight(terminal-unrevealed))");
-        // If startup timed out or the user already focused the terminal, leave it readable.
-        if (!terminal || !initialCommandText || motionPreference.matches || !supportsTextReveal
-            || !document.documentElement.classList.contains("terminal-intro-pending")) {
-            window.releaseTerminalIntro?.();
-            if (document.activeElement === document.body) focusTerminalInput();
+    // Keep a single player outside the copied biography, even after clear.
+    const solo = document.getElementById("solo");
+    const player = initializeSolo(solo, motionPreference);
+    const playTerminalIntro = () => {
+        const skip = terminal.querySelector(".skip-intro");
+        if (!document.documentElement.classList.contains("terminal-intro-pending")) {
+            player.observePreview();
             return;
         }
 
-        const command = "whoami";
-
-        try {
-            terminal.classList.add("terminal-intro-running");
-            terminalHistory.setAttribute("aria-live", "off");
-            initialWhoamiOutput.classList.add("terminal-output-streaming");
-            const outputStream = prepareOutputStream(initialWhoamiOutput);
-            // Keyboard users can read and activate every biography link immediately.
-            initialWhoamiOutput.addEventListener("focusin", cancelIntro);
-            motionPreference.addEventListener("change", handleMotionChange);
-            initialCommandText.classList.add("terminal-command-typing");
-            initialCommandText.textContent = "";
-            // Hand off to the highlight animation only once its first frame is ready.
-            window.releaseTerminalIntro?.();
-
-            await wait(350);
-
-            for (const character of command) {
-                if (introCancelled) return;
-                initialCommandText.textContent += character;
-                await wait(350 + Math.random() * 150);
-            }
-
-            await wait(280);
+        const listeners = new AbortController();
+        const { signal } = listeners;
+        const whoami = initialCommandText.textContent;
+        const guitar = guitarCommandText.textContent;
+        let frame;
+        const finish = () => {
+            cancelAnimationFrame(frame);
+            listeners.abort();
+            window.releaseTerminalIntro();
+            CSS.highlights.delete("terminal-unrevealed");
+            CSS.highlights.delete("terminal-typing-caret");
+            terminal.classList.remove("terminal-intro-running", "typing-guitar", "showing-guitar");
             initialCommandText.classList.remove("terminal-command-typing");
-            await streamOutput(initialWhoamiOutput, outputStream);
-        } catch (error) {
-            console.error("Terminal intro failed:", error);
-        } finally {
-            revealOutput();
-            initialWhoamiOutput.removeEventListener("focusin", cancelIntro);
-            motionPreference.removeEventListener("change", handleMotionChange);
-            initialCommandText.textContent = command;
-            initialCommandText.classList.remove("terminal-command-typing");
+            initialCommandText.textContent = whoami;
+            guitarCommandText.classList.remove("terminal-command-typing");
+            guitarCommandText.textContent = guitar;
             terminalHistory.setAttribute("aria-live", "polite");
-            if (!introCancelled && (document.activeElement === document.body || terminal.contains(document.activeElement))) {
-                focusTerminalInput();
+            if (document.activeElement === skip) initialWhoamiOutput.querySelector("a").focus({ preventScroll: true });
+            skip.hidden = true;
+            player.observePreview();
+        };
+
+        // Animate only paint. Real text, line breaks and links stay in the document.
+        const hidden = new Highlight();
+        const caret = new Highlight();
+
+        terminalHistory.setAttribute("aria-live", "off");
+        terminal.classList.add("terminal-intro-running");
+        CSS.highlights.set("terminal-unrevealed", hidden);
+        CSS.highlights.set("terminal-typing-caret", caret);
+        skip.hidden = false;
+        window.releaseTerminalIntro();
+
+        skip.addEventListener("click", finish, { signal });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") finish();
+        }, { signal });
+        initialWhoamiOutput.addEventListener("focusin", finish, { signal });
+        solo.addEventListener("focusin", finish, { signal });
+        motionPreference.addEventListener("change", finish, { signal });
+
+        const typeCommand = (element, command, delay, onComplete) => {
+            element.classList.add("terminal-command-typing");
+            element.textContent = "";
+            let nextKey = performance.now() + 350;
+            let typed = 0;
+            const tick = now => {
+                while (typed < command.length && now >= nextKey) {
+                    element.textContent += command[typed++];
+                    nextKey += delay + Math.random() * 150;
+                }
+                if (typed === command.length && now >= nextKey + 280) {
+                    element.classList.remove("terminal-command-typing");
+                    onComplete();
+                    return;
+                }
+                frame = requestAnimationFrame(tick);
+            };
+            frame = requestAnimationFrame(tick);
+        };
+
+        const showGuitar = () => {
+            const showPerformance = () => {
+                terminal.classList.add("showing-guitar");
+                player.observePreview();
+                typeOutput(solo.querySelectorAll(".solo-copy p"), 1200, finish);
+            };
+            const typeGuitar = () => typeCommand(guitarCommandText, guitar, 115, showPerformance);
+            terminal.classList.add("typing-guitar");
+            guitarCommandText.textContent = "";
+            // Let readers finish the bio before the next prompt types below the fold.
+            if (!("IntersectionObserver" in window)) return typeGuitar();
+            const observer = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                observer.disconnect();
+                // A direct jump to the player can skip over the prompt entirely.
+                if (guitarCommand.getBoundingClientRect().bottom <= 0) finish();
+                else typeGuitar();
+            });
+            signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+            observer.observe(guitarCommand);
+            observer.observe(solo);
+        };
+
+        const typeOutput = (paragraphs, duration, onComplete) => {
+            const parts = [];
+            let length = 0;
+            for (const paragraph of paragraphs) {
+                const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                    if (!node.data.trim()) continue;
+                    const range = document.createRange();
+                    range.selectNodeContents(node);
+                    hidden.add(range);
+                    parts.push({ node, range, offset: length });
+                    length += node.length;
+                }
             }
-        }
+            const start = performance.now();
+            const tick = now => {
+                const elapsed = now - start;
+                if (elapsed >= duration) {
+                    hidden.clear();
+                    caret.clear();
+                    onComplete();
+                    return;
+                }
+                const position = Math.floor(length * elapsed / duration);
+                caret.clear();
+                for (const { node, range, offset } of parts) {
+                    if (offset > position) break;
+                    if (position >= offset + node.length) {
+                        hidden.delete(range);
+                        continue;
+                    }
+                    range.setStart(node, position - offset);
+                    const cursor = range.cloneRange();
+                    cursor.setEnd(node, position - offset + 1);
+                    caret.add(cursor);
+                    break;
+                }
+                frame = requestAnimationFrame(tick);
+            };
+            frame = requestAnimationFrame(tick);
+        };
+        typeCommand(initialCommandText, whoami, 350, () => {
+            typeOutput(initialWhoamiOutput.querySelectorAll(".bio-intro"), 2400, showGuitar);
+        });
     };
 
     const appendCommand = (command) => {
@@ -242,8 +328,18 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         const output = document.createElement("div");
         output.className = "terminal-output";
         output.innerHTML = whoamiMarkup;
+        // Repeating whoami should not create a second page heading.
+        if (terminalHistory.querySelector("h1")) {
+            const name = output.querySelector("h1");
+            const heading = document.createElement("h2");
+            heading.className = name.className;
+            heading.textContent = name.textContent;
+            name.replaceWith(heading);
+        }
         terminalHistory.insertBefore(output, terminalForm);
         initializeProfileToggles(output);
+        terminalHistory.insertBefore(guitarCommand, terminalForm);
+        terminalHistory.insertBefore(solo, terminalForm);
     };
 
     terminalForm.addEventListener("submit", (event) => {
@@ -261,6 +357,12 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             case "whoami":
                 appendWhoami();
                 break;
+            case "guitar":
+                guitarCommand.remove();
+                terminalHistory.insertBefore(solo, terminalForm);
+                solo.scrollIntoView({ block: "center" });
+                player.hearSolo();
+                break;
             case "help":
                 appendMessage(terminalText.help);
                 break;
@@ -271,6 +373,9 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
                 appendMessage(terminalText.neofetch);
                 break;
             case "clear":
+                player.video.pause();
+                player.video.muted = true;
+                player.video.currentTime = 0;
                 Array.from(terminalHistory.children).forEach((child) => {
                     if (child !== terminalForm) {
                         child.remove();
