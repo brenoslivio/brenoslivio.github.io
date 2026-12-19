@@ -74,11 +74,20 @@ function initializeSolo(solo, motionPreference) {
     const soundText = sound.querySelector("span");
     const hearLabel = soundText.textContent;
     const time = solo.querySelector(".solo-time");
-    const strings = solo.querySelector(".solo-strings");
+    const progress = solo.querySelector(".solo-progress");
+    const direction = solo.querySelector(".solo-direction");
+    const joke = solo.querySelector(".solo-joke");
+    const reverseLabel = direction.getAttribute("aria-label");
+    direction.title = reverseLabel;
+    const forwardSrc = video.getAttribute("src");
+    const initialTime = time.textContent;
     const labels = portuguese
-        ? { play: "Reproduzir o solo", pause: "Pausar", replay: "Repetir", mute: "Silenciar" }
-        : { play: "Play solo", pause: "Pause", replay: "Replay", mute: "Mute" };
+        ? { play: "Reproduzir o solo", pause: "Pausar", replay: "Repetir", mute: "Silenciar",
+            forward: "Reproduzir no sentido original", unavailable: "Versão invertida indisponível." }
+        : { play: "Play solo", pause: "Pause", replay: "Replay", mute: "Mute",
+            forward: "Play forward", unavailable: "Reverse playback unavailable." };
     let autoPreview = !motionPreference.matches && !navigator.connection?.saveData;
+    let reversed = false;
 
     const updateControls = () => {
         const action = video.ended ? "replay" : video.paused ? "play" : "pause";
@@ -98,10 +107,39 @@ function initializeSolo(solo, motionPreference) {
         video.play().catch(updateControls);
     };
 
-    const hearSolo = () => {
-        video.currentTime = 0;
+    const updateProgress = () => {
+        const duration = video.duration;
+        const played = duration ? 100 * video.currentTime / duration : 0;
+        progress.style.setProperty("--played", played + "%");
+        progress.setAttribute("aria-valuenow", Math.round(played));
+        const seconds = Math.ceil(duration - video.currentTime);
+        time.textContent = duration ? "0:" + String(seconds).padStart(2, "0") : initialTime;
+    };
+
+    const rewind = (reverse) => {
+        video.pause();
+        if (reverse !== reversed) {
+            reversed = reverse;
+            // The reversed MP4 includes the audio and loads only on demand.
+            video.src = reversed ? video.dataset.reverseSrc : forwardSrc;
+            progress.classList.toggle("is-reversed", reversed);
+            direction.title = reversed ? labels.forward : reverseLabel;
+            direction.setAttribute("aria-label", direction.title);
+            joke.hidden = true;
+        } else {
+            video.currentTime = 0;
+        }
+        updateProgress();
+    };
+    const hearSolo = (reverse = false) => {
+        rewind(reverse);
         video.muted = false;
         start();
+    };
+    const reset = () => {
+        rewind(false);
+        video.muted = true;
+        updateControls();
     };
 
     play.addEventListener("click", () => {
@@ -109,19 +147,26 @@ function initializeSolo(solo, motionPreference) {
         else video.pause();
     });
     sound.addEventListener("click", () => {
-        if (video.muted) hearSolo();
+        if (video.muted) hearSolo(reversed);
         else video.muted = true;
+    });
+    direction.addEventListener("click", () => hearSolo(!reversed));
+    video.addEventListener("playing", () => {
+        joke.hidden = !reversed;
     });
     for (const event of ["play", "pause", "ended", "volumechange"]) {
         video.addEventListener(event, updateControls);
     }
-    video.addEventListener("timeupdate", () => {
-        if (!video.duration) return;
-        strings.style.setProperty("--played", (100 * video.currentTime / video.duration) + "%");
-        const seconds = Math.ceil(video.duration - video.currentTime);
-        time.textContent = "0:" + String(seconds).padStart(2, "0");
-    });
+    video.addEventListener("timeupdate", updateProgress);
+    video.addEventListener("loadedmetadata", updateProgress);
     video.addEventListener("error", () => {
+        if (!video.error) return;
+        if (reversed) {
+            reset();
+            direction.hidden = true;
+            solo.querySelector(".solo-note").textContent = labels.unavailable;
+            return;
+        }
         controls.hidden = true;
     });
     video.hidden = false;
@@ -145,7 +190,7 @@ function initializeSolo(solo, motionPreference) {
         autoPreview = false;
         video.pause();
     });
-    return { video, hearSolo, observePreview };
+    return { reset, hearSolo, observePreview };
 }
 
 const terminalForm = document.getElementById("terminalForm");
@@ -165,8 +210,15 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
     const player = initializeSolo(solo, motionPreference);
     const playTerminalIntro = () => {
         const skip = terminal.querySelector(".skip-intro");
-        if (!document.documentElement.classList.contains("terminal-intro-pending")) {
+        const canFocusInput = () => document.activeElement === document.body || document.activeElement === skip;
+        const ready = () => {
+            // Leave focus on any link or player control the visitor has chosen.
+            if (canFocusInput()) terminalInput.focus({ preventScroll: true });
+            skip.hidden = true;
             player.observePreview();
+        };
+        if (!document.documentElement.classList.contains("terminal-intro-pending")) {
+            ready();
             return;
         }
 
@@ -190,9 +242,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
                 element.textContent = command;
             }
             terminalHistory.setAttribute("aria-live", "polite");
-            if (document.activeElement === skip) initialWhoamiOutput.querySelector("a").focus({ preventScroll: true });
-            skip.hidden = true;
-            player.observePreview();
+            ready();
         };
 
         // Animate only paint. Real text, line breaks and links stay in the document.
@@ -209,6 +259,11 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         skip.addEventListener("click", finish, { signal });
         document.addEventListener("keydown", event => {
             if (event.key === "Escape") finish();
+            // Focus before the browser inserts the first character of a command.
+            else if (canFocusInput() && /^[a-z]$/i.test(event.key) &&
+                !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.altKey && !event.isComposing) {
+                finish();
+            }
         }, { signal });
         initialWhoamiOutput.addEventListener("focusin", finish, { signal });
         listing.addEventListener("focusin", finish, { signal });
@@ -360,6 +415,11 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         terminalHistory.insertBefore(solo, terminalForm);
     };
 
+    // Keep the page still on autofocus, then reveal the prompt as the visitor types.
+    terminalInput.addEventListener("input", () => {
+        terminalForm.scrollIntoView({ block: "nearest" });
+    });
+
     terminalForm.addEventListener("submit", (event) => {
         event.preventDefault();
 
@@ -371,7 +431,8 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         terminalInput.value = "";
         appendCommand(command);
 
-        switch (command.toLowerCase()) {
+        const name = command.toLowerCase();
+        switch (name) {
             case "whoami":
                 appendWhoami();
                 break;
@@ -394,9 +455,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
                 appendMessage(terminalText.neofetch);
                 break;
             case "clear":
-                player.video.pause();
-                player.video.muted = true;
-                player.video.currentTime = 0;
+                player.reset();
                 Array.from(terminalHistory.children).forEach((child) => {
                     if (child !== terminalForm) {
                         child.remove();
@@ -407,7 +466,11 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
                 appendMessage(terminalText.unknown(command), true);
         }
 
-        terminalInput.focus();
+        terminalInput.focus({ preventScroll: true });
+        // Keep short responses and the next prompt together. Leave long output at its start.
+        if (name !== "whoami" && name !== "guitar") {
+            terminalForm.scrollIntoView({ block: "nearest" });
+        }
     });
 
     playTerminalIntro();

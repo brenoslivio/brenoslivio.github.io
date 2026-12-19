@@ -310,12 +310,27 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     letter-spacing: -0.035em;
 }
 .profile-role {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25em;
+    overflow: hidden;
     color: var(--link);
-    font-size: 1.125em;
-    font-weight: 500;
-    margin: 0.25rem 0 1.15rem;
+    font-size: 1.0625em;
+    line-height: 1.45;
+    font-weight: 600;
+    margin: 0.5rem 0 1.15rem;
 }
-.profile-role span { font-size: 0.8em; color: var(--muted); font-weight: 400; }
+.profile-role > span { position: relative; text-wrap: balance; }
+/* Clip the separator when its phrase wraps to the start of a line. */
+.profile-role [aria-hidden] {
+    position: absolute;
+    right: 100%;
+    width: 1.25em;
+    text-align: center;
+    font-weight: 400;
+    color: var(--muted);
+}
+.profile-role small { font-size: 0.85em; color: var(--muted); font-weight: 400; white-space: nowrap; }
 .bio, .bio-more { max-width: 70ch; }
 .bio-intro { margin-bottom: 0.8em; }
 .terminal-output p a { color: #f0a9f3; }
@@ -455,7 +470,7 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     margin: 0;
     font-size: 1.25rem;
     text-wrap: balance;
-    color: #6fe58d;
+    color: var(--link);
 }
 
 .solo svg {
@@ -467,8 +482,16 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     max-width: 54ch;
 }
 
+.solo .solo-subtitle {
+    margin-top: 0.25rem;
+    color: #cec9d7;
+    font-size: 1rem;
+    font-style: italic;
+    text-wrap: balance;
+}
+
 .solo-track {
-    color: #b3bcb9;
+    color: var(--muted);
     font-size: 0.9rem;
 }
 
@@ -522,13 +545,30 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     font-size: 0.875rem;
 }
 
-/* Six strings, lit from the left as the solo plays. */
-.solo-strings {
+/* Keep the strand ends fixed while the illuminated portion changes direction. */
+.solo-progress {
     width: 100%;
-    height: 16px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--link);
+    font: 1rem/1.5 Iosevka, var(--mono);
     margin-bottom: 0.2rem;
-    background: linear-gradient(to right, #6fe58d var(--played, 0%), #51605a 0);
-    mask-image: repeating-linear-gradient(#000 0 1px, transparent 1px 3px);
+}
+
+.solo-helix {
+    flex: 1;
+    height: 20px;
+    background: linear-gradient(to right, var(--purple) var(--played, 0%), #795979 0);
+    mask: url("/imgs/solo-helix.svg") center / 48px 20px round no-repeat;
+}
+
+.solo-progress.is-reversed .solo-helix {
+    background-image: linear-gradient(to left, var(--purple) var(--played, 0%), #795979 0);
+}
+
+.solo-progress.is-reversed ~ .solo-direction svg {
+    transform: scaleX(-1);
 }
 
 .solo-controls button {
@@ -542,13 +582,13 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     border-radius: 4px;
     padding: 0 0.5rem;
     background: transparent;
-    color: #6fe58d;
+    color: var(--link);
     font: inherit;
     cursor: pointer;
 }
 
 .solo-controls button:hover {
-    background: #15241b;
+    background: #322539;
 }
 
 .solo-controls .solo-play {
@@ -558,7 +598,22 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
 
 .solo-time {
     margin-left: auto;
-    color: #b3bcb9;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.solo-note {
+    width: 100%;
+    min-height: 1.6em;
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.solo-player { container-type: inline-size; }
+@container (max-width: 18rem) {
+    .solo-controls button { padding-inline: 0.25rem; }
+    .solo-sound svg { display: none; }
 }
 
 .terminal-message {
@@ -595,6 +650,11 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     color: #ffffff;
     font: inherit;
     caret-color: var(--purple);
+}
+
+/* The block cursor takes the native caret's place while the prompt is empty. */
+.terminal-input-row input:placeholder-shown {
+    caret-color: transparent;
 }
 
 .terminal-cursor {
