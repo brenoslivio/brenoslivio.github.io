@@ -310,25 +310,12 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     letter-spacing: -0.035em;
 }
 .profile-role {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1.25em;
-    overflow: hidden;
+    text-wrap: balance;
     color: var(--link);
     font-size: 1.0625em;
     line-height: 1.45;
     font-weight: 600;
     margin: 0.5rem 0 1.15rem;
-}
-.profile-role > span { position: relative; text-wrap: balance; }
-/* Clip the separator when its phrase wraps to the start of a line. */
-.profile-role [aria-hidden] {
-    position: absolute;
-    right: 100%;
-    width: 1.25em;
-    text-align: center;
-    font-weight: 400;
-    color: var(--muted);
 }
 .profile-role small { font-size: 0.85em; color: var(--muted); font-weight: 400; white-space: nowrap; }
 .bio, .bio-more { max-width: 70ch; }
