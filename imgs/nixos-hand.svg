@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 975" role="img" aria-labelledby="title desc">
+  <title id="title">The NixOS Hand, small icon</title>
+  <desc id="desc">A raised hand with a bold two-tone snowflake in its palm.</desc>
+  <path fill="none" stroke="#CE99F8" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"
+    d="M247 685V246Q279 183 345 224V137Q383 71 440 127V67
+      Q489 5 535 67V142Q595 92 630 152V438
+      Q652 307 759 342Q737 472 749 689
+      C730 837 645 933 499 933S247 823 247 685Z
+      M345 224V455M440 127V419M535 142V419M630 438V455"/>
+  <g transform="translate(498 689)">
+    <g transform="scale(1.06)" fill="#BE38B0">
+      <path id="branch" fill-rule="evenodd" d="M-140-58 -114-103H-76L-95-136 -82-159H-56L-24-103H-10L16-58Z"/>
+      <use href="#branch" transform="rotate(60)" fill="#CE99F8"/>
+      <use href="#branch" transform="rotate(120)"/>
+      <use href="#branch" transform="rotate(180)" fill="#CE99F8"/>
+      <use href="#branch" transform="rotate(240)"/>
+      <use href="#branch" transform="rotate(300)" fill="#CE99F8"/>
+    </g>
+  </g>
+</svg>

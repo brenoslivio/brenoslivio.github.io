@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 975" role="img" aria-labelledby="title desc">
+  <title id="title">Ahimsa × Biology</title>
+  <desc id="desc">A tilted DNA double helix framed by the spokes of the Ahimsa wheel.</desc>
+  <path fill="none" stroke="#CE99F8" stroke-width="20.25" stroke-linecap="round" stroke-linejoin="round"
+    d="M257 695L258 224
+      C277 174 316 189 346.5 209V111
+      C371 70 408 81 436 111V43
+      C463 4 499 5 528.3 43L528.8 129
+      C568 86 605 95 624.7 136V455
+      C629 281 720 313 751.6 328
+      C729 429 737 607 743.7 705
+      C730 846 654 948.3 506 948.3
+      C346 948.3 257 822 257 695Z
+      M346.5 209V484M436 111V453.5M528.8 129L530.2 447M624.7 455V482.7"/>
+  <g transform="translate(501 704)">
+    <g fill="none" stroke="#BE38B0">
+      <circle r="180" stroke-width="16"/>
+      <circle r="152.5" stroke-width="55" stroke-dasharray="17.9660 21.9584" stroke-dashoffset="8.9830"/>
+      <circle r="125" stroke-width="10"/>
+    </g>
+    <g transform="rotate(32)" fill="none" stroke-linecap="round">
+      <path stroke="#BE38B0" stroke-width="9" d="M-38-81H38M-25-64H25M-30-23H30M-40 0H40M-30 23H30M-25 64H25M-38 81H38"/>
+      <path stroke="#CE99F8" stroke-width="16" d="M-43-91C-43-45 43-46 43 0C43 15 33 26 20 34M-20 57Q-43 72-43 91M43-91Q43-72 20-57M-20-34C-33-26-43-15-43 0C-43 46 43 45 43 91"/>
+    </g>
+  </g>
+</svg>

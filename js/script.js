@@ -410,9 +410,6 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         }
         terminalHistory.insertBefore(output, terminalForm);
         initializeProfileToggles(output);
-        terminalHistory.insertBefore(listing.cloneNode(true), terminalForm);
-        terminalHistory.insertBefore(guitarCommand, terminalForm);
-        terminalHistory.insertBefore(solo, terminalForm);
     };
 
     // Keep the page still on autofocus, then reveal the prompt as the visitor types.

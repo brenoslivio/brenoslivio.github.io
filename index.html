@@ -32,11 +32,11 @@
   <meta name="twitter:image" content="https://breno.science/imgs/me_square.jpg">
   <meta name="twitter:image:alt" content="Portrait of Breno Livio Silva de Almeida">
 
-  <link rel="icon" href="imgs/NixOS.svg" type="image/svg+xml">
+  <link rel="icon" href="imgs/nixos-hand.svg" type="image/svg+xml">
   <script>
     (() => {
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (motion.matches || !window.CSS?.highlights || typeof window.Highlight !== "function"
+      if (location.hash === "#solo" || motion.matches || !window.CSS?.highlights || typeof window.Highlight !== "function"
           || !CSS.supports("selector(::highlight(terminal-unrevealed))")) return;
 
       // Prepare before the body can paint; keep the biography in the HTML.
@@ -406,6 +406,6 @@
   </footer>
   <script src="/js/site.js?v=footer-1"></script>
   <script src="/js/media.js"></script>
-  <script src="js/script.js?v=home-17"></script>
+  <script src="js/script.js?v=home-18"></script>
 </body>
 </html>

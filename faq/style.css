@@ -191,15 +191,6 @@ main {
     min-width: 10rem;
 }
 
-.music-video {
-    display: block;
-    width: 100%;
-    max-width: 35rem;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    border: 0;
-}
-
 figure {
     position: relative; 
     text-align: center;

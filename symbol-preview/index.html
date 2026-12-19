@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../imgs/NixOS.svg">
+  <title>Ahimsa studies | Breno Livio Silva de Almeida</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body data-surface="dark">
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Breno Livio Silva de Almeida</p>
+        <h1>Ahimsa <span>studies</span></h1>
+      </div>
+      <div class="references">
+        <button class="reference" type="button" aria-label="Enlarge the supplied Ahimsa hand">
+          <img width="58" height="58" src="reference.png" alt="">
+          <span>Reference hand<small>Original image</small></span>
+        </button>
+        <button class="original" type="button" aria-label="Enlarge the current NixOS favicon">
+          <img width="58" height="58" src="../imgs/NixOS.svg" alt="">
+          <span>Current favicon<small>NixOS</small></span>
+        </button>
+      </div>
+    </header>
+
+    <section aria-label="Compare five designs">
+      <div class="toolbar">
+        <div class="switch" role="group" aria-label="Artwork">
+          <button data-variant="full" aria-pressed="true">Full mark</button>
+          <button data-variant="small" aria-pressed="false">Small icon</button>
+        </div>
+        <div class="switch" role="group" aria-label="Background">
+          <button data-bg="dark" aria-pressed="true">Dark</button>
+          <button data-bg="white" aria-pressed="false">White</button>
+          <button data-bg="grid" aria-pressed="false">Grid</button>
+        </div>
+        <label><input type="checkbox" id="palm-detail"> Palm detail</label>
+        <label><input type="checkbox" id="mono"> Monochrome</label>
+      </div>
+      <div id="concepts"></div>
+      <noscript>Enable JavaScript to compare the designs, or <a href="marks/">browse the SVG files</a>.</noscript>
+      <div class="bundle">
+        <a href="ahimsa-svg.zip" download>Download all SVGs (ZIP)</a>
+        <span>Five designs in full and small sizes, in color and monochrome.</span>
+      </div>
+    </section>
+
+    <section class="sizes" aria-labelledby="sizes-title">
+      <h2 id="sizes-title">At actual size</h2>
+      <p>Small icons at 16, 32 and 48 pixels. Full marks at 64 and 128 pixels.</p>
+      <div id="samples"></div>
+    </section>
+    <footer>
+      <span class="swatches"><span>#BE38B0</span><span>#CE99F8</span></span>
+      <span>Transparent SVGs, 975 × 975 viewBox</span>
+    </footer>
+  </main>
+
+  <dialog aria-labelledby="detail-title">
+    <div class="detail-top">
+      <h2 id="detail-title"></h2>
+      <button id="close" aria-label="Close preview" autofocus>×</button>
+    </div>
+    <div class="canvas large"><img id="detail-image" class="art" alt=""></div>
+    <div class="detail-bottom">
+      <button id="previous">Previous</button>
+      <a id="open-svg" target="_blank" rel="noopener">Open SVG</a>
+      <button id="next">Next</button>
+    </div>
+  </dialog>
+</body>
+</html>
