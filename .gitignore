@@ -1,2 +1,5 @@
 /_site/
 /capybara/*.pdf
+/.codex-attachments/
+/symbol-preview/
+/*-preview.html
