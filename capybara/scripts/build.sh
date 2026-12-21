@@ -35,6 +35,7 @@ cp -- index.html style.css media.css robots.txt sitemap.xml CNAME \
   google*.html "$site_dir/"
 cp -R -- js imgs fonts research works events road faq pt-br "$site_dir/"
 python3 capybara/scripts/render-road.py "$site_dir"
+python3 capybara/scripts/update-sitemap.py "$site_dir/sitemap.xml"
 
 echo "Building both CVs with embedded link version $link_version"
 for name in cv cv-short; do

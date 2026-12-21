@@ -100,7 +100,7 @@
   *#link("https://autoaipandemics.icmc.usp.br/")[AutoAI-Pandemics].*
   AI4PEP collaboration across Brazil, Germany, Canada, and the UK developing accessible AI for epidemic preparedness and biological-data analysis.
   *CAD 362,500 awarded in 2023* for four years, supported by IDRC and UK International Development.
-  I contribute to BioAutoML-FAST and publications on AutoAI Hub and Dominique.
+  I contribute to BioAutoML-FAST and co-authored the paper on Dominique.
   #link("https://ai4pep.org/brazil/")[AI4PEP Brazil hub], #link("https://agencia.fapesp.br/projeto-propoe-criar-plataforma-baseada-em-inteligencia-artificial-para-ajudar-no-combate-a-epidemias/44935")[Funding announcement].
 ]
 #entry[2024 – Present][
@@ -162,7 +162,7 @@
     links: (("Recipients", "https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2025"), ("USP award report", "https://icmc.usp.br/noticias/7263-google-seleciona-aluno-da-usp-sao-carlos-para-programa-internacional-de-bolsas-de-pesquisa")), selected: true),
   (year: [2025], title: [ISME Scholar Mobility Fund], currency: "EUR", amount: 2300,
     detail: ([Awarded by the International Society for Microbial Ecology for a research visit to UFZ, Leipzig, in July 2026.], [The programme supports international research and training visits by graduate students and postdoctoral researchers to advance microbial ecology and collaboration with host laboratories.]), selected-sentence: 0,
-    links: (("Programme", "https://isme-microbes.org/public/scholar-fund/"), ("USP visit report", "https://saocarlos.usp.br/projeto-premiado-do-icmc-avanca-e-amplia-uso-de-inteligencia-artificial-em-estudos-de-dna-rna-e-proteinas/")), selected: true),
+    links: (("Programme", "https://isme-microbes.org/public/scholar-fund/"), ("USP visit report", "https://www.icmc.usp.br/noticias/7687-projeto-premiado-do-icmc-avanca-e-amplia-uso-de-inteligencia-artificial-em-estudos-de-dna-rna-e-proteinas")), selected: true),
   (year: [2024], title: [FAPESP Doctoral Scholarship], currency: "BRL", amount: 453168,
     detail: [_Decoding the language of life: Towards protein classification and design through large language models_. São Paulo Research Foundation (FAPESP); competitive, peer-reviewed; grant \#2024/10958-1.],
     links: (("FAPESP grant record", "https://bv.fapesp.br/en/bolsas/221592/"),), selected: true),
@@ -243,7 +243,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
     Inaugural award for ICMC-USP undergraduate AI research (2023 edition, presented in February 2024), selected unanimously by the committee on academic relevance, social relevance, alignment with the UN Sustainable Development Goals, and the student's academic performance.
     BioDeepFuse combines deep learning and handcrafted sequence features to make non-coding RNA classification more accessible to life-science researchers.
   ]
-  #link("https://saocarlos.usp.br/projeto-para-empoderar-pesquisadores-em-ciencias-da-vida-vence-premio-j-f-marar-de-inteligencia-artificial-para-a-graduacao/")[USP award announcement].
+  #link("https://www.icmc.usp.br/noticias/6414-projeto-para-empoderar-pesquisadores-em-ciencias-da-vida-vence-premio-j-f-marar-de-inteligencia-artificial-para-a-graduacao")[USP award announcement].
 ]
 #entry([2024], title: [*Prototypes for Humanity.*])[
   BioAutoML selected among 100 projects from nearly 3,000 submissions worldwide.
@@ -267,7 +267,6 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
   entropy: [Bonidia, R. P., Avila Santos, A. P., #strong[de Almeida, B. L.], Stadler, P. F., Nunes da Rocha, U., Sanches, D. S., & De Carvalho, A. C. (2022). Information theory for biological sequence classification: A novel feature extraction technique based on Tsallis entropy. Entropy, 24(10), 1398. #doi-link("https://doi.org/10.3390/e24101398").],
   automl: [Bonidia, R. P., Santos, A. P. A., #strong[de Almeida, B. L.], Stadler, P. F., da Rocha, U. N., Sanches, D. S., & de Carvalho, A. C. (2022). BioAutoML: automated feature engineering and metalearning to predict noncoding RNAs in bacteria. Briefings in Bioinformatics, 23(4), bbac218. #doi-link("https://doi.org/10.1093/bib/bbac218").],
   dominique: [Tavares, D., Barreto, M. C. A., #strong[de Almeida, B. L. S.], Florentino, B., Tetzner, F., Goedert, G., Struchiner, C., Bonidia, R., & de Carvalho, A. (2026). Dominique: An AI-Powered Fact-Checking Chatbot for Democratizing Access to Reliable Information. Oxford Open Digital Health, oqag045. #doi-link("https://doi.org/10.1093/oodh/oqag045").],
-  hub: [#strong[de Almeida, B. L. S.]#super[†], Bonidia, R.#super[†], Florentino, B.#super[†], Barreto, M. C. A.#super[†], Constantino, J. L. R.#super[†], Tavares da Silva, D.#super[†], Zwicker, G. G., Rocha, U., Goedert, G., Struchiner, C., & de Carvalho, A. AutoAI Hub: From data to society, democratizing machine learning for everyone. Oxford Open Digital Health. #strong[Accepted for publication].],
   bsb: [#strong[de Almeida, B. L. S.]#super[†], Queiroz, A. P.#super[†], Santos, A. P. A.#super[†], Bonidia, R. P., da Rocha, U. N., Sanches, D. S., & de Carvalho, A. C. P. D. L. F. (2021, November). Feature importance analysis of non-coding DNA/RNA sequences based on machine learning approaches. In Brazilian Symposium on Bioinformatics (pp. 81-92). Cham: Springer International Publishing. #doi-link("https://doi.org/10.1007/978-3-030-91814-9_8").],
 )
 
@@ -280,8 +279,6 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
 #cv-list(papers.fast)
 == Published Journal Articles
 #cv-list(..("dominique", "small_proteins", "deepfuse", "entropy", "automl").map(k => papers.at(k)))
-== Accepted Journal Articles
-#cv-list(papers.hub)
 == Conference Proceedings
 #cv-list(papers.bsb)
 ]
@@ -320,7 +317,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
   *Metagenome-assembled genome submission to the European Nucleotide Archive.* Lead developer; developed within NFDI4Microbiota.
   #if not short [Provides web and command-line workflows for metadata curation, validation, and genome submission using the MIMAG checklist, plus metadata updates for existing ENA records.]
   #link("https://github.com/NFDI4Microbiota/MAG2ENA")[Code],
-  #link("https://web.app.ufz.de/mag2ena")[Web application].
+  #link("https://web.app.ufz.de/mag2ena/")[Web application].
 ]
 ]
 
@@ -340,7 +337,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
 // personal research and events pages; the official 2025 archive's programme link is unavailable.
 #let vaam_oral_event = [#strong[Oral presentation], VAAM Annual Conference, Berlin, Germany, 22–25 March 2026 (SL-CM-01, Computational Microbiology). #link("https://vaam-kongress.de/fileadmin/vaam/2026/docs/2026/VAAM2026_Abstract_booklet.pdf")[Abstract book].]
 #let vaam_oral = [#strong[de Almeida, B. L. S.], Kamath, S., Santos, A. P. A., Bonidia, R. P., Espíndola-Hernández, P., Stadler, P. F., Wierckx, N., Borchert, E., Rother, D., Oliveira, A., de Carvalho, A. C. P. L. F., & Rocha, U. N. Different protein language models uncover 23.21% of the functional dark matter across 16 million open reading frames recovered from thousands of environmental metagenomes. #vaam_oral_event]
-#let helmholtz_oral_event = [#strong[Oral presentation], Helmholtz AI Conference 2025, Messe Karlsruhe, Rheinstetten, Germany, 5 June 2025. #link("https://haicon.cc/conference-2025/")[Conference archive]]
+#let helmholtz_oral_event = [#strong[Oral presentation], Helmholtz AI Conference 2025, Messe Karlsruhe, Rheinstetten, Germany, 5 June 2025. #link("https://www.helmholtz.de/assets/ai/Conference_programme_HAICON25.pdf#page=12")[Conference programme]]
 #let helmholtz_oral = [#strong[de Almeida, B. L. S.], Kamath, S., Santos, A. P. A., Bonidia, R. P., Espíndola-Hernández, P., Stadler, P. F., Oliveira, A., de Carvalho, A. C. P. L. F., & Rocha, U. N. Unveiling protein domains and families in 183,044 novel orthologs exploring multiple protein language models and over 16 million open reading frames recovered from thousands of terrestrial metagenomes. #helmholtz_oral_event]
 #let bageco_flash_event = [17th Symposium on Genetics and Bacterial Ecology (BAGECO 2025), 2025, Graz, Austria. #strong[Flash talk], 4 July 2025 (FT043). #link("https://bageco.org/fileadmin/bageco/2025/BAGECO2025_Abstractbooklet.pdf#page=257")[Abstract].]
 #let bageco_flash = [#strong[de Almeida, B. L.], Kamath, S., Santos, A. P. A., Bonidia, R. P., Espíndola-Hernández, P., Stadler, P. F., Oliveira, A., de Carvalho, A. C. P. L. F., & Rocha, U. N. Exploration of multiple protein language models and over 16 million open reading frames recovered from thousands of terrestrial metagenomes uncover protein domains and families in 13,486 previously unknown orthologs. In: #bageco_flash_event]
@@ -370,7 +367,7 @@ Awarded approximately *€#money(calc.round(eur-total))* in competitive fellowsh
   for talk in (
     (year: [2026], event: [ISME20, Auckland], subject: [Protein language models for protein-family annotation in environmental metagenomes.], url: isme_program_url),
     (year: [2026], event: [VAAM, Berlin], subject: [Protein language models annotating 453,261 additional orthogroups across microbial evolutionary diversity: 93 bacterial and 10 archaeal phyla.], url: "https://vaam-kongress.de/fileadmin/vaam/2026/docs/2026/VAAM2026_Abstract_booklet.pdf#page=64"),
-    (year: [2025], event: [Helmholtz AI, Messe Karlsruhe], subject: [Protein language models for domain and family annotation of 183,044 novel orthogroups.], url: "https://haicon.cc/conference-2025/"),
+    (year: [2025], event: [Helmholtz AI, Messe Karlsruhe], subject: [Protein language models for domain and family annotation of 183,044 novel orthogroups.], url: "https://www.helmholtz.de/assets/ai/Conference_programme_HAICON25.pdf#page=12"),
   ) {
     entry(talk.year, compact: true)[#strong(link(talk.url, talk.event)) — oral presentation. #talk.subject]
   }

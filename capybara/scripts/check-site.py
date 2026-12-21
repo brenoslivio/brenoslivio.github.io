@@ -1,5 +1,6 @@
 """Check the deployment artifact's PDF hashes and migrated public metadata."""
 
+from datetime import date
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -22,6 +23,7 @@ class Page(HTMLParser):
         super().__init__()
         self.links = []
         self.canonicals = []
+        self.meta = {}
         self.language = None
         self.alternates = {}
         self.language_links = []
@@ -30,6 +32,10 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if tag == "html":
             self.language = attrs.get("lang")
+        if tag == "meta":
+            key = attrs.get("property") or attrs.get("name")
+            if key:
+                self.meta[key] = attrs.get("content", "")
         if tag == "a":
             self.links.append(attrs.get("href", ""))
             if "hreflang" in attrs:
@@ -65,6 +71,11 @@ def check(site):
             page.feed(content)
             assert page.language == lang, path
             assert page.canonicals == [origin + route], path
+            assert page.meta["og:url"] == origin + route, path
+            assert "noindex" not in page.meta["robots"].lower(), path
+            assert page.meta["description"].strip(), path
+            for key in ("title", "description", "image", "image:alt"):
+                assert page.meta["og:" + key] == page.meta["twitter:" + key], path
             assert page.alternates == {
                 "en": origin + english, "pt-BR": origin + portuguese, "x-default": origin + english
             }, path
@@ -80,16 +91,28 @@ def check(site):
                     assert href == f"{target}?v={downloads[target]}", (path, href)
                     cv_links += 1
             assert cv_links, f"No CV download on {path}"
-            for data in re.findall(
-                r'<script type="application/ld\+json">(.*?)</script>', content, re.S
-            ):
-                json.loads(data)
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', content, re.S)
+            entities = []
+            for block in blocks:
+                data = json.loads(block)
+                entities.extend(data.get("@graph", [data]))
+            webpages = [item for item in entities if item.get("@id") == origin + route + "#webpage"]
+            assert len(webpages) == 1, path
+            webpage = webpages[0]
+            assert webpage["url"] == origin + route, path
+            assert webpage["inLanguage"] == lang, path
+            assert webpage["name"] == page.meta["og:title"], path
+            assert webpage["description"] == page.meta["description"] == page.meta["og:description"], path
 
     assert (site / "CNAME").read_text().strip() == "breno.science"
     assert "Sitemap: https://breno.science/sitemap.xml" in (site / "robots.txt").read_text()
     sitemap = ET.parse(site / "sitemap.xml")
-    locations = sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
-    assert {loc.text for loc in locations} == expected_urls
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    entries = sitemap.findall("s:url", ns)
+    assert len(entries) == len(expected_urls)
+    assert {entry.findtext("s:loc", namespaces=ns) for entry in entries} == expected_urls
+    for entry in entries:
+        date.fromisoformat(entry.findtext("s:lastmod", namespaces=ns))
     assert not (site / "capybara/src").exists(), "CV sources leaked into the artifact"
     print("Validated PDF hashes, download links, contact details, and site metadata.")
 

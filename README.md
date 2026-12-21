@@ -16,3 +16,10 @@ move. Optional bilingual groups reference event IDs in reading order. The tour s
 groups by their newest member and shows ungrouped events individually.
 To preview the generated pages, run `bash capybara/scripts/build.sh`,
 serve `_site/`, and open `/road/` or `/pt-br/road/`.
+
+Keep only canonical page URLs in `sitemap.xml`. The build adds `lastmod` to
+`_site/sitemap.xml` from each page’s Git history, including the shared Road data
+and renderer. Local previews also account for uncommitted content edits.
+Use a full Git checkout for accurate dates. When adding a page, update
+`PAGE_PAIRS` in `capybara/scripts/check-site.py` and list any additional content
+sources in `capybara/scripts/update-sitemap.py`.

@@ -57,7 +57,7 @@ header {
     background: var(--background);
     border-bottom: 0.2rem solid var(--purple);
 }
-header nav, .container {
+.container {
     width: min(var(--page), 100% - var(--space) * 2);
     margin-inline: auto;
 }
@@ -91,6 +91,8 @@ header .main-links a[aria-current="page"], header .main-links a:hover { color: v
 .capybara-icon { width: 1.5em; height: 1.125em; }
 @media (width > 68rem) {
     header nav {
+        width: min(var(--page), 100% - var(--space) * 2);
+        margin-inline: auto;
         padding: 0;
         min-height: 8.25rem;
     }
@@ -112,28 +114,8 @@ header .main-links a[aria-current="page"], header .main-links a:hover { color: v
     nav .language-switch a { min-height: 44px; }
 }
 @media (width <= 68rem) {
-    header {
-        padding-inline: 1rem;
-        font: 1rem Inter, Arial, sans-serif;
-    }
-    header nav {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        padding: 0.5rem 1rem;
-    }
+    header { font: 1rem Inter, Arial, sans-serif; }
     nav .language-switch a { text-decoration: none; }
-    header .main-links, header .social-links {
-        justify-content: center;
-        padding: 0.5rem 0;
-        row-gap: 0.5rem;
-    }
-    header .main-links { gap: 0.75rem 0.5rem; }
-    header .main-links a {
-        margin-inline: 10px;
-        white-space: nowrap;
-    }
     header .main-links a::after { bottom: 0; }
     header .social-links a { transition: color 0.8s ease; }
 }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FAQ | Breno Livio Silva de Almeida</title>
-  <meta name="description" content="Answers about Breno Livio Silva de Almeida's research website, contact details, online profiles, and Linux setup.">
+  <meta name="description" content="Breno Livio Silva de Almeida on his PhD, how to get in touch, why his CV is a capybara and what his purple NixOS desktop looks like.">
   <meta name="author" content="Breno Livio Silva de Almeida">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://breno.science/faq/">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Breno Livio Silva de Almeida">
   <meta property="og:title" content="FAQ | Breno Livio Silva de Almeida">
-  <meta property="og:description" content="Answers about Breno's research website, contact details, online profiles, and Linux setup.">
+  <meta property="og:description" content="Breno Livio Silva de Almeida on his PhD, how to get in touch, why his CV is a capybara and what his purple NixOS desktop looks like.">
   <meta property="og:url" content="https://breno.science/faq/">
   <meta property="og:image" content="https://breno.science/imgs/me_square.jpg">
   <meta property="og:image:width" content="954">
@@ -26,13 +26,14 @@
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="FAQ | Breno Livio Silva de Almeida">
-  <meta name="twitter:description" content="Answers about Breno's research website, contact details, online profiles, and Linux setup.">
+  <meta name="twitter:description" content="Breno Livio Silva de Almeida on his PhD, how to get in touch, why his CV is a capybara and what his purple NixOS desktop looks like.">
   <meta name="twitter:image" content="https://breno.science/imgs/me_square.jpg">
   <meta name="twitter:image:alt" content="Portrait of Breno Livio Silva de Almeida">
 
   <link rel="icon" href="../imgs/nixos-hand.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=capybara-2">
-  <link rel="stylesheet" href="/media.css?v=2">
+  <link rel="stylesheet" href="/media.css?v=5">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script type="application/ld+json">
   {
@@ -41,9 +42,8 @@
     "@id": "https://breno.science/faq/#webpage",
     "url": "https://breno.science/faq/",
     "name": "FAQ | Breno Livio Silva de Almeida",
-    "description": "Answers about Breno Livio Silva de Almeida's research website, contact details, online profiles, and Linux setup.",
+    "description": "Breno Livio Silva de Almeida on his PhD, how to get in touch, why his CV is a capybara and what his purple NixOS desktop looks like.",
     "inLanguage": "en",
-    "dateModified": "2026-12-18",
     "isPartOf": {
       "@type": "WebSite",
       "@id": "https://breno.science/#website",
@@ -57,6 +57,15 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "I wanted a place to share my research and make it easy for people to find my work."
+        }
+      },
+      {
+        "@type": "Question",
+        "@id": "https://breno.science/faq/#phd-candidate",
+        "name": "Why PhD candidate rather than PhD student?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "I've always found the terminology surrounding doctoral education interesting. At what point does someone studying how to do research become a researcher? Somewhere along the way, I suppose.\n\nI quite like Pat Thomson's take on this, particularly the discussion in the comments.\n\nAs for why I still mention “PhD student” on my homepage, I ran a few SEO experiments. So here we are."
         }
       },
       {
@@ -80,7 +89,7 @@
         "name": "Do you have any social media?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No, excluding LinkedIn. I am not particularly fond of social media, and this website is my main online presence."
+          "text": "No (if you exclude LinkedIn). This website will be hard enough to update through the years, and I am particularly not very fond of social media."
         }
       },
       {
@@ -88,43 +97,61 @@
         "name": "Where can I contact you?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "My contact links, including LinkedIn and email, are in the website navigation."
+          "text": "The upper right portion of this website contains all my contact information, such as LinkedIn and e-mail."
         }
       },
       {
         "@type": "Question",
-        "name": "Why are the colors on this website like this?",
+        "name": "Why the hell are the colors on this website like this?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "I like shades of purple, and my Linux desktop uses the same visual style."
+          "text": "I like shades of purple, and my Linux desktop also looks like this website, as you can see:"
         }
       },
       {
         "@type": "Question",
-        "name": "What Linux distribution do you use?",
+        "name": "Wow, what Linux distro do you use?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "I use NixOS with Hyprland. My configuration files are available in my GitHub dotfiles repository."
+          "text": "NixOS with Hyprland. NixOS is a declarative distro (which I love it). My configuration files, if you want your NixOS to look like this, can be found in this GitHub repository."
         }
       }
-    ]
+    ],
+    "about": { "@id": "https://breno.science/#person" },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://breno.science/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Frequently Asked Questions",
+          "item": "https://breno.science/faq/"
+        }
+      ]
+    }
   }
   </script>
 </head>
 <body>
   <header>
     <nav>
-        <div class="language-switch" role="group" aria-label="Language">
-            <a href="/faq/" lang="en" hreflang="en" aria-label="English" title="English" aria-current="true">EN</a>
-            <span aria-hidden="true">/</span>
-            <a href="/pt-br/faq/" lang="pt-BR" hreflang="pt-BR" aria-label="Português (Brasil)" title="Português (Brasil)">PT-BR</a>
-        </div>
         <div class="main-links">
             <a href="/" title="About me and my research"><i class="fa-solid fa-house"></i> <span class="page-label">Home</span></a>
             <a href="/works/" title="My publications and projects"><i class="fa-solid fa-book"></i> <span class="page-label">Works</span></a>
-            <a href="/road/" title="My journey, talks, and events"><i class="fa-solid fa-route"></i> <span class="page-label">Road So Far</span></a>
-            <a class="capybara-link" href="/capybara/cv.pdf" title="My academic capybara, also known as my CV" aria-label="Capybara (CV), open curriculum vitae PDF"><svg class="capybara-icon" width="24" height="18" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 21C3 21 1 18 1 14C1 8 6 5 12 5C16 5 19 6 22 8L23 6V4C23 2 24 1 26 2C27 3 27 4 27 5H31C35 5 38 8 38 12V16C38 19 36 20 32 20H30V25H25V21H12V25H7ZM32 9a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6Z"/></svg> <span class="page-label">Capybara (CV)</span></a>
+            <a href="/road/" aria-label="Road So Far" title="My journey, talks, and events"><i class="fa-solid fa-route"></i> <span class="page-label full-label">Road So Far</span><span class="short-label">Road</span></a>
+            <a class="capybara-link" href="/capybara/cv.pdf" title="My academic capybara, also known as my CV" aria-label="Capybara (CV), open curriculum vitae PDF"><svg class="capybara-icon" width="24" height="18" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 21C3 21 1 18 1 14C1 8 6 5 12 5C16 5 19 6 22 8L23 6V4C23 2 24 1 26 2C27 3 27 4 27 5H31C35 5 38 8 38 12V16C38 19 36 20 32 20H30V25H25V21H12V25H7ZM32 9a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6Z"/></svg> <span class="page-label full-label">Capybara (CV)</span><span class="short-label">CV</span></a>
             <a href="/faq/" title="Frequently asked questions" aria-current="page"><i class="fa-solid fa-question"></i> <span class="page-label">FAQ</span></a>
+        </div>
+        <div class="language-switch" role="group" aria-label="Language">
+            <a href="/faq/" lang="en" hreflang="en" aria-label="EN — English" title="English" aria-current="true">EN</a>
+            <span aria-hidden="true">/</span>
+            <a href="/pt-br/faq/" lang="pt-BR" hreflang="pt-BR" aria-label="PT-BR — Português (Brasil)" title="Português (Brasil)">PT-BR</a>
         </div>
 
         <div class="social-links">
@@ -171,6 +198,14 @@
         <p>
         I wanted a place to share my research and make it easy for people to find my work.
         </p>
+
+        <h2 id="phd-candidate">Why PhD candidate rather than PhD student?</h2>
+
+        <p>I've always found the terminology surrounding doctoral education interesting. At what point does someone studying how to do research become a researcher? Somewhere along the way, I suppose.</p>
+
+        <p>I quite like <a href="https://patthomson.net/2014/02/03/whats-with-the-name-doctoral-student/">Pat Thomson's take on this</a>, particularly the discussion in the comments.</p>
+
+        <p>As for why I still mention “PhD student” on my homepage, I ran a few SEO experiments. So here we are.</p>
 
         <h2>Why “Capybara” instead of “CV”?</h2>
 
@@ -219,7 +254,7 @@
   <footer class="site-footer">
     <p>Copyright &copy; 2025-<span data-current-year>2026</span>. Breno Livio Silva de Almeida. All rights reserved.</p>
   </footer>
-  <script src="/js/site.js?v=footer-1"></script>
-  <script src="/js/media.js"></script>
+  <script src="/js/site.js?v=footer-1" defer></script>
+  <script src="/js/media.js" defer></script>
 </body>
 </html>
