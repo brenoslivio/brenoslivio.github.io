@@ -294,6 +294,17 @@ html:has(dialog[open]) { overflow: hidden; }
 
 #works-terminal article { scroll-margin-top: 4.25rem; }
 #works-terminal article:focus, #works-terminal section:focus { outline: none; }
+#works-terminal article.active :is(h3, h4) { position: relative; }
+#works-terminal article.active :is(h3, h4)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(100% + .25rem);
+    width: 3.5rem;
+    height: 3px;
+    border-radius: 2px;
+    background: #ce99f8;
+}
 #works-terminal .year h3 { font-family: var(--mono); }
 #works-terminal .resources { gap: .125rem 1rem; }
 #works-terminal .copy { color: var(--link); font: 1rem var(--mono); }

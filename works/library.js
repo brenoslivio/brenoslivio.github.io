@@ -118,8 +118,10 @@
 
     function setActive(article) {
         active?.classList.remove('active');
+        active?.removeAttribute('aria-current');
         active = article;
         active?.classList.add('active');
+        active?.setAttribute('aria-current', 'true');
         for (const link of languages) link.hash = active?.id || category.id;
     }
     function filter(preferred) {
@@ -152,7 +154,11 @@
         if (location.hash !== '#' + id) history[push ? 'pushState' : 'replaceState'](null, '', '#' + id);
     }
     function showStart() {
-        if (app.getBoundingClientRect().top < 0) app.scrollIntoView({block: 'start'});
+        window.scrollTo({top: 0, behavior: 'instant'});
+    }
+    function revealArticle(article) {
+        if (article === matches[0]) showStart();
+        else article.scrollIntoView({block: 'start'});
     }
     function fromHash() {
         finishIntro?.();
@@ -160,8 +166,8 @@
         const section = sections.find(item => item.contains(target)) || sections[0];
         const article = target?.closest('article');
         showCategory(section, article);
-        if (article) article.scrollIntoView({block: 'start'});
-        else if (target === section) showStart();
+        if (article) revealArticle(article);
+        else if (!location.hash || target === section) showStart();
         if (document.activeElement === document.body) app.focus({preventScroll: true});
     }
     tabs.forEach((tab, i) => {
@@ -177,7 +183,13 @@
             app.focus({preventScroll: true});
         });
     });
+    // The selected citation determines the starting position, not a previous scroll offset.
+    history.scrollRestoration = 'manual';
     window.addEventListener('hashchange', fromHash);
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) fromHash();
+        else if (active === matches[0] && location.hash !== '#media-panel') showStart();
+    });
     input.addEventListener('input', () => {
         filter();
         remember(category.id);
@@ -197,7 +209,7 @@
         setActive(article);
         remember(article.id);
         article.focus({preventScroll: true});
-        article.scrollIntoView({block: 'start'});
+        revealArticle(article);
         status.textContent = article.querySelector('cite').textContent;
     }
     for (const event of ['focusin', 'click']) {
