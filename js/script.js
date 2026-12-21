@@ -217,7 +217,9 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             skip.hidden = true;
             player.observePreview();
         };
-        if (!document.documentElement.classList.contains("terminal-intro-pending")) {
+        if (!document.documentElement.classList.contains("terminal-intro-pending") ||
+            !window.createTerminalIntro || !terminal.animate) {
+            window.releaseTerminalIntro?.();
             ready();
             return;
         }
@@ -229,14 +231,11 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             commands.set(element, element.textContent);
             element.textContent = "";
         }
-        let frame;
+        const intro = createTerminalIntro(signal);
         const finish = () => {
-            cancelAnimationFrame(frame);
             listeners.abort();
             window.releaseTerminalIntro();
-            CSS.highlights.delete("terminal-unrevealed");
-            CSS.highlights.delete("terminal-typing-caret");
-            terminal.classList.remove("terminal-intro-running", "typing-ls", "typing-guitar", "showing-guitar");
+            terminal.classList.remove("terminal-intro-running", "printing-bio", "typing-ls", "typing-guitar", "printing-guitar");
             for (const [element, command] of commands) {
                 element.classList.remove("terminal-command-typing");
                 element.textContent = command;
@@ -245,14 +244,8 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             ready();
         };
 
-        // Animate only paint. Real text, line breaks and links stay in the document.
-        const hidden = new Highlight();
-        const caret = new Highlight();
-
         terminalHistory.setAttribute("aria-live", "off");
         terminal.classList.add("terminal-intro-running");
-        CSS.highlights.set("terminal-unrevealed", hidden);
-        CSS.highlights.set("terminal-typing-caret", caret);
         skip.hidden = false;
         window.releaseTerminalIntro();
 
@@ -272,23 +265,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
 
         const typeCommand = (prompt, onComplete) => {
             const element = prompt.querySelector(".terminal-command-text");
-            const command = commands.get(element);
-            element.classList.add("terminal-command-typing");
-            let nextKey = performance.now() + 350;
-            let typed = 0;
-            const tick = now => {
-                while (typed < command.length && now >= nextKey) {
-                    element.textContent += command[typed++];
-                    nextKey += 350 + Math.random() * 150;
-                }
-                if (typed === command.length && now >= nextKey + 280) {
-                    element.classList.remove("terminal-command-typing");
-                    onComplete();
-                    return;
-                }
-                frame = requestAnimationFrame(tick);
-            };
-            frame = requestAnimationFrame(tick);
+            intro.type(element, commands.get(element), onComplete);
         };
 
         // Wait for below-the-fold prompts without delaying direct jumps to the player.
@@ -313,63 +290,25 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             observer.observe(solo);
         };
 
-        const typeOutput = (paragraphs, duration, onComplete) => {
-            const parts = [];
-            let length = 0;
-            for (const paragraph of paragraphs) {
-                const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-                    if (!node.data.trim()) continue;
-                    const range = document.createRange();
-                    range.selectNodeContents(node);
-                    hidden.add(range);
-                    parts.push({ node, range, offset: length });
-                    length += node.length;
-                }
-            }
-            const start = performance.now();
-            const tick = now => {
-                const elapsed = now - start;
-                if (elapsed >= duration) {
-                    hidden.clear();
-                    caret.clear();
-                    onComplete();
-                    return;
-                }
-                const position = Math.floor(length * elapsed / duration);
-                caret.clear();
-                for (const { node, range, offset } of parts) {
-                    if (offset > position) break;
-                    if (position >= offset + node.length) {
-                        hidden.delete(range);
-                        continue;
-                    }
-                    range.setStart(node, position - offset);
-                    const cursor = range.cloneRange();
-                    cursor.setEnd(node, position - offset + 1);
-                    caret.add(cursor);
-                    break;
-                }
-                frame = requestAnimationFrame(tick);
-            };
-            frame = requestAnimationFrame(tick);
-        };
-        const showPerformance = () => {
-            terminal.classList.add("showing-guitar");
-            player.observePreview();
-            typeOutput(solo.querySelectorAll(".solo-copy p"), 1200, finish);
+        const printGuitar = () => {
+            terminal.classList.add("printing-guitar");
+            const copy = solo.querySelectorAll(".solo-copy > *");
+            intro.print(Array.from(copy, element => ({ element, interval: 75 })), finish);
         };
         const showGuitar = () => {
             terminal.classList.add("typing-guitar");
-            typeWhenVisible(guitarCommand, showPerformance);
+            typeWhenVisible(guitarCommand, printGuitar);
         };
         const showListing = () => {
             terminal.classList.add("typing-ls");
             typeWhenVisible(listing, showGuitar);
         };
-        typeCommand(terminalHistory.querySelector(".terminal-command"), () => {
-            typeOutput(initialWhoamiOutput.querySelectorAll(".bio-intro"), 2400, showListing);
-        });
+        const printBio = () => {
+            terminal.classList.add("printing-bio");
+            const paragraphs = initialWhoamiOutput.querySelectorAll(".bio-intro");
+            intro.print(Array.from(paragraphs, element => ({ element, steps: "lines" })), showListing);
+        };
+        typeCommand(terminalHistory.querySelector(".terminal-command"), printBio);
     };
 
     const appendCommand = (command) => {

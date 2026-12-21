@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 -90 360 180"><desc>Natural Earth, 1:110m country boundaries, public domain.</desc>
-<g fill="#514157" stroke="#796780" stroke-width=".14" stroke-linejoin="round">
+<g id="land" fill="none" stroke="#504b5b" stroke-linejoin="round">
 <path d="M180.00,16.07 180.00,16.56 179.36,16.80 178.73,17.01 178.60,16.64 179.10,16.43 179.41,16.38Z"/>
 <path d="M178.13,17.50 178.37,17.34 178.72,17.63 178.55,18.15 177.93,18.29 177.38,18.16 177.29,17.72 177.67,17.38Z"/>
 <path d="M-179.79,16.02 -179.92,16.50 -180.00,16.56 -180.00,16.07Z"/>

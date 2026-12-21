@@ -36,8 +36,7 @@
   <script>
     (() => {
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (location.hash === "#solo" || motion.matches || !window.CSS?.highlights || typeof window.Highlight !== "function"
-          || !CSS.supports("selector(::highlight(terminal-unrevealed))")) return;
+      if (location.hash === "#solo" || motion.matches) return;
 
       // Prepare before the body can paint; keep the biography in the HTML.
       const root = document.documentElement;
@@ -58,8 +57,8 @@
     })();
   </script>
   <link rel="preload" href="/fonts/Iosevka-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=home-23">
-  <link rel="stylesheet" href="/media.css?v=6">
+  <link rel="stylesheet" href="/style.css?v=home-26">
+  <link rel="stylesheet" href="/media.css?v=9">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script type="application/ld+json">
@@ -169,12 +168,13 @@
 <body>
   <header>
     <nav aria-label="Main">
+        <div class="nav-prompt" aria-hidden="true"><span class="nav-host"><b>brenoslivio@ahimsa</b>:</span><strong>~</strong>$ <span class="nav-command">ls ~</span></div>
         <div class="main-links">
-            <a href="/" title="About me and my research" aria-current="page"><i class="fa-solid fa-house"></i> <span class="page-label">Home</span></a>
-            <a href="/works/" title="My publications and projects"><i class="fa-solid fa-book"></i> <span class="page-label">Works</span></a>
-            <a href="/road/" aria-label="Road So Far" title="My journey, talks, and events"><i class="fa-solid fa-route"></i> <span class="page-label full-label">Road So Far</span><span class="short-label">Road</span></a>
-            <a class="capybara-link" href="/capybara/cv.pdf" title="My academic capybara, also known as my CV" aria-label="Capybara (CV), open curriculum vitae PDF"><svg class="capybara-icon" width="24" height="18" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 21C3 21 1 18 1 14C1 8 6 5 12 5C16 5 19 6 22 8L23 6V4C23 2 24 1 26 2C27 3 27 4 27 5H31C35 5 38 8 38 12V16C38 19 36 20 32 20H30V25H25V21H12V25H7ZM32 9a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6Z"/></svg> <span class="page-label full-label">Capybara (CV)</span><span class="short-label">CV</span></a>
-            <a href="/faq/" title="Frequently asked questions"><i class="fa-solid fa-question"></i> <span class="page-label">FAQ</span></a>
+            <a href="/" aria-label="~/ — Home" title="About me and my research" aria-current="page"><i class="fa-solid fa-house"></i> <span class="page-label">~/</span></a>
+            <a href="/works/" aria-label="works/ — Works" title="My publications and projects"><i class="fa-solid fa-book"></i> <span class="page-label">works/</span></a>
+            <a href="/road/" aria-label="road/ — Road So Far" title="My journey, talks, and events"><i class="fa-solid fa-route"></i> <span class="page-label">road/</span></a>
+            <a class="capybara-link" href="/capybara/cv.pdf" aria-label="capybara/cv.pdf — Capybara, open curriculum vitae (PDF)" title="My academic capybara, also known as my CV"><svg class="capybara-icon" width="24" height="18" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 21C3 21 1 18 1 14C1 8 6 5 12 5C16 5 19 6 22 8L23 6V4C23 2 24 1 26 2C27 3 27 4 27 5H31C35 5 38 8 38 12V16C38 19 36 20 32 20H30V25H25V21H12V25H7ZM32 9a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6Z"/></svg> <span class="page-label">capybara/cv.pdf</span></a>
+            <a href="/faq/" aria-label="faq/ — Frequently asked questions" title="Frequently asked questions"><i class="fa-solid fa-question"></i> <span class="page-label">faq/</span></a>
         </div>
         <div class="language-switch" role="group" aria-label="Language">
             <a href="/" lang="en" hreflang="en" aria-label="EN — English" title="English" aria-current="true">EN</a>
@@ -273,10 +273,9 @@
                 <p class="solo-subtitle">Sometimes in six reading frames. Sometimes on six strings.</p>
                 <p>Outside of research, I like listening to and playing progressive rock and jazz fusion.</p>
                 <p class="solo-track"><cite>Race with Devil on Spanish Highway</cite>Al Di Meola</p>
-                <a class="solo-full" href="https://www.youtube.com/watch?v=BuedKSRedQ4" target="_blank" rel="noopener" aria-label="Watch my full cover on YouTube">Watch my full cover</a>
               </div>
               <div class="solo-player">
-                <a class="solo-screen" href="https://www.youtube.com/watch?v=BuedKSRedQ4" target="_blank" rel="noopener" tabindex="-1" aria-label="Watch my full cover on YouTube">
+                <a class="solo-screen" href="https://www.youtube.com/watch?v=BuedKSRedQ4" target="_blank" rel="noopener" aria-label="Full guitar cover on YouTube">
                   <video hidden width="1280" height="720" muted playsinline preload="none" poster="/imgs/guitar-solo.webp" src="/imgs/guitar-solo.mp4" data-reverse-src="/imgs/guitar-solo-reverse.mp4"></video>
                   <noscript><img src="/imgs/guitar-solo.webp" width="800" height="450" alt="Breno playing the guitar solo"></noscript>
                 </a>
@@ -333,14 +332,17 @@
       <section class="reading research" id="research-interests">
         <h2 class="section-heading">Research interests</h2>
         <h3>What can we learn from a biological sequence alone?</h3>
-        <p>The order of letters in nucleotide and amino acid sequences can give us clues about molecular function. Take proteins, for example. We still don’t know the functions of many of them. These proteins are sometimes called “functional dark matter” <a href="https://merenlab.org/2017/06/22/microbial-dark-matter/">(although I'm told some people are quite against that term!)</a>.</p>
-        <p>To find out what a protein does, we can compare its sequence with those of proteins we already understand. That works well for close relatives. After millions of years of evolution, though, two proteins can have very different sequences and still fold into similar shapes or do similar jobs.</p>
-        <p>In my PhD, I study two ways to describe a sequence to a computer. We can measure properties such as its chemical composition, or we can let a language model learn patterns from millions of sequences. I want to understand which clues each approach picks up and which ones it misses.</p>
         <details>
           <summary>The technical version</summary>
           <p>My research is about a representation problem: how much biologically relevant information can alignment-free methods recover from a nucleotide or amino acid sequence, and what remains beyond their reach? I compare handcrafted descriptors (which encode explicit compositional, physicochemical and mathematical properties) and embeddings learned by foundation models (which learn higher-order patterns from large collections of sequences). I look at what each representation encodes, where it breaks down and how useful it is across different datasets and evolutionary distances.</p>
           <p>I use automated machine learning to select the appropriate representations and predictive models for individual biological tasks, thereby reducing the amount of expertise and resources required to apply these methods.</p>
           <p>I'm also using protein language models and hierarchical classification to examine proteins that resist annotation with traditional alignment-based methods in environmental metagenomes, and I'm building the infrastructure to enable reproducible public deposition of the underlying genomes and associated ecological metadata. The end game is to work out the representational limits of sequence-based prediction and to determine when additional context or experimental validation is required.</p>
+        </details>
+        <details open>
+          <summary>The version I could explain to my mom and impress her</summary>
+          <p>Some proteins help us digest food. Others carry oxygen in our blood. But for many proteins, we know the order of their building blocks and still have no idea what they do. Some scientists call them “functional dark matter” <a href="https://merenlab.org/2017/06/22/microbial-dark-matter/">(although I’m told some people are quite against that term!)</a>.</p>
+          <p>We can write down a protein’s sequence as a string of letters, one for each amino acid. If it looks a lot like the sequence of a protein we already understand, we have a good clue about its job. The tricky part is that two proteins can do the same job even when their sequences look very different.</p>
+          <p>In my PhD, I study two ways to help a computer spot those clues. In one, I tell it what to count, like how often each letter appears. In the other, I let a language model read millions of sequences and learn which patterns matter. What does each approach pick up that the other misses?</p>
         </details>
         <details>
           <summary>How I got interested in bioinformatics</summary>
@@ -440,8 +442,9 @@
   <footer class="site-footer">
     <p>Copyright &copy; 2025-<span data-current-year>2026</span>. Breno Livio Silva de Almeida. All rights reserved.</p>
   </footer>
-  <script src="/js/site.js?v=footer-1" defer></script>
+  <script src="/js/site.js?v=nav-1" defer></script>
   <script src="/js/media.js" defer></script>
-  <script src="js/script.js?v=home-18"></script>
+  <script src="/js/terminal-intro.js?v=1"></script>
+  <script src="js/script.js?v=home-20"></script>
 </body>
 </html>

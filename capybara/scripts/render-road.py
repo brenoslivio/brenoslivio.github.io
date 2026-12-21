@@ -76,50 +76,88 @@ def render(site):
             pins.append(f'<button type="button" class="road-pin" data-city="{slug}" data-x="{place["lon"]}" '
                         f'data-y="{-place["lat"]}" data-region="{place.get("region", "world")}" '
                         f'aria-label="{name}"><span>{name}</span></button>')
-        markup = f'''<div id="road-tour">
+
+        def label(english, portuguese):
+            return english if en else portuguese
+
+        def key(value):
+            return f'<kbd aria-hidden="true">[{value}]</kbd>'
+
+        shortcuts = [
+            ("j", "Older event", "Evento mais antigo"),
+            ("k", "Newer event", "Evento mais recente"),
+            ("p", "Play, pause or replay", "Iniciar, pausar ou rever"),
+            ("e", "Event list", "Lista de eventos"),
+            ("+ / −", "Zoom in or out", "Aumentar ou diminuir zoom"),
+            ("0", "Reset zoom", "Restaurar zoom"),
+            ("m", "World or Europe", "Mundo ou Europa"),
+            ("?", "Show or hide help", "Mostrar ou ocultar ajuda"),
+            ("Esc", "Close panel", "Fechar painel"),
+        ]
+        help_rows = "".join(f'<div><dt>{shortcut}</dt><dd>{label(text, translated)}</dd></div>'
+                            for shortcut, text, translated in shortcuts)
+        markup = f'''<div id="road-tour" role="region" aria-label="{label('Interactive tour', 'Percurso interativo')}">
+  <div class="road-prompt" hidden aria-hidden="true"><b>brenoslivio<span>@ahimsa</span></b>:<strong>~</strong>$ <span class="road-command">road</span></div>
+  <button type="button" class="road-skip" hidden>{label('Skip', 'Pular')}<span>{label(' animation', ' animação')}</span></button>
   <div class="road-tools" hidden>
-    <div class="road-atlas">
-      <svg aria-hidden="true" preserveAspectRatio="none">
-        <defs><pattern id="road-grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#aa8ab6" stroke-width=".2" opacity=".35"/></pattern></defs>
-        <image href="/road/world.svg" x="-180" y="-90" width="360" height="180"/>
-        <image href="/road/world.svg" x="180" y="-90" width="360" height="180"/>
-        <rect x="-180" y="-90" width="540" height="180" fill="url(#road-grid)"/>
-        <path class="road-leg" pathLength="1"/>
-      </svg>
-      {''.join(pins)}
-      <button type="button" class="road-region"></button>
-      <div class="road-zoom" role="group" aria-label="{'Map zoom' if en else 'Zoom do mapa'}">
-        <button type="button" data-zoom="out" aria-label="{'Zoom out' if en else 'Diminuir zoom'}" title="{'Zoom out' if en else 'Diminuir zoom'}">−</button>
-        <button type="button" data-zoom="in" aria-label="{'Zoom in' if en else 'Aumentar zoom'}" title="{'Zoom in' if en else 'Aumentar zoom'}">+</button>
-        <button type="button" data-zoom="reset" aria-label="{'Reset map view' if en else 'Restaurar vista do mapa'}" title="{'Reset map view' if en else 'Restaurar vista do mapa'}">⟲</button>
-      </div>
+    <div class="road-map">
+      <span class="pane-title">{label('Map', 'Mapa')}</span>
       <a class="road-credit" href="https://www.naturalearthdata.com/">Natural Earth</a>
-    </div>
-    <div class="clock-panel">
-      <p class="clock-direction" id="road-direction"></p>
-      <div class="clock-caption">
-        <span class="clock-position"></span>
-        <progress aria-describedby="road-direction" class="road-clock" max="10000" value="0" aria-label="{'Tempo até o próximo evento' if not en else 'Time until next event'}"></progress>
-        <span class="clock-time"></span>
+      <div class="road-atlas" tabindex="0" role="group" aria-label="{label('Interactive map', 'Mapa interativo')}">
+        <svg aria-hidden="true" preserveAspectRatio="none">
+          <use href="/road/world.svg?v=2#land"/>
+          <use href="/road/world.svg?v=2#land" x="360"/>
+          <path class="road-leg" pathLength="1"/>
+        </svg>
+        {''.join(pins)}
+        <button type="button" class="road-continent"><span>{label('Europe', 'Europa')}</span></button>
+      </div>
+      <div class="road-zoom" role="group" aria-label="{label('Map controls', 'Controles do mapa')}">
+        <button type="button" data-zoom="out" aria-keyshortcuts="-" aria-label="{label('Zoom out', 'Diminuir zoom')}">[−]</button>
+        <button type="button" data-zoom="in" aria-keyshortcuts="+" aria-label="{label('Zoom in', 'Aumentar zoom')}">[+]</button>
+        <button type="button" data-zoom="reset" aria-keyshortcuts="0">{key('0')} {label('Reset', 'Restaurar')}</button>
+        <button type="button" class="road-region" aria-keyshortcuts="m">{key('m')} <span></span></button>
+      </div>
+      <div class="clock-panel">
+        <div class="clock-caption">
+          <span class="clock-position"></span>
+          <progress aria-describedby="road-direction" class="road-clock" max="10000" value="0" aria-label="{label('Time until next event', 'Tempo até o próximo evento')}"></progress>
+          <span class="clock-time"></span>
+        </div>
+        <span class="clock-direction" id="road-direction"></span>
       </div>
     </div>
     <div class="road-controls">
-      <button type="button" class="road-older">‹ {'Older' if en else 'Mais antigo'}</button>
-      <button type="button" class="road-play"></button>
-      <button type="button" class="road-newer">{'Newer' if en else 'Mais recente'} ›</button>
+      <button type="button" class="road-older" aria-keyshortcuts="j">{key('j')} {label('Older', 'Mais antigo')}</button>
+      <button type="button" class="road-play" aria-keyshortcuts="p">{key('p')} <span></span></button>
+      <button type="button" class="road-newer" aria-keyshortcuts="k">{key('k')} {label('Newer', 'Mais recente')}</button>
+      <button type="button" class="road-explore" aria-keyshortcuts="e" aria-expanded="false" aria-controls="road-options">{key('e')} <span>{label('Events', 'Eventos')}</span></button>
+      <button type="button" class="road-help" aria-keyshortcuts="?" aria-expanded="false" aria-controls="road-help">{key('?')} <span>{label('Help', 'Ajuda')}</span></button>
     </div>
-    <button type="button" class="road-explore" aria-expanded="false" aria-controls="road-options">{'Explore events' if en else 'Explorar eventos'}</button>
-    <div id="road-options" hidden>
-      <div class="restart-row"><span>{'Restart from' if en else 'Reiniciar a partir de'}</span>
-        <button type="button" data-start="latest">{'Latest' if en else 'Mais recente'}</button>
-        <button type="button" data-start="oldest">{'Oldest' if en else 'Mais antigo'}</button>
+    <div class="road-panel" hidden>
+      <div class="panel-heading">
+        <strong id="panel-title"></strong>
+        <button type="button" class="road-close" aria-keyshortcuts="Escape">{key('Esc')} {label('Close', 'Fechar')}</button>
       </div>
-      <label class="road-picker">{'Choose an event' if en else 'Escolha um evento'}<select></select></label>
+      <div id="road-options" hidden>
+        <div class="restart-row">
+          <span>{label('Restart from', 'Reiniciar a partir de')}</span>
+          <button type="button" data-start="latest">{label('Latest', 'Mais recente')}</button>
+          <button type="button" data-start="oldest">{label('Oldest', 'Mais antigo')}</button>
+        </div>
+        <div class="road-list" role="group" aria-labelledby="panel-title"></div>
+      </div>
+      <div id="road-help" hidden>
+        <dl>{help_rows}</dl>
+        <p>{label('Use shortcuts while focused in the tour. Drag or use arrow keys on a zoomed map. Pinch or use Ctrl/⌘ + scroll to zoom.', 'Use os atalhos com o foco no percurso. Com zoom, arraste o mapa ou use as setas. Use dois dedos ou Ctrl/⌘ + rolagem para ajustar o zoom.')}</p>
+      </div>
     </div>
-    <div class="road-visits" hidden></div>
     <span class="road-announcement" role="status"></span>
   </div>
-  <div class="road-cards">{cards}</div>
+  <div class="road-cards">
+    <span class="pane-title" hidden>{label('Event', 'Evento')}</span>
+    {cards}
+  </div>
 </div>'''
         page = site / path
         source = page.read_text()

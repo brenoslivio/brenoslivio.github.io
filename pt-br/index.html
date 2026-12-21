@@ -36,8 +36,7 @@
   <script>
     (() => {
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (location.hash === "#solo" || motion.matches || !window.CSS?.highlights || typeof window.Highlight !== "function"
-          || !CSS.supports("selector(::highlight(terminal-unrevealed))")) return;
+      if (location.hash === "#solo" || motion.matches) return;
 
       // Prepare before the body can paint; keep the biography in the HTML.
       const root = document.documentElement;
@@ -58,8 +57,8 @@
     })();
   </script>
   <link rel="preload" href="/fonts/Iosevka-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=home-23">
-  <link rel="stylesheet" href="/media.css?v=6">
+  <link rel="stylesheet" href="/style.css?v=home-26">
+  <link rel="stylesheet" href="/media.css?v=9">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script type="application/ld+json">
@@ -169,12 +168,13 @@
 <body>
   <header>
     <nav aria-label="Principal">
+        <div class="nav-prompt" aria-hidden="true"><span class="nav-host"><b>brenoslivio@ahimsa</b>:</span><strong>~</strong>$ <span class="nav-command">ls ~</span></div>
         <div class="main-links">
-            <a href="/pt-br/" title="Sobre mim e minha pesquisa" aria-current="page"><i class="fa-solid fa-house"></i> <span class="page-label">Início</span></a>
-            <a href="/pt-br/works/" title="Minhas publicações e projetos"><i class="fa-solid fa-book"></i> <span class="page-label">Trabalhos</span></a>
-            <a href="/pt-br/road/" aria-label="Estrada até aqui" title="Minha trajetória, palestras e eventos"><i class="fa-solid fa-route"></i> <span class="page-label full-label">Estrada até aqui</span><span class="short-label">Estrada</span></a>
-            <a class="capybara-link" href="/capybara/cv.pdf" title="Minha capivara acadêmica (currículo em inglês)" aria-label="Capivara (CV em inglês), abrir PDF"><svg class="capybara-icon" width="24" height="18" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 21C3 21 1 18 1 14C1 8 6 5 12 5C16 5 19 6 22 8L23 6V4C23 2 24 1 26 2C27 3 27 4 27 5H31C35 5 38 8 38 12V16C38 19 36 20 32 20H30V25H25V21H12V25H7ZM32 9a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6Z"/></svg> <span class="page-label full-label">Capivara (CV em inglês)</span><span class="short-label">CV</span></a>
-            <a href="/pt-br/faq/" aria-label="Perguntas frequentes (FAQ)" title="Perguntas frequentes"><i class="fa-solid fa-question"></i> <span class="page-label full-label">Perguntas frequentes</span><span class="short-label">FAQ</span></a>
+            <a href="/pt-br/" aria-label="~/ — Início" title="Sobre mim e minha pesquisa" aria-current="page"><i class="fa-solid fa-house"></i> <span class="page-label">~/</span></a>
+            <a href="/pt-br/works/" aria-label="works/ — Trabalhos" title="Minhas publicações e projetos"><i class="fa-solid fa-book"></i> <span class="page-label">works/</span></a>
+            <a href="/pt-br/road/" aria-label="road/ — Estrada até aqui" title="Minha trajetória, palestras e eventos"><i class="fa-solid fa-route"></i> <span class="page-label">road/</span></a>
+            <a class="capybara-link" href="/capybara/cv.pdf" aria-label="capybara/cv.pdf — Capivara, abrir currículo em inglês (PDF)" title="Minha capivara acadêmica (currículo em inglês)"><svg class="capybara-icon" width="24" height="18" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 21C3 21 1 18 1 14C1 8 6 5 12 5C16 5 19 6 22 8L23 6V4C23 2 24 1 26 2C27 3 27 4 27 5H31C35 5 38 8 38 12V16C38 19 36 20 32 20H30V25H25V21H12V25H7ZM32 9a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6Z"/></svg> <span class="page-label">capybara/cv.pdf</span></a>
+            <a href="/pt-br/faq/" aria-label="faq/ — Perguntas frequentes" title="Perguntas frequentes"><i class="fa-solid fa-question"></i> <span class="page-label">faq/</span></a>
         </div>
         <div class="language-switch" role="group" aria-label="Idioma">
             <a href="/" lang="en" hreflang="en" aria-label="EN — English" title="English">EN</a>
@@ -269,15 +269,14 @@
                   <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <path d="M2 9v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/>
                   </svg>
-                  Descoberta de motivos
+                  <span>Descoberta de <span lang="en">motifs</span></span>
                 </h2>
                 <p class="solo-subtitle">Às vezes em seis quadros de leitura. Às vezes em seis cordas.</p>
                 <p>Fora da pesquisa, gosto de ouvir e tocar rock progressivo e jazz fusion.</p>
                 <p class="solo-track"><cite>Race with Devil on Spanish Highway</cite>Al Di Meola</p>
-                <a class="solo-full" href="https://www.youtube.com/watch?v=BuedKSRedQ4" target="_blank" rel="noopener" aria-label="Ver minha versão completa no YouTube">Ver minha versão completa</a>
               </div>
               <div class="solo-player">
-                <a class="solo-screen" href="https://www.youtube.com/watch?v=BuedKSRedQ4" target="_blank" rel="noopener" tabindex="-1" aria-label="Ver minha versão completa no YouTube">
+                <a class="solo-screen" href="https://www.youtube.com/watch?v=BuedKSRedQ4" target="_blank" rel="noopener" aria-label="Versão completa na guitarra no YouTube">
                   <video hidden width="1280" height="720" muted playsinline preload="none" poster="/imgs/guitar-solo.webp" src="/imgs/guitar-solo.mp4" data-reverse-src="/imgs/guitar-solo-reverse.mp4"></video>
                   <noscript><img src="/imgs/guitar-solo.webp" width="800" height="450" alt="Breno tocando o solo de guitarra"></noscript>
                 </a>
@@ -334,14 +333,17 @@
       <section class="reading research" id="interesses-de-pesquisa">
         <h2 class="section-heading">Interesses de pesquisa</h2>
         <h3>O que podemos descobrir a partir de uma sequência biológica?</h3>
-        <p>A ordem das letras nas sequências de nucleotídeos e aminoácidos pode nos dar pistas sobre a função das moléculas. Pense nas proteínas, por exemplo. Ainda não sabemos a função de muitas delas. Às vezes esse conjunto recebe o nome de “matéria escura funcional” <a href="https://merenlab.org/2017/06/22/microbial-dark-matter/">(embora eu saiba que tem gente que não gosta nada desse termo!)</a>.</p>
-        <p>Para descobrir a função de uma proteína, podemos comparar sua sequência com as de proteínas que já conhecemos. Isso funciona bem quando as sequências são parecidas. Mas, depois de milhões de anos de evolução, duas proteínas podem ter sequências bem diferentes e ainda assim ter formas ou funções semelhantes.</p>
-        <p>No doutorado, estudo duas formas de descrever uma sequência para um computador. Podemos medir propriedades como a composição química ou deixar que um modelo de linguagem aprenda padrões em milhões de sequências. Quero entender quais pistas cada abordagem capta e quais deixa escapar.</p>
         <details>
           <summary>A versão técnica</summary>
           <p>Minha pesquisa parte de uma pergunta sobre representação: quanta informação biologicamente relevante conseguimos recuperar de uma sequência de nucleotídeos ou aminoácidos sem recorrer a alinhamentos? Comparo descritores definidos manualmente, que codificam propriedades de composição, físico-químicas e matemáticas, com representações aprendidas por modelos fundacionais, que identificam padrões complexos em grandes coleções de sequências. Investigo o que cada representação captura, em quais situações falha e como seu desempenho varia entre conjuntos de dados e distâncias evolutivas.</p>
           <p>Uso aprendizado de máquina automatizado para selecionar representações e modelos preditivos para cada tarefa biológica, reduzindo os recursos e o conhecimento especializado necessários para aplicá-los. Também uso modelos de linguagem de proteínas e classificação hierárquica para investigar proteínas de metagenomas ambientais que os métodos tradicionais de alinhamento têm dificuldade de anotar.</p>
           <p>Desenvolvo ferramentas para depositar os genomas e seus metadados ecológicos em repositórios públicos de forma reprodutível. Quero entender até onde podemos fazer previsões a partir da sequência e quando são necessários mais contexto ou validação experimental.</p>
+        </details>
+        <details open>
+          <summary>A versão que eu poderia explicar para a minha mãe e impressioná-la</summary>
+          <p>Algumas proteínas nos ajudam a digerir os alimentos. Outras transportam oxigênio no sangue. De muitas delas, porém, conhecemos a sequência inteira e ainda não sabemos para que servem. Há quem chame esse conjunto de “matéria escura funcional” <a href="https://merenlab.org/2017/06/22/microbial-dark-matter/">(embora eu saiba que tem gente que não gosta nada desse termo!)</a>.</p>
+          <p>Uma proteína é uma cadeia de pequenas peças chamadas aminoácidos. Se usarmos uma letra para cada tipo de aminoácido, podemos escrever a sequência inteira. Quando ela se parece com a de uma proteína que já conhecemos, temos uma boa pista sobre sua função. O desafio é que duas proteínas podem fazer a mesma coisa mesmo quando suas sequências são bem diferentes.</p>
+          <p>No doutorado, estudo duas formas de ajudar o computador a encontrar essas pistas. Na primeira, eu digo a ele o que contar, como o número de vezes que cada letra aparece. Na segunda, deixo um modelo de linguagem ler milhões de sequências e aprender quais padrões importam. Quero descobrir o que cada abordagem consegue perceber que a outra deixa escapar.</p>
         </details>
         <details>
           <summary>Como me interessei por bioinformática</summary>
@@ -441,8 +443,9 @@
   <footer class="site-footer">
     <p>&copy; 2025-<span data-current-year>2026</span>. Breno Livio Silva de Almeida. Todos os direitos reservados.</p>
   </footer>
-  <script src="/js/site.js?v=footer-1" defer></script>
+  <script src="/js/site.js?v=nav-1" defer></script>
   <script src="/js/media.js" defer></script>
-  <script src="/js/script.js?v=home-18"></script>
+  <script src="/js/terminal-intro.js?v=1"></script>
+  <script src="/js/script.js?v=home-20"></script>
 </body>
 </html>
