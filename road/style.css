@@ -20,14 +20,7 @@ body {
     flex: 1;
     font: 1rem/1.6 var(--prose);
 }
-main h1, main h2, main h3 { margin: 0; text-wrap: balance; line-height: 1.22; }
-main h1 { font-size: clamp(1.875rem, 3.2vw, 2.45rem); letter-spacing: -.035em; }
-main h2 {
-    margin: .45rem 0 1.3rem;
-    color: var(--muted);
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-    font-weight: 400;
-}
+main h3 { text-wrap: balance; line-height: 1.22; }
 main a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 main a:hover { color: #ffdbff; }
 
@@ -287,13 +280,19 @@ main a:hover { color: #ffdbff; }
 #road-help dt { color: var(--accent); width: 4rem; flex-shrink: 0; }
 #road-help dd { margin: 0; }
 #road-help p { margin: .8rem 0 0; color: var(--muted); }
-.road-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.visually-hidden, .road-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
 
 /* Leave room for the playback keys on shorter laptop screens. */
 @media (width > 54rem) and (height <= 53rem) {
     .container { margin-top: 1.25rem; }
-    main h1 { font-size: 2.125rem; }
-    main h2 { margin: .25rem 0 1rem; font-size: 1.0625rem; }
     #road-tour.ready { padding-top: 1rem; row-gap: 1rem; }
     .road-prompt { padding-bottom: .2rem; }
     .road-atlas { aspect-ratio: 2.2; }

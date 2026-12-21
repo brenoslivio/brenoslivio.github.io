@@ -57,13 +57,19 @@ p { margin: 0 0 1em; }
     margin: 0 0 1.35rem;
     letter-spacing: -0.025em;
 }
-.research h3 {
+.research h3, .faq h2 {
     margin: 0 0 1rem;
     font-size: 1.2em;
     line-height: 1.45;
     font-weight: 600;
     color: #efc5ef;
 }
+.faq { margin-top: 0; }
+.faq-intro { color: var(--muted); text-wrap: balance; }
+.faq h2 { margin-block: 2rem .65rem; scroll-margin-top: 1.5rem; }
+.faq-screenshot { display: block; margin-top: 1rem; cursor: zoom-in; }
+.faq-screenshot img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
 details { border-top: 1px solid var(--rule); }
 summary {
     display: flex;
