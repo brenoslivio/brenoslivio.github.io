@@ -52,76 +52,12 @@ h1, h2, h3 {
 p { margin: 0 0 1em; }
 [hidden] { display: none !important; }
 
-/* Homepage navigation and shared playback panel */
-header {
-    background: var(--background);
-    border-bottom: 0.2rem solid var(--purple);
-}
+/* Prose and disclosures */
 .container {
     width: min(var(--page), 100% - var(--space) * 2);
-    margin-inline: auto;
+    margin: var(--space) auto 4rem;
+    overflow-wrap: anywhere;
 }
-header .main-links, header .social-links {
-    display: flex;
-    flex-wrap: wrap;
-}
-header .main-links a, header .social-links a {
-    color: var(--ink);
-    min-height: 44px;
-    text-decoration: none;
-}
-header .main-links a {
-    position: relative;
-    transition: color 0.8s ease;
-}
-header .main-links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -8px;
-    width: 0;
-    height: 2px;
-    background: var(--purple);
-    transition: width 0.8s ease;
-}
-header .main-links a:is(:hover, :focus-visible, [aria-current="page"])::after {
-    width: 100%;
-}
-header .main-links a[aria-current="page"], header .main-links a:hover { color: var(--link); }
-.capybara-icon { width: 1.5em; height: 1.125em; }
-@media (width > 68rem) {
-    header nav {
-        width: min(var(--page), 100% - var(--space) * 2);
-        margin-inline: auto;
-        padding: 0;
-        min-height: 8.25rem;
-    }
-    header .main-links { gap: 0 1.35rem; }
-    header .social-links { gap: 0; }
-    header .main-links a, header .social-links a {
-        font-size: 0.96rem;
-        font-weight: 500;
-        margin: 0;
-    }
-    header .social-links a, header .social-links a:last-child {
-        justify-content: center;
-        padding: 0;
-        width: 44px;
-        font-size: 1.12rem;
-    }
-    header .media-widget { top: calc(50% + 1.375rem); }
-    header .media-trigger { min-height: 44px; font-size: 0.85rem; }
-    nav .language-switch a { min-height: 44px; }
-}
-@media (width <= 68rem) {
-    header { font: 1rem Inter, Arial, sans-serif; }
-    nav .language-switch a { text-decoration: none; }
-    header .main-links a::after { bottom: 0; }
-    header .social-links a { transition: color 0.8s ease; }
-}
-
-/* Prose and disclosures */
-.container { margin-block: var(--space) 4rem; overflow-wrap: anywhere; }
 .reading, .terminal-output, .solo {
     font: clamp(1.0625rem, 1rem + 0.18vw, 1.125rem)/1.65 var(--font);
 }
@@ -688,6 +624,5 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
 
 @media (prefers-reduced-motion: reduce) {
     .terminal-cursor, .terminal-command-typing::after { animation: none; }
-    .profile-pic, .terminal-input-row, header .main-links a,
-    header .main-links a::after { transition: none; }
+    .profile-pic, .terminal-input-row { transition: none; }
 }

@@ -1,63 +1,78 @@
-/* Shared header layout and media disclosure. */
+/* Shared navigation and playback panel on every page. */
 header {
     position: relative;
     z-index: 10000;
+    background: #191919;
+    border-bottom: .2rem solid #de0be6;
     box-shadow: 0 0.2rem 1rem rgba(222, 11, 230, 0.25);
+    font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-header .social-links {
-    column-gap: 1rem;
+header, header * { box-sizing: border-box; }
+header :focus-visible {
+    outline: 2px solid #79c8ff;
+    outline-offset: 4px;
+    border-radius: 3px;
 }
 
+header .main-links, header .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+header .main-links a, header .social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 44px;
+    white-space: nowrap;
+    color: #fff;
+    text-decoration: none;
+    transition: color .8s ease;
+}
+
+header .main-links a { position: relative; }
+header .main-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: #de0be6;
+    transition: width .8s ease;
+}
+header .main-links a:is(:hover, :focus-visible, [aria-current="page"])::after { width: 100%; }
+header .main-links a:is(:hover, [aria-current="page"]) { color: #eaabec; }
+header .social-links a { width: 44px; }
+.capybara-icon { width: 1.5em; height: 1.125em; }
 .main-links .short-label { display: none; }
 
 @media (width > 68rem) {
-    header { padding-block: 0; }
-
     header nav {
         position: relative;
-        min-height: 7.5rem;
-        grid-template-rows: 1fr;
-        padding-block: 0;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;
-        gap: 0 0.75rem;
-        padding-inline: 0.625rem;
+        gap: 0 .75rem;
+        width: min(70rem, 100% - clamp(1rem, 3vw, 2.25rem) * 2);
+        margin-inline: auto;
+        min-height: 8.25rem;
     }
-
-    header .social-links {
-        flex-wrap: nowrap;
-        align-items: center;
-    }
-
-    header .main-links {
-        justify-self: start;
-        justify-content: flex-start;
-        gap: 0.6rem;
-    }
-
-    header .main-links a,
-    header .social-links a {
-        margin-inline: 0.25rem;
-        white-space: nowrap;
-    }
-
-    /* Align the media trigger with the end of the icon row. */
-    header .social-links a:last-child {
-        box-sizing: border-box;
-        justify-content: flex-end;
-        margin-inline-end: 0;
-        padding-inline-end: 0.5rem;
-    }
-
+    header .main-links { gap: 0 1.35rem; }
+    header .main-links a { font-size: .96rem; font-weight: 500; }
+    header .social-links { flex-wrap: nowrap; }
+    header .social-links a { font-size: 1.12rem; font-weight: 500; }
     header .media-widget {
         position: absolute;
         grid-area: 1 / 2 / 2 / 3;
-        top: calc(50% + 1.75rem);
+        top: calc(50% + 1.375rem);
         right: 0;
         width: max-content;
     }
+    header .media-trigger { font-size: .85rem; }
 }
 
 .language-switch {
@@ -74,7 +89,9 @@ nav .language-switch a {
     display: inline-flex;
     align-items: center;
     gap: .3rem;
-    min-height: 2rem;
+    min-height: 44px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
     padding-inline: .3rem;
     color: #fff;
     font-size: inherit;
@@ -107,17 +124,6 @@ nav .language-switch a:hover {
     outline-offset: 1px;
 }
 
-header .main-links, header .social-links {
-    align-items: center;
-}
-
-header .main-links a, header .social-links a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .4rem;
-}
-
 .media-widget {
     --media-accent: #eaabec;
     position: relative;
@@ -128,7 +134,7 @@ header .main-links a, header .social-links a {
     display: inline-grid;
     grid-template-columns: 14px auto 10px;
     align-items: center;
-    min-height: 21px;
+    min-height: 44px;
     padding: 1px 7px;
     border: 0;
     border-radius: 4px;
@@ -171,6 +177,7 @@ header .main-links a, header .social-links a {
     border: 0;
     font-family: inherit;
     font-weight: 600;
+    text-wrap: balance;
 }
 .media-card h2 { padding: 10px 0 9px; border-bottom: 1px solid #3c363e; font-size: 14px; line-height: 1.4; }
 .media-card h3 { padding: 0; font-size: 13px; line-height: 1.3; }
@@ -223,7 +230,7 @@ header .main-links a, header .social-links a {
 .media-week-note:empty { display: none; }
 
 @media (width <= 68rem) {
-    header { padding: .625rem .75rem; }
+    header { padding: .625rem .75rem; font: 1rem Inter, Arial, sans-serif; }
     header nav {
         display: flex;
         flex-flow: row wrap;
@@ -251,19 +258,13 @@ header .main-links a, header .social-links a {
     .main-links .full-label { display: none; }
     .main-links .short-label { display: inline; }
     header .main-links a, header .social-links a, nav .language-switch a {
-        box-sizing: border-box;
-        margin: 0;
         min-width: 44px;
-        min-height: 44px;
-        white-space: nowrap;
     }
-    header .main-links a:focus-visible::after { width: 100%; }
+    header .main-links a::after { bottom: 0; }
     .language-switch { position: static; }
-    nav .language-switch a { justify-content: center; }
-    header .social-links { padding: 0; gap: 0; }
-    header .social-links a { width: 44px; }
+    nav .language-switch a { justify-content: center; text-decoration: none; }
     .media-widget { flex-basis: 100%; text-align: center; }
-    .media-trigger { max-width: 100%; min-height: 44px; }
+    .media-trigger { max-width: 100%; }
     .media-panel { text-align: start; left: 50%; right: auto; transform: translateX(-50%); }
 }
 @media (width < 24rem) {
@@ -281,9 +282,7 @@ header .main-links a, header .social-links a {
     header .main-links a { flex-basis: 30%; }
     header .social-links { flex-basis: 100%; justify-content: center; }
 }
-@media (pointer: coarse) {
-    .media-trigger { min-height: 44px; }
-}
-@media (pointer: coarse) and (width > 68rem) {
-    header nav { min-height: 9.75rem; }
+@media (prefers-reduced-motion: reduce) {
+    header a, header .main-links a, header .main-links a::after,
+    header .social-links a, nav .language-switch a { transition: none; }
 }
