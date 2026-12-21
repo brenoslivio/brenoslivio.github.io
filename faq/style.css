@@ -49,12 +49,12 @@ main section {
 }
 
 .container {
+    --space: clamp(1rem, 3vw, 2.25rem);
     display: flex;
     flex: 1;
-    padding: 1rem;
+    padding-block: 1rem;
     position: relative;
-    width: 100%;
-    max-width: 75rem;
+    width: min(70rem, 100% - var(--space) * 2);
     margin-inline: auto;
     box-sizing: border-box;
 }

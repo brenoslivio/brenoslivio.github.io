@@ -80,6 +80,8 @@ header .social-links a { width: 44px; }
 .capybara-icon { width: 1.5em; height: 1.125em; }
 
 @media (width > 68rem) {
+    .nav-toggle { display: none; }
+    .nav-menu { display: contents; }
     header nav {
         position: relative;
         display: grid;
@@ -258,47 +260,112 @@ nav .language-switch a:hover {
 .media-week-note:empty { display: none; }
 
 @media (width <= 68rem) {
-    header {
-        padding: 2.5rem 1rem 1.5rem;
-        font: 1rem Inter, Arial, sans-serif;
+    header:has(.nav-toggle[aria-expanded="true"]) {
+        position: sticky;
+        top: 0;
     }
     header nav {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: .5rem 1rem;
-    }
-    .nav-prompt { left: 1rem; }
-    .nav-host, .nav-command { display: none; }
-    nav .language-switch a { text-decoration: none; }
-    header .main-links, header .social-links {
-        justify-content: center;
-        padding: .5rem 0;
-    }
-    header .main-links {
-        gap: .75rem .5rem;
-        margin-bottom: .5rem;
-    }
-    header .main-links a { margin-inline: 10px; }
-    header .main-links a::after { bottom: 0; }
-    header .social-links { gap: .5rem .4rem; }
-    header .social-links a { width: 40px; }
-    .media-widget { margin-block-start: .625rem; }
-    .media-panel { left: 50%; right: auto; transform: translateX(-50%); }
-}
-@media (20rem <= width <= 37rem) {
-    header .main-links {
+        --gutter: clamp(1rem, 3vw, 2.25rem);
         display: grid;
-        width: min(100%, 16rem);
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        justify-items: center;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        grid-template-rows: 53px;
+        padding-inline: var(--gutter) .5rem;
     }
-    header .main-links a { margin: 0; }
-    header .main-links a:nth-child(3) { justify-self: start; }
-    header .main-links .capybara-link { justify-self: end; }
-    header .main-links a:last-child { grid-column: 1 / -1; }
+    .nav-prompt, .language-switch { position: static; }
+    .nav-prompt { font-size: clamp(.9375rem, 4.6vw, 1.0625rem); }
+    .nav-host, nav:has(.nav-toggle[aria-expanded="false"]:not([hidden])) .nav-command { display: none; }
+    nav .language-switch a { min-width: 44px; text-decoration: none; }
+
+    .nav-toggle {
+        width: 44px;
+        height: 44px;
+        margin-left: .5rem;
+        padding: 0;
+        background: none;
+        color: white;
+        border: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+        display: block;
+        width: 21px;
+        height: 2px;
+        margin: auto;
+        background: currentColor;
+        border-radius: 1px;
+        transition: transform 180ms ease;
+    }
+    .nav-toggle span::before, .nav-toggle span::after { content: ""; }
+    .nav-toggle span::before { transform: translateY(-6px); }
+    .nav-toggle span::after { transform: translateY(4px); }
+    .nav-toggle[aria-expanded="true"] { color: #eaabec; }
+    /* An outside tap closes the menu without activating the page underneath. */
+    .nav-toggle[aria-expanded="true"]::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+    }
+    .nav-toggle[aria-expanded="true"] span { background: transparent; }
+    .nav-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span::after { transform: translateY(-2px) rotate(-45deg); }
+
+    /* With scripts disabled the links stay in the normal page flow. */
+    .nav-menu {
+        grid-column: 1 / -1;
+        background: #191919;
+        border-top: 1px solid #403644;
+        padding-block: .375rem .625rem;
+    }
+    .nav-toggle:not([hidden])[aria-expanded="false"] + .nav-menu { display: none; }
+    .nav-toggle[aria-expanded="true"] + .nav-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: min(100%, 26rem);
+        max-height: calc(100vh - 56px);
+        max-height: calc(100dvh - 56px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-inline: var(--gutter);
+        border-bottom: .2rem solid #de0be6;
+        box-shadow: 0 .5rem 1rem #0006;
+        animation: reveal-nav 180ms ease-out;
+    }
+    @keyframes reveal-nav {
+        from { opacity: 0; translate: 0 -.375rem; }
+    }
+    header .main-links { display: grid; }
+    header .main-links a {
+        justify-content: flex-start;
+        gap: .875rem;
+        min-height: 46px;
+        padding-inline: .375rem;
+    }
+    header .main-links a::after { display: none; }
+    header .main-links :is(i, svg) { width: 1.5em; text-align: center; }
+    header .social-links {
+        margin-top: .375rem;
+        padding-top: .375rem;
+        border-top: 1px solid #403644;
+        justify-content: space-around;
+    }
+    header .social-links a { font-size: 1.0625rem; }
+    .media-trigger {
+        width: 100%;
+        grid-template-columns: 14px 1fr 10px;
+        font-size: .875rem;
+        text-align: left;
+    }
+    /* A direct playback link should scroll inside the menu, keeping the bar in view. */
+    html:has(.media-panel:target:not([hidden])) { scroll-padding-top: 26rem; }
+    .media-panel { position: static; width: 100%; scroll-margin-top: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
+    .nav-toggle span::before, .nav-toggle span::after,
     header a, header .main-links a, header .main-links a::after,
     header .social-links a, nav .language-switch a { transition: none; }
+    .nav-toggle[aria-expanded="true"] + .nav-menu { animation: none; }
 }

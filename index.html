@@ -57,8 +57,8 @@
     })();
   </script>
   <link rel="preload" href="/fonts/Iosevka-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=home-26">
-  <link rel="stylesheet" href="/media.css?v=9">
+  <link rel="stylesheet" href="/style.css?v=home-27">
+  <link rel="stylesheet" href="/media.css?v=11">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script type="application/ld+json">
@@ -169,45 +169,49 @@
   <header>
     <nav aria-label="Main">
         <div class="nav-prompt" aria-hidden="true"><span class="nav-host"><b>brenoslivio@ahimsa</b>:</span><strong>~</strong>$ <span class="nav-command">ls ~</span></div>
-        <div class="main-links">
-            <a href="/" aria-label="~/ — Home" title="About me and my research" aria-current="page"><i class="fa-solid fa-house"></i> <span class="page-label">~/</span></a>
-            <a href="/works/" aria-label="works/ — Works" title="My publications and projects"><i class="fa-solid fa-book"></i> <span class="page-label">works/</span></a>
-            <a href="/road/" aria-label="road/ — Road So Far" title="My journey, talks, and events"><i class="fa-solid fa-route"></i> <span class="page-label">road/</span></a>
-            <a class="capybara-link" href="/capybara/cv.pdf" aria-label="capybara/cv.pdf — Capybara, open curriculum vitae (PDF)" title="My academic capybara, also known as my CV"><svg class="capybara-icon" width="24" height="18" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 21C3 21 1 18 1 14C1 8 6 5 12 5C16 5 19 6 22 8L23 6V4C23 2 24 1 26 2C27 3 27 4 27 5H31C35 5 38 8 38 12V16C38 19 36 20 32 20H30V25H25V21H12V25H7ZM32 9a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6Z"/></svg> <span class="page-label">capybara/cv.pdf</span></a>
-            <a href="/faq/" aria-label="faq/ — Frequently asked questions" title="Frequently asked questions"><i class="fa-solid fa-question"></i> <span class="page-label">faq/</span></a>
-        </div>
         <div class="language-switch" role="group" aria-label="Language">
-            <a href="/" lang="en" hreflang="en" aria-label="EN — English" title="English" aria-current="true">EN</a>
+            <a href="/" lang="en" hreflang="en" aria-label="en — English" title="English" aria-current="true">en</a>
             <span aria-hidden="true">/</span>
-            <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR" aria-label="PT-BR — Português (Brasil)" title="Português (Brasil)">PT-BR</a>
+            <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR" aria-label="pt-br — Português (Brasil)" title="Português (Brasil)">pt-br</a>
         </div>
-
-        <div class="social-links">
-            <a href="https://scholar.google.com/citations?user=g0zZ_U4AAAAJ" title="Google Scholar" aria-label="Google Scholar" target="_blank"><i class="fas fa-graduation-cap"></i></a>
-            <a href="https://orcid.org/0000-0002-2041-9170" title="ORCID" aria-label="ORCID" target="_blank"><i class="fab fa-orcid"></i></a>
-            <a href="https://www.linkedin.com/in/brenoslivio" title="LinkedIn" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/brenoslivio" title="GitHub" aria-label="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="mailto:breno@breno.science" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        </div>
-        <div class="media-widget" hidden>
-            <button class="media-trigger" type="button" aria-expanded="false" aria-controls="media-panel">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="4" height="8" rx="2"/><rect x="17" y="12" width="4" height="8" rx="2"/></svg>
-                <span>What am I playing right now?</span>
-                <svg class="media-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7.5 4-4 4 4"/></svg>
-            </button>
-            <div class="media-panel" id="media-panel" role="region" aria-labelledby="media-heading" hidden>
-                <div class="media-card">
-                    <h2 id="media-heading">What I’ve been playing on my NixOS VPS</h2>
-                    <div class="media-rows">Checking playback…</div>
-                    <section class="media-week" aria-labelledby="media-week-title">
-                        <div class="media-week-header"><h3 id="media-week-title">This week</h3><span class="media-range"></span></div>
-                        <dl>
-                            <div><dt>Music</dt><dd data-minutes="music">—</dd></div>
-                            <div><dt>Movies</dt><dd data-minutes="movies">—</dd></div>
-                            <div><dt>Series</dt><dd data-minutes="series">—</dd></div>
-                        </dl>
-                        <p class="media-week-note"></p>
-                    </section>
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu" hidden>
+            <span aria-hidden="true"></span>
+        </button>
+        <div id="nav-menu" class="nav-menu">
+            <div class="main-links">
+                <a href="/" aria-label="~/ — Home" title="About me and my research" aria-current="page"><i class="fa-solid fa-house"></i> <span class="page-label">~/</span></a>
+                <a href="/works/" aria-label="works/ — Works" title="My publications and projects"><i class="fa-solid fa-book"></i> <span class="page-label">works/</span></a>
+                <a href="/road/" aria-label="road/ — Road So Far" title="My journey, talks, and events"><i class="fa-solid fa-route"></i> <span class="page-label">road/</span></a>
+                <a class="capybara-link" href="/capybara/cv.pdf" aria-label="capybara/cv.pdf — Capybara, open curriculum vitae (PDF)" title="My academic capybara, also known as my CV"><svg class="capybara-icon" width="24" height="18" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 21C3 21 1 18 1 14C1 8 6 5 12 5C16 5 19 6 22 8L23 6V4C23 2 24 1 26 2C27 3 27 4 27 5H31C35 5 38 8 38 12V16C38 19 36 20 32 20H30V25H25V21H12V25H7ZM32 9a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6Z"/></svg> <span class="page-label">capybara/cv.pdf</span></a>
+                <a href="/faq/" aria-label="faq/ — Frequently asked questions" title="Frequently asked questions"><i class="fa-solid fa-question"></i> <span class="page-label">faq/</span></a>
+            </div>
+            <div class="social-links">
+                <a href="https://scholar.google.com/citations?user=g0zZ_U4AAAAJ" title="Google Scholar" aria-label="Google Scholar" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                <a href="https://orcid.org/0000-0002-2041-9170" title="ORCID" aria-label="ORCID" target="_blank"><i class="fab fa-orcid"></i></a>
+                <a href="https://www.linkedin.com/in/brenoslivio" title="LinkedIn" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/brenoslivio" title="GitHub" aria-label="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="mailto:breno@breno.science" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="media-widget" hidden>
+                <button class="media-trigger" type="button" aria-expanded="false" aria-controls="media-panel">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="4" height="8" rx="2"/><rect x="17" y="12" width="4" height="8" rx="2"/></svg>
+                    <span>What am I playing right now?</span>
+                    <svg class="media-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7.5 4-4 4 4"/></svg>
+                </button>
+                <div class="media-panel" id="media-panel" tabindex="-1" role="region" aria-labelledby="media-heading" hidden>
+                    <div class="media-card">
+                        <h2 id="media-heading">What I’ve been playing on my NixOS VPS</h2>
+                        <div class="media-rows">Checking playback…</div>
+                        <section class="media-week" aria-labelledby="media-week-title">
+                            <div class="media-week-header"><h3 id="media-week-title">This week</h3><span class="media-range"></span></div>
+                            <dl>
+                                <div><dt>Music</dt><dd data-minutes="music">—</dd></div>
+                                <div><dt>Movies</dt><dd data-minutes="movies">—</dd></div>
+                                <div><dt>Series</dt><dd data-minutes="series">—</dd></div>
+                            </dl>
+                            <p class="media-week-note"></p>
+                        </section>
+                    </div>
                 </div>
             </div>
         </div>
@@ -226,7 +230,12 @@
 
             <div class="terminal-output" id="whoamiOutput">
               <div class="bio">
-                <h1 class="profile-name">Breno Livio Silva de Almeida</h1>
+                <div class="profile-heading">
+                  <h1 class="profile-name">Breno Livio Silva de Almeida</h1>
+                  <span class="profile-mark" role="img" aria-label="Ahimsa + NixOS" tabindex="0">
+                    <img src="/imgs/nixos-hand.svg" alt="" width="44" height="44">
+                  </span>
+                </div>
                 <p class="profile-role">Computational Biologist <small>(he/him)</small></p>
                 <p class="bio-intro">I’m a Brazilian researcher (and Linux nerd) and a PhD candidate <a href="/faq/#phd-candidate">(or “PhD student” if you're a search engine)</a> in Computer Science. I’m pursuing a dual degree at the <a href="https://www5.usp.br/">University of São Paulo</a> (<a href="https://www.icmc.usp.br/">ICMC-USP</a>, Brazil) and <a href="https://www.uni-leipzig.de/en">Leipzig University</a>, Germany. I’m also a <a href="https://carpentries.org/community/instructors/">Certified Carpentries Instructor</a>.</p>
               </div>
@@ -244,18 +253,6 @@
                   <p>During my PhD, I spent a year in Germany on a <a href="https://www.ufz.de/index.php?en=52216">research stay</a> with <a href="https://scholar.google.com/citations?user=BOIkqjQAAAAJ">Dr. Ulisses Rocha</a>’s Microbial Data Science group at the <a href="https://www.ufz.de/">Helmholtz Centre for Environmental Research (UFZ)</a>. Ulisses and I continue to work together on protein function discovery and on tools that make it easier to share metagenome-assembled genomes and their metadata reproducibly.</p>
                 </details>
               </div>
-            </div>
-
-            <div class="terminal-listing">
-              <div class="terminal-command">
-                <span class="terminal-user">brenoslivio<span>@ahimsa</span></span><span>:</span><span class="terminal-path">~</span><span>$</span><span class="terminal-command-text">ls</span>
-              </div>
-              <ul class="ls-output">
-                <li><a href="/works/" title="Publications and projects">works/</a></li>
-                <li><a href="/road/" title="My journey, talks, and events">road/</a></li>
-                <li><a href="/faq/" title="Frequently asked questions">faq/</a></li>
-                <li><a href="/capybara/cv.pdf" download title="Download my CV (PDF)">capybara/cv.pdf</a></li>
-              </ul>
             </div>
 
             <div class="terminal-command guitar-command">
@@ -318,6 +315,14 @@
               </span>
             </form>
           </div>
+          <template id="terminalListing">
+            <ul class="ls-output">
+              <li><a href="/works/" title="Publications and projects">works/</a></li>
+              <li><a href="/road/" title="My journey, talks, and events">road/</a></li>
+              <li><a href="/faq/" title="Frequently asked questions">faq/</a></li>
+              <li><a href="/capybara/cv.pdf" download title="Download my CV (PDF)">capybara/cv.pdf</a></li>
+            </ul>
+          </template>
         </div>
 
       </section>
@@ -442,9 +447,9 @@
   <footer class="site-footer">
     <p>Copyright &copy; 2025-<span data-current-year>2026</span>. Breno Livio Silva de Almeida. All rights reserved.</p>
   </footer>
-  <script src="/js/site.js?v=nav-1" defer></script>
-  <script src="/js/media.js" defer></script>
+  <script src="/js/site.js?v=nav-3" defer></script>
+  <script src="/js/media.js?v=2" defer></script>
   <script src="/js/terminal-intro.js?v=1"></script>
-  <script src="js/script.js?v=home-20"></script>
+  <script src="js/script.js?v=home-23"></script>
 </body>
 </html>

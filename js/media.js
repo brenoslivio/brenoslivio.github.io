@@ -24,6 +24,7 @@
     ];
     const trigger = widget.querySelector(".media-trigger");
     const panel = widget.querySelector(".media-panel");
+    const desktop = window.matchMedia("(width > 68rem)");
     const list = panel.querySelector(".media-rows");
     const weekRange = panel.querySelector(".media-range");
     const weekNote = panel.querySelector(".media-week-note");
@@ -193,7 +194,10 @@
         clearTimeout(closeTimer);
         panel.hidden = !open;
         trigger.setAttribute("aria-expanded", String(open));
-        if (open) refresh();
+        if (open) {
+            refresh();
+            if (!desktop.matches) widget.scrollIntoView({block: "nearest"});
+        }
     }
     function close() {
         pinned = false;
@@ -205,12 +209,12 @@
         refreshStats();
     }
     widget.addEventListener("pointerenter", event => {
-        if (event.pointerType !== "mouse") return;
+        if (!desktop.matches || event.pointerType !== "mouse") return;
         hovering = true;
         setOpen(true);
     });
     widget.addEventListener("pointerleave", event => {
-        if (event.pointerType !== "mouse") return;
+        if (!desktop.matches || event.pointerType !== "mouse") return;
         hovering = false;
         closeTimer = setTimeout(() => {
             if (!pinned && !widget.contains(document.activeElement)) setOpen(false);
@@ -224,9 +228,17 @@
         if (!widget.contains(document.activeElement) && !hovering) close();
     }, 0));
     document.addEventListener("pointerdown", event => { if (!widget.contains(event.target)) close(); });
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && !panel.hidden) { event.preventDefault(); close(); }
+    desktop.addEventListener("change", () => {
+        hovering = false;
+        close();
     });
+    // Escape dismisses playback before the containing menu or page terminal.
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || panel.hidden) return;
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+    }, true);
     try {
         const cached = JSON.parse(localStorage.getItem(cacheKey));
         if (cached?.schemaVersion === 1) {

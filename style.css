@@ -208,10 +208,32 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     gap: clamp(1.75rem, 4vw, 4rem);
 }
 .terminal-output { row-gap: 0; margin-bottom: 1.75rem; }
+.profile-heading {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.125rem;
+}
 .profile-name {
     font-size: clamp(1.75rem, 3.1vw, 2.25rem);
     margin: 0;
     letter-spacing: -0.035em;
+}
+.profile-mark { flex: none; cursor: help; }
+.profile-mark img { display: block; }
+.profile-mark:is(:hover, :focus)::after {
+    content: attr(aria-label);
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    padding: 0.0625rem 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--background);
+    color: var(--link);
+    font: 0.9375rem/1.35 Iosevka, var(--mono);
+    white-space: nowrap;
 }
 .profile-role {
     text-wrap: balance;
@@ -264,10 +286,9 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
 }
 .skip-intro:hover { color: white; }
 /* Reserve space for each command's output while the terminal types. */
-.terminal-intro-pending :is(.terminal-command-text, #whoamiOutput, .terminal-listing, .guitar-command, .solo),
+.terminal-intro-pending :is(.terminal-command-text, #whoamiOutput, .guitar-command, .solo),
 .terminal-intro-running:not(.printing-bio) #whoamiOutput,
-.terminal-intro-running:not(.typing-ls) :is(.journey, .terminal-listing),
-.terminal-intro-running:not(.typing-guitar) :is(.ls-output, .guitar-command),
+.terminal-intro-running:not(.typing-guitar) :is(.journey, .guitar-command),
 .terminal-intro-running:not(.printing-guitar) .solo,
 .terminal-intro-running .solo-player,
 :is(.terminal-intro-pending, .terminal-intro-running) .terminal-input-row {
@@ -285,6 +306,7 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     .reading { padding-inline: 0.5rem; }
     .terminal { font-size: 1rem; }
     .terminal-history { padding-top: 1rem; }
+    .profile-name { font-size: clamp(1.5rem, 7.5vw, 1.75rem); }
     .skip-intro { top: 0.3rem; min-width: 44px; }
     .skip-intro span { display: none; }
     .terminal-hint { font-size: 0.94rem; }

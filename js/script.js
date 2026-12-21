@@ -14,7 +14,7 @@ const terminalText = portuguese ? {
 const alternateProfile = {
     image: "/imgs/Tiao_square.jpg",
     alt: portuguese ? "Tião, o cachorro do Breno" : "Breno's dog, Tião",
-    caption: portuguese ? "E esse é o meu cachorro Tião :)" : "And that's my dog Tião :)"
+    caption: portuguese ? "E esse é o Tião :)" : "And that's Tião :)"
 };
 
 function initializeProfileToggles(root = document) {
@@ -202,7 +202,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
     const whoamiMarkup = initialWhoamiOutput.innerHTML;
     const terminal = terminalHistory.closest(".terminal");
     // Reuse the localized HTML and the CV URL versioned by the site build.
-    const listing = terminalHistory.querySelector(".terminal-listing");
+    const listing = document.getElementById("terminalListing").content;
     const guitarCommand = terminalHistory.querySelector(".guitar-command");
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     // Keep a single player outside the copied biography, even after clear.
@@ -235,7 +235,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         const finish = () => {
             listeners.abort();
             window.releaseTerminalIntro();
-            terminal.classList.remove("terminal-intro-running", "printing-bio", "typing-ls", "typing-guitar", "printing-guitar");
+            terminal.classList.remove("terminal-intro-running", "printing-bio", "typing-guitar", "printing-guitar");
             for (const [element, command] of commands) {
                 element.classList.remove("terminal-command-typing");
                 element.textContent = command;
@@ -259,35 +259,12 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             }
         }, { signal });
         initialWhoamiOutput.addEventListener("focusin", finish, { signal });
-        listing.addEventListener("focusin", finish, { signal });
         solo.addEventListener("focusin", finish, { signal });
         motionPreference.addEventListener("change", finish, { signal });
 
         const typeCommand = (prompt, onComplete) => {
             const element = prompt.querySelector(".terminal-command-text");
             intro.type(element, commands.get(element), onComplete);
-        };
-
-        // Wait for below-the-fold prompts without delaying direct jumps to the player.
-        const typeWhenVisible = (prompt, onComplete) => {
-            if (!("IntersectionObserver" in window)) return typeCommand(prompt, onComplete);
-            const observer = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                observer.disconnect();
-                if (guitarCommand.getBoundingClientRect().bottom <= 0) {
-                    finish();
-                } else if (prompt.getBoundingClientRect().bottom <= 0) {
-                    const element = prompt.querySelector(".terminal-command-text");
-                    element.textContent = commands.get(element);
-                    onComplete();
-                } else {
-                    typeCommand(prompt, onComplete);
-                }
-            });
-            signal.addEventListener("abort", () => observer.disconnect(), { once: true });
-            observer.observe(prompt);
-            if (prompt !== guitarCommand) observer.observe(guitarCommand);
-            observer.observe(solo);
         };
 
         const printGuitar = () => {
@@ -297,16 +274,23 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         };
         const showGuitar = () => {
             terminal.classList.add("typing-guitar");
-            typeWhenVisible(guitarCommand, printGuitar);
-        };
-        const showListing = () => {
-            terminal.classList.add("typing-ls");
-            typeWhenVisible(listing, showGuitar);
+
+            // Wait for the prompt to scroll into view, or skip if already past it.
+            if (!("IntersectionObserver" in window)) return typeCommand(guitarCommand, printGuitar);
+            const observer = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                observer.disconnect();
+                if (guitarCommand.getBoundingClientRect().bottom <= 0) finish();
+                else typeCommand(guitarCommand, printGuitar);
+            });
+            signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+            observer.observe(guitarCommand);
+            observer.observe(solo);
         };
         const printBio = () => {
             terminal.classList.add("printing-bio");
             const paragraphs = initialWhoamiOutput.querySelectorAll(".bio-intro");
-            intro.print(Array.from(paragraphs, element => ({ element, steps: "lines" })), showListing);
+            intro.print(Array.from(paragraphs, element => ({ element, steps: "lines" })), showGuitar);
         };
         typeCommand(terminalHistory.querySelector(".terminal-command"), printBio);
     };
@@ -373,7 +357,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
                 appendWhoami();
                 break;
             case "ls":
-                terminalHistory.insertBefore(listing.querySelector(".ls-output").cloneNode(true), terminalForm);
+                terminalHistory.insertBefore(listing.cloneNode(true), terminalForm);
                 break;
             case "guitar":
                 guitarCommand.remove();
