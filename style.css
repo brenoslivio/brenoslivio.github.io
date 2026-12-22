@@ -214,32 +214,10 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     gap: clamp(1.75rem, 4vw, 4rem);
 }
 .terminal-output { row-gap: 0; margin-bottom: 1.75rem; }
-.profile-heading {
-    position: relative;
-    display: flex;
-    width: fit-content;
-    align-items: center;
-    gap: 0.125rem;
-}
 .profile-name {
     font-size: clamp(1.75rem, 3.1vw, 2.25rem);
     margin: 0;
     letter-spacing: -0.035em;
-}
-.profile-mark { flex: none; cursor: help; }
-.profile-mark img { display: block; }
-.profile-mark:is(:hover, :focus)::after {
-    content: attr(aria-label);
-    position: absolute;
-    right: 0;
-    bottom: 100%;
-    padding: 0.0625rem 0.5rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--background);
-    color: var(--link);
-    font: 0.9375rem/1.35 Iosevka, var(--mono);
-    white-space: nowrap;
 }
 .profile-role {
     text-wrap: balance;
