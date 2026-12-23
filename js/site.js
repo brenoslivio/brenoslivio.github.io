@@ -44,26 +44,42 @@ if (navigation) {
     window.addEventListener("hashchange", revealPlayback);
     revealPlayback();
 
-    // Preview shell commands without intercepting normal link navigation.
+    // Preview shell commands without intercepting the controls themselves.
     const navCommand = navigation.querySelector(".nav-command");
     const listing = navCommand.textContent;
-    const links = navigation.querySelector(".main-links");
-    function preview(link) {
-        if (!desktop.matches || !link) {
-            navCommand.textContent = listing;
-            return;
+    const socialCommands = {
+        "scholar.google.com": "grep -c '^@' ~/citations.bib",
+        "orcid.org": "cat ~/.orcid",
+        "www.linkedin.com": "jobs -l",
+        "github.com": "gh repo list brenoslivio"
+    };
+    function commandFor(control) {
+        if (control.matches(".media-trigger")) return "ssh vps playerctl metadata";
+        if (control.hreflang) {
+            const locale = control.hreflang === "pt-BR" ? "pt_BR" : "en_GB";
+            return `export LANG=${locale}.UTF-8`;
         }
-        const path = link.querySelector(".page-label").textContent;
-        const command = link.classList.contains("capybara-link") ? "xdg-open" : "cd";
-        navCommand.textContent = command + " " + (path === "~/" ? "~" : "~/" + path);
+        if (control.protocol === "mailto:") return "mail " + control.pathname;
+        const path = control.querySelector(".page-label")?.textContent;
+        if (path) {
+            const command = control.classList.contains("capybara-link") ? "xdg-open" : "cd";
+            return command + " " + (path === "~/" ? "~" : "~/" + path);
+        }
+        return socialCommands[control.hostname] || listing;
     }
-    desktop.addEventListener("change", () => preview(links.querySelector("a:focus-visible, a:hover")));
-    for (const link of links.querySelectorAll("a")) {
-        link.addEventListener("pointerenter", event => {
-            if (event.pointerType !== "touch") preview(link);
+    function preview(control) {
+        navCommand.textContent = desktop.matches && control ? commandFor(control) : listing;
+    }
+    const focused = () => navigation.querySelector("a:focus-visible, .media-trigger:focus-visible");
+    const hovered = () => navigation.querySelector("a:hover, .media-widget:hover .media-trigger");
+    desktop.addEventListener("change", () => preview(focused() || hovered()));
+    for (const control of navigation.querySelectorAll("a, .media-trigger")) {
+        const area = control.closest(".media-widget") || control;
+        area.addEventListener("pointerenter", event => {
+            if (event.pointerType !== "touch") preview(control);
         });
-        link.addEventListener("pointerleave", () => preview(links.querySelector("a:focus-visible")));
-        link.addEventListener("focus", () => preview(link));
-        link.addEventListener("blur", () => preview(links.querySelector("a:hover")));
+        area.addEventListener("pointerleave", () => preview(focused()));
+        control.addEventListener("focus", () => preview(control));
+        control.addEventListener("blur", () => preview(hovered()));
     }
 }

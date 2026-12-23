@@ -42,6 +42,7 @@ Page counts describe the current content; review pagination after adding details
 ```text
 capybara/
 ├── src/
+│   ├── icons/         # ORCID, GitHub, and LinkedIn SVGs and their MIT licence
 │   ├── content.typ    # All CV content, funding calculations, and section order
 │   ├── style.typ      # Typography, icons, colours, and layout helpers
 │   ├── cv.typ         # Full CV entry point
@@ -49,7 +50,7 @@ capybara/
 ├── data/
 │   └── metrics.json   # Citation counts and actual snapshot dates
 ├── scripts/
-│   ├── build.sh       # Build PDFs and versioned website into _site/
+│   ├── build.sh       # Assemble the site and version the PDF links
 │   └── check-site.py  # Validate hashes, download links, and metadata
 └── README.md
 ```
@@ -85,20 +86,34 @@ The two entry files only call `document()` with the appropriate option.
 ## Build and deployment
 
 [The Pages workflow](../.github/workflows/pages.yml) runs on pull requests,
-pushes to `main`, and manual dispatch. It installs **Typst 0.14.2**, compiles both
-CVs, and validates the complete site artifact before uploading it. Only builds
+pushes to `main`, and manual dispatch. It builds the site with `nix build`,
+checks the PDF links and compares a rebuild of all three packages before
+uploading the site. Only builds
 on `main` deploy to GitHub Pages. Failed builds leave the live site unchanged.
 
 The repository's Pages publishing source must be **GitHub Actions**, with
 `breno.science` retained as the custom domain. No generated PDFs, link manifests,
-or versioned HTML need to be committed. The Spotify workflow continues to update
-its separate data branch independently.
+or versioned HTML need to be committed.
 
-The build writes only `_site/`, containing public assets, the two PDFs, and
+The website output in `result/` contains public assets, the two PDFs, and
 `capybara/cv-versions.json`. It never edits source HTML or local preview PDFs.
 The uploaded `github-pages` artifact is available from the workflow run, and the
 run summary lists both versioned download URLs. PR artifacts are for review;
 their URLs do not become live unless deployed from `main`.
+
+### Building the PDFs
+
+From the repository root, build the same PDFs that the website publishes.
+
+```sh
+nix build .#cv -o result-cv               # result-cv/cv.pdf
+nix build .#cv-short -o result-cv-short   # result-cv-short/cv-short.pdf
+```
+
+The [flake lock](../flake.lock) pins a revision of `nixos-unstable` that
+provides Typst and both imported packages. The sandbox needs no user cache
+or system fonts. See [the site guide](../README.md#reproducing-the-pages-build)
+for the full build and reproducibility checks.
 
 ### Local previews
 
@@ -111,24 +126,25 @@ Tinymist uses `capybara/` as the root, disables system fonts, and exports to
 `$root/$name`. Automatic export is disabled. The PDF export button remains
 available. Preview PDFs link to the stable public CV URLs without a query string.
 
-To preview directly:
+From the repository root, run `nix run .#cv` to compile both preview PDFs.
+To compile either PDF directly in `nix develop` or with an installed Typst
+CLI, use the corresponding command below.
 
 ```sh
 typst compile --root capybara --ignore-system-fonts capybara/src/cv.typ capybara/cv.pdf
 typst compile --root capybara --ignore-system-fonts capybara/src/cv-short.typ capybara/cv-short.pdf
 ```
 
-To reproduce the CI artifact for troubleshooting, use Typst 0.14.2, Python 3,
-Bash, Git, and standard GNU command-line tools:
+Run `nix run .#build` to assemble a local copy in `_site/`, or `nix run` to serve
+the Nix website package at <http://127.0.0.1:8000>. Without Nix, use Typst 0.15.1, Python 3,
+Bash, Git, and standard GNU command-line tools to run the build script directly.
 
 ```sh
 bash capybara/scripts/build.sh
 ```
 
-This optional check writes ignored `_site/` files; deployment hashes are always
-computed again by CI. Normal editing requires no local publishing build.
-Typst downloads the pinned packages on the first build and caches them outside
-the repository. No separate font installation is needed.
+The standalone script writes ignored `_site/` files. Outside Nix, Typst downloads
+the pinned packages on first use and caches them outside the repository.
 
 ## Website cache busting
 
@@ -137,14 +153,15 @@ The build versions two kinds of links:
 - Website HTML links use the first 16 hexadecimal characters of each final PDF's
   SHA-256 hash, for example `/capybara/cv.pdf?v=<hash>`. Source HTML keeps plain
   paths; only the deployment copies get hashes.
-- Links inside the PDFs use a shared hash of the CV sources, data, build script,
-  and compiler version. This avoids a circular dependency between mutually
-  linked PDFs. CI passes this value through Typst's `cv-link-version` input.
+- Links inside the PDFs use a shared hash of the CV source tree and Typst
+  version. This avoids a circular dependency between mutually linked PDFs.
+  Nix passes this value through Typst's `cv-link-version` input. The standalone
+  Bash build computes its own version, which also covers the script itself.
 
 The deployed `capybara/cv-versions.json` exposes `full`, `short`, and `embedded`
-hashes. The build also reports the PDF hashes through GitHub Actions outputs.
-PDF creation timestamps use the commit timestamp (`SOURCE_DATE_EPOCH`), making
-repeat builds of the same revision reproducible with the same compiler.
+hashes. GitHub Actions reads the download hashes from this manifest.
+The CVs omit PDF creation timestamps so unrelated website commits can reuse
+the same PDF bytes.
 
 Both PDFs and all versioned pages deploy together. Previously downloaded PDFs
 keep their embedded version; they cannot update links after a later deployment.
@@ -180,16 +197,15 @@ CI compiles the CVs using the committed metrics; no automatic metrics fetching i
 
 Text and headings use **Libertinus Serif**, embedded in Typst and Tinymist.
 System-font discovery is disabled for consistent output across machines.
-No font files or icon assets are stored in this repository.
 
-Packages are pinned in the sources:
+The [local SVGs](src/icons/) for ORCID, GitHub, and LinkedIn come from
+[`scienceicons:0.1.0`](https://typst.app/universe/package/scienceicons/0.1.0/).
+They retain the [original MIT licence](src/icons/LICENSE). The `icon` helper
+applies the CV's purple colour and aligns the logos with the text.
+
+The CV imports two pinned Typst packages.
 
 - [`heroic:0.1.2`](https://typst.app/universe/package/heroic/0.1.2/) supplies
   general-purpose contact icons, including the Scholar graduation cap.
-- [`scienceicons:0.1.0`](https://typst.app/universe/package/scienceicons/0.1.0/)
-  supplies ORCID, GitHub, and LinkedIn logos.
 - [`metalogo:1.2.0`](https://typst.app/universe/package/metalogo/1.2.0/) supplies
   the LaTeX wordmark in Technical Skills.
-
-The icon packages include their graphics and licence information and need no
-icon fonts. The `icon` and `field` helpers apply the CV's purple colour and alignment.

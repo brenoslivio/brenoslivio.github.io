@@ -1,17 +1,10 @@
 #import "@preview/heroic:0.1.2"
-#import "@preview/scienceicons:0.1.0"
 
 #let purple = rgb("630d91")
 #let lilac = rgb("bc5fed")
 
-// Package-managed graphics: no icon fonts or project-local asset files.
 #let icon(name, size: 0.95em, alt: "") = {
   set image(alt: alt)
-  let brands = (
-    orcid: scienceicons.orcid-icon,
-    github: scienceicons.github-icon,
-    linkedin: scienceicons.linkedin-icon,
-  )
   let symbols = (
     envelope: "envelope",
     globe: "globe-alt",
@@ -23,8 +16,9 @@
     chart-pie: "chart-pie",
     link: "link",
   )
-  if name in brands {
-    brands.at(name)(color: purple, height: size, baseline: 0.1em)
+  if name in ("orcid", "github", "linkedin") {
+    let svg = read("icons/" + name + ".svg").replace("currentColor", purple.to-hex())
+    box(height: size, baseline: 0.1em, image(bytes(svg)))
   } else {
     heroic.hi(symbols.at(name), color: purple, height: size,
       baseline: 0.1em, solid: name != "envelope")
@@ -41,7 +35,7 @@
   url: url, alt: "DOI: " + url, icon-size: 0.75em)
 
 #let cv(body, short: false) = {
-  set document(title: "Breno Livio Silva de Almeida — " + if short { "Abbreviated Academic CV" } else { "Curriculum Vitae" }, author: "Breno Livio Silva de Almeida")
+  set document(date: none, title: "Breno Livio Silva de Almeida — " + if short { "Abbreviated Academic CV" } else { "Curriculum Vitae" }, author: "Breno Livio Silva de Almeida")
   set page(paper: "a4", margin: if short { (x: 17mm, y: 14mm) } else { (x: 20mm, y: 17mm) },
     footer: context text(size: 9pt, fill: rgb("555555"))[
       Breno Livio Silva de Almeida #h(1fr)

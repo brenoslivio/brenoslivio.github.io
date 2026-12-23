@@ -21,18 +21,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0 # Per-page sitemap dates need the last change to each source.
-      - name: Install Typst
-        uses: typst-community/setup-typst@v5.3.1
-        with:
-          typst-version: '0.14.2'
-      - name: Compile CVs and build versioned website
-        id: site
-        run: bash capybara/scripts/build.sh
-      - name: Report PDF versions
-        env:
-          FULL_HASH: ${{ steps.site.outputs.full_hash }}
-          SHORT_HASH: ${{ steps.site.outputs.short_hash }}
+      - uses: cachix/install-nix-action@v32
+      - name: Build and verify the website and both CVs
         run: |
+          nix develop -c python3 capybara/scripts/update-sitemap.py "$RUNNER_TEMP/sitemap.xml"
+          sitemap=(--override-input sitemap "path:$RUNNER_TEMP/sitemap.xml")
+          nix build "${sitemap[@]}"
+          nix flake check "${sitemap[@]}"
+          nix build "${sitemap[@]}" --no-link --rebuild .#cv .#cv-short .#website
+      - name: Report PDF versions
+        run: |
+          FULL_HASH=$(jq -er .full result/capybara/cv-versions.json)
+          SHORT_HASH=$(jq -er .short result/capybara/cv-versions.json)
           {
             echo 'PDF versions in this artifact (public after deployment):'
             echo "- Full CV: https://breno.science/capybara/cv.pdf?v=$FULL_HASH"
@@ -41,7 +41,7 @@ jobs:
       - name: Upload website and CVs
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: result
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

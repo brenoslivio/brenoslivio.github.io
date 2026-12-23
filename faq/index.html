@@ -118,6 +118,15 @@
       },
       {
         "@type": "Question",
+        "@id": "https://breno.science/faq/#nix",
+        "name": "Are you also using Nix for your research?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! I think Nix could be incredible for reproducible science. Say you want to recreate Figure 3 from one of my papers. With Nix, I can specify the exact versions of the tools and libraries I used and the steps that turn the data into that figure. This is particularly handy when the person trying to recreate Figure 3 is me six months later.\n\nNixOS takes the same idea a step further. I can describe my entire operating system in code, from the services running on my machine to that purple desktop you just saw.\n\nBy the way, I even use Nix to build this website and both versions of my CV. A bit unnecessary, but why not?"
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Why is your computer called ahimsa?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -258,6 +267,14 @@
         NixOS with Hyprland. NixOS is a declarative distro (which I love). My configuration files, if you want your NixOS to look like this, can be found in this <a href="https://github.com/brenoslivio/.dotfiles">GitHub repository</a>.
         </p>
 
+        <h2 id="nix">Are you also using Nix for your research?</h2>
+
+        <p>Yes! I think Nix could be incredible for reproducible science. Say you want to recreate Figure 3 from one of my papers. With Nix, I can specify the exact versions of the tools and libraries I used and the steps that turn the data into that figure. This is particularly handy when the person trying to recreate Figure 3 is me six months later.</p>
+
+        <p>NixOS takes the same idea a step further. I can describe my entire operating system in code, from the services running on my machine to that purple desktop you just saw.</p>
+
+        <p>By the way, I even use Nix to <a href="https://github.com/brenoslivio/brenoslivio.github.io">build this website and both versions of my CV</a>. A bit unnecessary, but why not?</p>
+
         <h2 id="ahimsa">Why is your computer called ahimsa?</h2>
 
         <p>Ahimsa is a Sanskrit word that roughly translates to “nonviolence” and encompasses the idea of avoiding harm to other living beings. I've been vegan since 2018, so the name felt appropriate.</p>
@@ -269,7 +286,7 @@
   <footer class="site-footer">
     <p>Copyright &copy; 2025-<span data-current-year>2026</span>. Breno Livio Silva de Almeida. All rights reserved.</p>
   </footer>
-  <script src="/js/site.js?v=nav-3" defer></script>
+  <script src="/js/site.js?v=nav-4" defer></script>
   <script src="/js/media.js?v=2" defer></script>
 </body>
 </html>

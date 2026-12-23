@@ -4,13 +4,17 @@ set -euo pipefail
 # Build the deployment artifact without rewriting source HTML or local previews.
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 cd -- "$repo_dir"
-if [[ $# -gt 0 ]]; then
-  echo "Usage: bash capybara/scripts/build.sh (writes _site/)" >&2
+if [[ $# != 0 && $# != 3 && $# != 5 ]]; then
+  echo "Usage: bash capybara/scripts/build.sh [FULL_PDF SHORT_PDF VERSION [SITEMAP OUTPUT_DIR]]" >&2
   exit 2
 fi
+full_pdf=${1:-}
+short_pdf=${2:-}
+link_version=${3:-}
+sitemap=${4:-}
+output_dir=${5:-}
 
-# Pin PDF creation metadata to the revision rather than the runner's wall clock.
-export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(git log -1 --format=%ct)}
+# Standalone builds without Nix also need a shared version for PDF cross-links.
 source_version() {
   local digest
   digest=$(
@@ -24,28 +28,37 @@ source_version() {
   printf '%s' "${digest:0:16}"
 }
 
-link_version=$(source_version)
 build_dir=$(mktemp -d)
 trap 'rm -rf -- "$build_dir"' EXIT
 site_dir="$build_dir/site"
 mkdir -p "$site_dir/capybara"
 
 # Copy only public assets, never sources or old local preview PDFs.
-cp -- index.html style.css media.css robots.txt sitemap.xml CNAME \
+cp -- index.html style.css media.css robots.txt CNAME \
   google*.html "$site_dir/"
 cp -R -- js imgs fonts research works events road faq pt-br "$site_dir/"
+chmod -R u+w "$site_dir"
 python3 capybara/scripts/render-road.py "$site_dir"
-python3 capybara/scripts/update-sitemap.py "$site_dir/sitemap.xml"
+if [[ -n "$sitemap" ]]; then
+  python3 capybara/scripts/update-sitemap.py "$site_dir/sitemap.xml" "$sitemap" "$SOURCE_DATE_EPOCH"
+else
+  python3 capybara/scripts/update-sitemap.py "$site_dir/sitemap.xml"
+fi
 
-echo "Building both CVs with embedded link version $link_version"
-for name in cv cv-short; do
-  typst compile --root capybara --ignore-system-fonts \
-    --input "cv-link-version=$link_version" \
-    "capybara/src/$name.typ" "$site_dir/capybara/$name.pdf"
-done
-if [[ "$(source_version)" != "$link_version" ]]; then
-  echo "CV inputs changed during compilation; run the build again." >&2
-  exit 1
+if [[ -n "$full_pdf" ]]; then
+  install -m644 "$full_pdf" "$site_dir/capybara/cv.pdf"
+  install -m644 "$short_pdf" "$site_dir/capybara/cv-short.pdf"
+else
+  link_version=$(source_version)
+  for name in cv cv-short; do
+    typst compile --root capybara --ignore-system-fonts \
+      --input "cv-link-version=$link_version" \
+      "capybara/src/$name.typ" "$site_dir/capybara/$name.pdf"
+  done
+  if [[ "$(source_version)" != "$link_version" ]]; then
+    echo "CV inputs changed during compilation; run the build again." >&2
+    exit 1
+  fi
 fi
 
 # HTML links identify the final PDF bytes. PDF-to-PDF links use the shared
@@ -65,10 +78,11 @@ printf '{"full":"%s","short":"%s","embedded":"%s"}\n' \
 
 python3 capybara/scripts/check-site.py "$site_dir"
 # Preserve any previous artifact if compilation or validation fails.
-rm -rf -- "$repo_dir/_site"
-mv -- "$site_dir" "$repo_dir/_site"
+if [[ -n "$output_dir" ]]; then
+  mv -- "$site_dir" "$output_dir"
+else
+  rm -rf -- "$repo_dir/_site"
+  mv -- "$site_dir" "$repo_dir/_site"
+fi
 
 echo "CV link versions: full=$full_hash short=$short_hash"
-if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
-  printf 'full_hash=%s\nshort_hash=%s\n' "$full_hash" "$short_hash" >> "$GITHUB_OUTPUT"
-fi
