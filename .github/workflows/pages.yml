@@ -16,12 +16,17 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0 # Per-page sitemap dates need the last change to each source.
       - uses: cachix/install-nix-action@v32
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Prepare the offline ARM64 disk and verify a disposable build
+        run: bash rebuild/image.sh "$RUNNER_TEMP/rebuild"
       - name: Build and verify the website, CVs and media coverage
         run: |
           nix develop -c python3 capybara/scripts/update-sitemap.py "$RUNNER_TEMP/sitemap.xml"
@@ -40,10 +45,16 @@ jobs:
             echo "- Short CV: https://breno.science/capybara/cv-short.pdf?v=$SHORT_HASH"
             echo "- Media coverage: https://breno.science/capybara/media-coverage.pdf?v=$MEDIA_HASH"
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Stage the static runtime alongside the immutable website
+        run: |
+          mkdir "$RUNNER_TEMP/public"
+          cp -R result/. "$RUNNER_TEMP/public/"
+          chmod u+w "$RUNNER_TEMP/public"
+          mv "$RUNNER_TEMP/rebuild" "$RUNNER_TEMP/public/rebuild"
       - name: Upload website and CVs
         uses: actions/upload-pages-artifact@v4
         with:
-          path: result
+          path: ${{ runner.temp }}/public
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

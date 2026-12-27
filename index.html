@@ -36,7 +36,7 @@
   <script>
     (() => {
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (location.hash === "#solo" || motion.matches) return;
+      if (location.hash === "#solo" || location.hash === "#rebuild" || motion.matches) return;
 
       // Prepare before the body can paint; keep the biography in the HTML.
       const root = document.documentElement;
@@ -57,8 +57,8 @@
     })();
   </script>
   <link rel="preload" href="/fonts/Iosevka-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=home-30">
-  <link rel="stylesheet" href="/media.css?v=11">
+  <link rel="stylesheet" href="/style.css?v=home-32">
+  <link rel="stylesheet" href="/media.css?v=12">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script type="application/ld+json">
@@ -300,6 +300,10 @@
               </div>
             </div>
 
+            <div class="rebuild" hidden>
+              <button id="rebuild" class="rebuild-start" type="button"><span aria-hidden="true">$</span> Did I take reproducibility too far? Rebuild this website with Nix inside this website.</button>
+            </div>
+
             <form class="terminal-input-row" id="terminalForm">
               <label class="visually-hidden" for="terminalInput">Enter a terminal command and press Enter</label>
               <span class="terminal-prompt" aria-hidden="true"><span class="terminal-user">brenoslivio@ahimsa</span>:<span class="terminal-path">~</span>$</span>
@@ -435,11 +439,12 @@
     </main>
   </div>
   <footer class="site-footer">
+    <p>Built reproducibly with <a href="https://nixos.org/">Nix</a> and <a href="https://typst.app/">Typst</a>. <a href="https://github.com/brenoslivio/brenoslivio.github.io">View source <span aria-hidden="true">↗</span></a></p>
     <p>Copyright &copy; 2025-<span data-current-year>2026</span>. Breno Livio Silva de Almeida. All rights reserved.</p>
   </footer>
   <script src="/js/site.js?v=nav-4" defer></script>
   <script src="/js/media.js?v=2" defer></script>
   <script src="/js/terminal-intro.js?v=1"></script>
-  <script src="js/script.js?v=home-23"></script>
+  <script src="js/script.js?v=home-29"></script>
 </body>
 </html>

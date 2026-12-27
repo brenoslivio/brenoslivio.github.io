@@ -19,8 +19,10 @@
             root = ./capybara;
             fileset = lib.fileset.unions [ ./capybara/src ./capybara/data ];
           };
+          # The CVs link to each other, so version both from their common inputs.
           version = builtins.substring 0 16 (builtins.hashString "sha256"
-            "${cvSrc}:${pkgs.typst.version}");
+            "nar-links-v1:${cvSrc}:${pkgs.typst.version}");
+          narPrefix = path: "${pkgs.nix}/bin/nix --offline --extra-experimental-features nix-command hash path --base16 ${path} | cut -c1-16";
           compile = name: inputs: pkgs.runCommand name { nativeBuildInputs = [ typst ]; } ''
             mkdir "$out"
             typst compile --root ${cvSrc} --ignore-system-fonts ${inputs} \
@@ -28,7 +30,7 @@
           '';
           media-coverage = compile "media-coverage" "";
           cvInput = "--input cv-link-version=${version}";
-          mediaInput = "--input media-link-version=$(sha256sum ${media-coverage}/media-coverage.pdf | cut -c1-16)";
+          mediaInput = "--input media-link-version=$(${narPrefix "${media-coverage}/media-coverage.pdf"})";
           cv = compile "cv" "${cvInput} ${mediaInput}";
           cv-short = compile "cv-short" cvInput;
           pdfArgs = "${cv}/cv.pdf ${cv-short}/cv-short.pdf ${media-coverage}/media-coverage.pdf ${version}";
@@ -37,6 +39,7 @@
             SOURCE_DATE_EPOCH = toString (self.lastModified or 1);
           } ''
             cd ${self}
+            export PATH=${pkgs.nix}/bin:$PATH
             bash capybara/scripts/build.sh ${pdfArgs} ${sitemap} "$out"
           '';
           app = name: description: text: {
@@ -57,7 +60,7 @@
               done
             '';
             build = app "build-site" "Stage the site with Git dates in _site/" ''
-              export PATH=${lib.makeBinPath (tools ++ [ pkgs.gitMinimal ])}:$PATH
+              export PATH=${lib.makeBinPath (tools ++ [ pkgs.gitMinimal pkgs.nix ])}:$PATH
               bash capybara/scripts/build.sh ${pdfArgs}
             '';
           };
@@ -68,7 +71,7 @@
           } ''
             cd ${website}/capybara
             pdfinfo -url cv.pdf | grep -F 'https://breno.science/capybara/cv-short.pdf?v=${version}'
-            media_hash=$(sha256sum media-coverage.pdf | cut -c1-16)
+            media_hash=$(${narPrefix "media-coverage.pdf"})
             pdfinfo -url cv.pdf | grep -F "https://breno.science/capybara/media-coverage.pdf?v=$media_hash"
             pdfinfo -url cv-short.pdf | grep -F 'https://breno.science/capybara/cv.pdf?v=${version}'
             if pdfinfo -url cv-short.pdf | grep -F 'media-coverage.pdf'; then

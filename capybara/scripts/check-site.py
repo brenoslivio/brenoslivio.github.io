@@ -6,6 +6,8 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -52,9 +54,15 @@ def check(site):
         assert re.fullmatch(r"[0-9a-f]{16}", versions[key]), f"Invalid {key} hash"
     downloads = {}
     for key, name in (("full", "cv"), ("short", "cv-short"), ("media", "media-coverage")):
-        pdf = (site / f"capybara/{name}.pdf").read_bytes()
-        assert pdf.startswith(b"%PDF-"), f"Invalid {name} PDF"
-        digest = hashlib.sha256(pdf).hexdigest()[:16]
+        pdf = site / f"capybara/{name}.pdf"
+        with pdf.open("rb") as stream:
+            assert stream.read(5) == b"%PDF-", f"Invalid {name} PDF"
+        if shutil.which("nix"):
+            digest = subprocess.check_output([
+                "nix", "--offline", "--extra-experimental-features", "nix-command", "hash", "path", "--base16", pdf
+            ], text=True)[:16]
+        else:
+            digest = hashlib.sha256(pdf.read_bytes()).hexdigest()[:16]
         assert versions[key] == digest, f"Incorrect {name} hash"
         downloads[f"/capybara/{name}.pdf"] = digest
 

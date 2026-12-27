@@ -595,3 +595,39 @@ figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-to
     .terminal-cursor, .terminal-command-typing::after { animation: none; }
     .profile-pic, .terminal-input-row { transition: none; }
 }
+
+/* Optional rebuild, inside the terminal after guitar. */
+.rebuild { margin-bottom: .75rem; }
+.rebuild-start { scroll-margin-top: 20vh; }
+.rebuild button {
+    padding: 0;
+    min-height: 44px;
+    background: transparent;
+    border: 0;
+    color: var(--link);
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+.rebuild-start span, .build-status { color: #6fe58d; }
+.rebuild button:is(:hover, :focus-visible) { text-decoration: underline; }
+.build-panel { min-width: 0; }
+.build-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1rem;
+    font-size: .9rem;
+}
+.build-status span + span { color: var(--muted); margin-left: auto; white-space: pre; }
+.build-panel pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    max-height: 14rem;
+    margin: .5rem 0 1rem;
+    font: .85rem/1.5 var(--mono);
+    color: #d7d4d9;
+}
+.build-panel pre.complete { max-height: 6rem; }
+.build-panel iframe { width: 100%; height: 70vh; border: 1px solid var(--rule); border-radius: 8px; }

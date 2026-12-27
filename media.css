@@ -12,6 +12,17 @@
     font-display: swap;
 }
 
+/* Shared footer credits */
+.site-footer { line-height: 1.65; }
+.site-footer p + p { margin-top: .35rem; }
+.site-footer a {
+    color: var(--link, #eaabec);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+    white-space: nowrap;
+}
+.site-footer a:hover { color: #ffdbff; }
+
 /* Shared navigation and playback panel on every page. */
 header {
     position: relative;

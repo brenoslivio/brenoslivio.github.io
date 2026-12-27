@@ -32,7 +32,7 @@
 
   <link rel="icon" href="../imgs/nixos-hand.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=home-28">
-  <link rel="stylesheet" href="/media.css?v=11">
+  <link rel="stylesheet" href="/media.css?v=12">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script type="application/ld+json">
@@ -122,7 +122,7 @@
         "name": "Are you also using Nix for your research?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes! I think Nix could be incredible for reproducible science. Say you want to recreate Figure 3 from one of my papers. With Nix, I can specify the exact versions of the tools and libraries I used and the steps that turn the data into that figure. This is particularly handy when the person trying to recreate Figure 3 is me six months later.\n\nNixOS takes the same idea a step further. I can describe my entire operating system in code, from the services running on my machine to that purple desktop you just saw.\n\nBy the way, I even use Nix to build this website and both versions of my CV. A bit unnecessary, but why not?"
+          "text": "Yes! I think Nix could be incredible for reproducible science. Say you want to recreate Figure 3 from one of my papers. With Nix, I can specify the exact versions of the tools and libraries I used and the steps that turn the data into that figure. This is particularly handy when the person trying to recreate Figure 3 is me six months later.\n\nNixOS takes the same idea a step further. I can describe my entire operating system in code, from the services running on my machine to that purple desktop you just saw.\n\nBy the way, I even use Nix to build this website and both versions of my CV. You can even build the website inside this website. A bit unnecessary, but why not?"
         }
       },
       {
@@ -273,7 +273,7 @@
 
         <p>NixOS takes the same idea a step further. I can describe my entire operating system in code, from the services running on my machine to that purple desktop you just saw.</p>
 
-        <p>By the way, I even use Nix to <a href="https://github.com/brenoslivio/brenoslivio.github.io">build this website and both versions of my CV</a>. A bit unnecessary, but why not?</p>
+        <p>By the way, I even use Nix to <a href="https://github.com/brenoslivio/brenoslivio.github.io">build this website and both versions of my CV</a>. You can even <a href="/#rebuild">build the website inside this website</a>. A bit unnecessary, but why not?</p>
 
         <h2 id="ahimsa">Why is your computer called ahimsa?</h2>
 
@@ -284,6 +284,7 @@
     </main>
   </div>
   <footer class="site-footer">
+    <p>Built reproducibly with <a href="https://nixos.org/">Nix</a> and <a href="https://typst.app/">Typst</a>. <a href="https://github.com/brenoslivio/brenoslivio.github.io">View source <span aria-hidden="true">↗</span></a></p>
     <p>Copyright &copy; 2025-<span data-current-year>2026</span>. Breno Livio Silva de Almeida. All rights reserved.</p>
   </footer>
   <script src="/js/site.js?v=nav-4" defer></script>

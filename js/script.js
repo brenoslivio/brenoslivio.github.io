@@ -208,6 +208,65 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
     // Keep a single player outside the copied biography, even after clear.
     const solo = document.getElementById("solo");
     const player = initializeSolo(solo, motionPreference);
+    const rebuild = terminalHistory.querySelector(".rebuild");
+    const start = rebuild.querySelector("button");
+    const messages = portuguese
+        ? ["Você acabou de reconstruir meu site dentro do meu site.", "Cara, tá tudo bem com você?", "Ok, hora de parar."]
+        : ["You just rebuilt my website inside my website.", "Dude, are you OK?", "Ok, time to stop."];
+    // Same-origin previews share this tab's count, even after closing a frame.
+    const countKey = "websiteRebuilds";
+    // Only a reload of the outer page starts a new set of builds.
+    if (window === window.top && performance.getEntriesByType("navigation")[0]?.type === "reload") {
+        try {
+            sessionStorage.removeItem(countKey);
+        } catch {
+            // The rebuild option stays hidden when storage is unavailable.
+        }
+    }
+    const completed = () => {
+        try {
+            return Number(sessionStorage.getItem(countKey)) || 0;
+        } catch {
+            return messages.length;
+        }
+    };
+    let controller;
+    const updateStart = () => {
+        start.hidden = start.disabled = !!controller || completed() >= messages.length;
+    };
+    window.addEventListener("storage", updateStart);
+    window.addEventListener("pageshow", updateStart);
+    const setBuilding = (building) => {
+        terminalInput.disabled = building;
+        terminalForm.hidden = building;
+    };
+    const onPreviewReady = () => {
+        const count = completed();
+        sessionStorage.setItem(countKey, String(count + 1));
+        setBuilding(false);
+        return messages[count];
+    };
+    const launch = async () => {
+        if (controller || completed() >= messages.length) return;
+        const began = performance.now();
+        controller = new AbortController();
+        const { signal } = controller;
+        updateStart();
+        setBuilding(true);
+        try {
+            const { run } = await import("./rebuild.js?v=5");
+            if (!signal.aborted) await run(rebuild, portuguese, signal, began, onPreviewReady);
+        } catch (error) {
+            if (!signal.aborted) appendMessage(error.message, true);
+        } finally {
+            if (!signal.aborted) {
+                setBuilding(false);
+                controller = null;
+                updateStart();
+            }
+        }
+    };
+    start.addEventListener("click", launch);
     const playTerminalIntro = () => {
         const skip = terminal.querySelector(".skip-intro");
         const canFocusInput = () => document.activeElement === document.body || document.activeElement === skip;
@@ -215,6 +274,8 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             // Leave focus on any link or player control the visitor has chosen.
             if (canFocusInput()) terminalInput.focus({ preventScroll: true });
             skip.hidden = true;
+            updateStart();
+            rebuild.hidden = false;
             player.observePreview();
         };
         if (!document.documentElement.classList.contains("terminal-intro-pending") ||
@@ -342,6 +403,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
 
     terminalForm.addEventListener("submit", (event) => {
         event.preventDefault();
+        if (terminalInput.disabled) return;
 
         const command = terminalInput.value.trim();
         if (!command) {
@@ -362,6 +424,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             case "guitar":
                 guitarCommand.remove();
                 terminalHistory.insertBefore(solo, terminalForm);
+                terminalHistory.insertBefore(rebuild, terminalForm);
                 solo.scrollIntoView({ block: "center" });
                 player.hearSolo();
                 break;
@@ -375,6 +438,10 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
                 appendMessage(terminalText.neofetch);
                 break;
             case "clear":
+                controller?.abort();
+                controller = null;
+                updateStart();
+                rebuild.replaceChildren(start);
                 player.reset();
                 Array.from(terminalHistory.children).forEach((child) => {
                     if (child !== terminalForm) {

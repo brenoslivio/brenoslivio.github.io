@@ -158,7 +158,9 @@ the pinned packages on first use and caches them outside the repository.
 The build versions two kinds of links:
 
 - Website links to the CVs and the full CV’s link to the media report use the
-  first 16 hexadecimal characters of the destination PDF’s SHA-256 hash.
+  first 16 hexadecimal characters of the destination PDF’s Nix archive (NAR) hash.
+  For example, run `nix hash path --base16 result/capybara/cv.pdf | cut -c1-16`.
+  Standalone builds without Nix retain the plain file SHA-256 fallback.
   The build compiles the report first and passes its hash to Typst through
   `media-link-version` for `/capybara/media-coverage.pdf?v=<hash>`.
 - Links between the two CVs use a shared hash of the CV source tree and Typst

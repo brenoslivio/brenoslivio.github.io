@@ -15,6 +15,18 @@ link_version=${4:-}
 sitemap=${5:-}
 output_dir=${6:-}
 
+pdf_version() {
+  if command -v nix >/dev/null; then
+    nix --offline --extra-experimental-features nix-command hash path --base16 "$1" | cut -c1-16
+  elif [[ -z "$full_pdf" ]]; then
+    # Keep the standalone Typst build usable on machines without Nix.
+    sha256sum "$1" | cut -c1-16
+  else
+    echo "Nix is required to version prebuilt PDFs" >&2
+    return 1
+  fi
+}
+
 # Standalone builds without Nix also need a shared version for PDF cross-links.
 source_version() {
   local digest
@@ -54,7 +66,7 @@ else
   typst compile --root capybara --ignore-system-fonts \
     capybara/src/media-coverage.typ "$site_dir/capybara/media-coverage.pdf"
 fi
-media_hash=$(sha256sum "$site_dir/capybara/media-coverage.pdf" | cut -c1-16)
+media_hash=$(pdf_version "$site_dir/capybara/media-coverage.pdf")
 
 if [[ -n "$full_pdf" ]]; then
   install -m644 "$full_pdf" "$site_dir/capybara/cv.pdf"
@@ -72,8 +84,8 @@ else
 fi
 
 # Only the mutual CV links need a shared source hash to avoid a circular dependency.
-full_hash=$(sha256sum "$site_dir/capybara/cv.pdf" | cut -c1-16)
-short_hash=$(sha256sum "$site_dir/capybara/cv-short.pdf" | cut -c1-16)
+full_hash=$(pdf_version "$site_dir/capybara/cv.pdf")
+short_hash=$(pdf_version "$site_dir/capybara/cv-short.pdf")
 while IFS= read -r -d '' page; do
   sed -i -E \
     -e "s|(href=[\"']/capybara/cv\\.pdf)(\\?v=[[:alnum:]._-]+)?([\"'])|\\1?v=$full_hash\\3|g" \
