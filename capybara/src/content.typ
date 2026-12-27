@@ -52,9 +52,7 @@
 #field("linkedin", url: "https://www.linkedin.com/in/brenoslivio/", alt: "LinkedIn")[LinkedIn]
 
 #if not short [
-  *Research interests:* Biological sequence representation and functional inference in microbial ecology, with a focus on handcrafted descriptors, foundation models and automated machine learning for sequence classification and annotation, complemented by metagenomic metadata curation.
-
-  *Media coverage:* My research has been mentioned in 98 publications across 82 Brazilian media outlets and institutional channels, including CNN Brasil and Jornal da USP. #link(pdf-url("media-coverage"))[View coverage (PDF) ↗]
+  *Research interests:* I study how biological sequence representations affect classification and functional annotation in microbial ecology. My work spans handcrafted descriptors, foundation models, automated machine learning and metagenomic metadata curation. #box[#link(pdf-url("media-coverage"))[View the media coverage about my research (PDF)]]
 ]
 ]
 

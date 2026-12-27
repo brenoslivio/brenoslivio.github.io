@@ -34,7 +34,7 @@ Service. The full CV adds the official Portuguese event name; the short CV uses
 only the shared opening text, with the subsection label and year inline.
 
 Each CV links to the other version beside the name. Only the full CV links to
-`media-coverage.pdf` in its opening Media coverage paragraph. Publish all three
+`media-coverage.pdf` at the end of the Research interests paragraph. Publish all three
 PDFs together so the links also work in downloaded copies with internet access.
 Page counts describe the current content; review pagination after adding details.
 
@@ -85,7 +85,7 @@ The two entry files only call `document()` with the appropriate option.
   accepted paper is published.
 - Edit [`src/media-coverage.typ`](src/media-coverage.typ) to update the report.
   Keep each outlet’s entries together. The report counts entries and outlets
-  automatically. Update the archive date and the full CV’s summary to match.
+  automatically. Update the archive date when revising the report.
 - Rebuild the PDFs after editing and check their pagination.
 
 ## Build and deployment
