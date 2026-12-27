@@ -8,9 +8,10 @@ With Nix flakes enabled, run these commands from the repository root.
 
 ```sh
 nix run                # Serve the built site at http://127.0.0.1:8000
-nix build              # Build the website, including both CVs, in result/
+nix build              # Build the website and all three PDFs in result/
 nix build .#cv         # Build result/cv.pdf
 nix build .#cv-short   # Build result/cv-short.pdf
+nix build .#media-coverage  # Build result/media-coverage.pdf
 nix develop            # Open a shell with the build tools
 nix flake check        # Validate the site and the links inside the PDFs
 ```
@@ -20,10 +21,10 @@ the port. When adding new source files, use `git add` so the flake sees them.
 
 `nix build` is shorthand for `nix build .#website`. Each build points
 `result` at its output in the Nix store. Use `-o` to keep separate links,
-for example `nix build .#cv -o result-cv`. The two CVs depend only on the
-CV sources, data and toolchain, so editing CSS reuses both PDFs.
+for example `nix build .#cv -o result-cv`. The three PDFs depend only on the
+Typst sources, data and toolchain, so editing CSS reuses them.
 
-For writable copies, `nix run .#cv` compiles both preview PDFs in
+For writable copies, `nix run .#cv` compiles all three preview PDFs in
 `capybara/` and `nix run .#build` assembles the site in `_site/`.
 
 ## Reproducing the Pages build
@@ -31,14 +32,14 @@ For writable copies, `nix run .#cv` compiles both preview PDFs in
 The Nix sandbox has no Git history. By default, `nix build` and `nix run`
 use the revision date (UTC) for every sitemap entry. Pages supplies a dated
 sitemap from the full checkout. To reproduce that build and ask Nix to
-rebuild and compare all three outputs, run the following in Bash.
+rebuild and compare all four outputs, run the following in Bash.
 
 ```sh
 dates=$(mktemp)
 nix develop -c python3 capybara/scripts/update-sitemap.py "$dates"
 nix build --override-input sitemap "path:$dates"
 nix flake check --override-input sitemap "path:$dates"
-nix build --override-input sitemap "path:$dates" --no-link --rebuild .#cv .#cv-short .#website
+nix build --override-input sitemap "path:$dates" --no-link --rebuild .#cv .#cv-short .#media-coverage .#website
 rm "$dates"
 ```
 
@@ -47,8 +48,8 @@ After Nix fetches the pinned dependencies, compilation works offline.
 
 ## Deployment
 
-GitHub Actions builds the site and both Typst CVs on pull requests and pushes to
-`main`. Successful builds on `main` deploy the contents of `result/` to GitHub
+GitHub Actions builds the site, both CVs and the media coverage report on
+pull requests and pushes to `main`. Successful builds on `main` deploy the contents of `result/` to GitHub
 Pages. The build versions PDF download links using SHA-256 prefixes. Generated
 PDFs and versioned HTML stay out of Git.
 

@@ -35,15 +35,15 @@
   url: url, alt: "DOI: " + url, icon-size: 0.75em)
 
 #let cv(body, short: false) = {
-  set document(date: none, title: "Breno Livio Silva de Almeida — " + if short { "Abbreviated Academic CV" } else { "Curriculum Vitae" }, author: "Breno Livio Silva de Almeida")
-  set page(paper: "a4", margin: if short { (x: 17mm, y: 14mm) } else { (x: 20mm, y: 17mm) },
+  set document(date: none, title: "Breno Livio Silva de Almeida, " + if short { "Abbreviated Academic CV" } else { "Curriculum Vitae" }, author: "Breno Livio Silva de Almeida")
+  set page(paper: "a4", margin: if short { (x: 17mm, y: 13mm) } else { (x: 18mm, y: 15mm) },
     footer: context text(size: 9pt, fill: rgb("555555"))[
       Breno Livio Silva de Almeida #h(1fr)
       #if short { [Abbreviated CV, ] }#counter(page).display("1 / 1", both: true)
     ])
   // Libertinus Serif is embedded in both the Typst CLI and Tinymist.
   set text(font: "Libertinus Serif", size: if short { 10.25pt } else { 10.5pt }, lang: "en", region: "GB")
-  set par(leading: if short { 0.4em } else { 0.5em },
+  set par(leading: if short { 0.38em } else { 0.5em },
     spacing: if short { 0.6em } else { 0.7em })
   set heading(numbering: none)
   show link: set text(fill: purple)

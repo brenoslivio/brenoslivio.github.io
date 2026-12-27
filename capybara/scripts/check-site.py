@@ -48,10 +48,10 @@ class Page(HTMLParser):
 
 def check(site):
     versions = json.loads((site / "capybara/cv-versions.json").read_text())
-    for key in ("full", "short", "embedded"):
+    for key in ("full", "short", "media", "embedded"):
         assert re.fullmatch(r"[0-9a-f]{16}", versions[key]), f"Invalid {key} hash"
     downloads = {}
-    for key, name in (("full", "cv"), ("short", "cv-short")):
+    for key, name in (("full", "cv"), ("short", "cv-short"), ("media", "media-coverage")):
         pdf = (site / f"capybara/{name}.pdf").read_bytes()
         assert pdf.startswith(b"%PDF-"), f"Invalid {name} PDF"
         digest = hashlib.sha256(pdf).hexdigest()[:16]
@@ -87,6 +87,7 @@ def check(site):
             cv_links = 0
             for href in page.links:
                 target = href.split("?", 1)[0].split("#", 1)[0]
+                assert not target.endswith("media-coverage.pdf"), f"Only the full CV should link to media coverage: {path}"
                 if target in downloads:
                     assert href == f"{target}?v={downloads[target]}", (path, href)
                     cv_links += 1

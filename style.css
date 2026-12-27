@@ -113,6 +113,7 @@ summary:hover, details[open] > summary { color: #ff72ff; }
 }
 .invite-row summary::after { grid-area: 1 / 2 / span 2; }
 summary strong { font-weight: 600; }
+.awards-cv { text-align: right; }
 .award-list { list-style: none; padding: 0; margin: 0; }
 .award-list summary { color: var(--ink); }
 .award-list i {
@@ -124,13 +125,7 @@ summary strong { font-weight: 600; }
     background: #322539;
     color: var(--link);
 }
-.award-list time {
-    flex: none;
-    margin-left: auto;
-    font: 0.9rem var(--mono);
-    color: var(--muted);
-}
-.award-list summary::after { margin-left: 0; color: var(--link); }
+.award-list summary::after { color: var(--link); }
 .award-list p { margin-left: 3.1rem; }
 @media (max-width: 36rem) {
     .award-list summary { gap: 0.55rem; font-size: 1rem; }

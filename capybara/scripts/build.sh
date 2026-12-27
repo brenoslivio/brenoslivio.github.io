@@ -4,15 +4,16 @@ set -euo pipefail
 # Build the deployment artifact without rewriting source HTML or local previews.
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 cd -- "$repo_dir"
-if [[ $# != 0 && $# != 3 && $# != 5 ]]; then
-  echo "Usage: bash capybara/scripts/build.sh [FULL_PDF SHORT_PDF VERSION [SITEMAP OUTPUT_DIR]]" >&2
+if [[ $# != 0 && $# != 4 && $# != 6 ]]; then
+  echo "Usage: bash capybara/scripts/build.sh [FULL_PDF SHORT_PDF MEDIA_PDF VERSION [SITEMAP OUTPUT_DIR]]" >&2
   exit 2
 fi
 full_pdf=${1:-}
 short_pdf=${2:-}
-link_version=${3:-}
-sitemap=${4:-}
-output_dir=${5:-}
+media_pdf=${3:-}
+link_version=${4:-}
+sitemap=${5:-}
+output_dir=${6:-}
 
 # Standalone builds without Nix also need a shared version for PDF cross-links.
 source_version() {
@@ -45,36 +46,42 @@ else
   python3 capybara/scripts/update-sitemap.py "$site_dir/sitemap.xml"
 fi
 
+# The report has no links back to the CVs, so its final hash is available first.
+if [[ -n "$media_pdf" ]]; then
+  install -m644 "$media_pdf" "$site_dir/capybara/media-coverage.pdf"
+else
+  link_version=$(source_version)
+  typst compile --root capybara --ignore-system-fonts \
+    capybara/src/media-coverage.typ "$site_dir/capybara/media-coverage.pdf"
+fi
+media_hash=$(sha256sum "$site_dir/capybara/media-coverage.pdf" | cut -c1-16)
+
 if [[ -n "$full_pdf" ]]; then
   install -m644 "$full_pdf" "$site_dir/capybara/cv.pdf"
   install -m644 "$short_pdf" "$site_dir/capybara/cv-short.pdf"
 else
-  link_version=$(source_version)
   for name in cv cv-short; do
     typst compile --root capybara --ignore-system-fonts \
-      --input "cv-link-version=$link_version" \
+      --input "cv-link-version=$link_version" --input "media-link-version=$media_hash" \
       "capybara/src/$name.typ" "$site_dir/capybara/$name.pdf"
   done
   if [[ "$(source_version)" != "$link_version" ]]; then
-    echo "CV inputs changed during compilation; run the build again." >&2
+    echo "PDF inputs changed during compilation. Run the build again." >&2
     exit 1
   fi
 fi
 
-# HTML links identify the final PDF bytes. PDF-to-PDF links use the shared
-# source hash because hashing mutually linked final PDFs would be circular.
-full_hash=$(sha256sum "$site_dir/capybara/cv.pdf")
-full_hash=${full_hash:0:16}
-short_hash=$(sha256sum "$site_dir/capybara/cv-short.pdf")
-short_hash=${short_hash:0:16}
+# Only the mutual CV links need a shared source hash to avoid a circular dependency.
+full_hash=$(sha256sum "$site_dir/capybara/cv.pdf" | cut -c1-16)
+short_hash=$(sha256sum "$site_dir/capybara/cv-short.pdf" | cut -c1-16)
 while IFS= read -r -d '' page; do
   sed -i -E \
     -e "s|(href=[\"']/capybara/cv\\.pdf)(\\?v=[[:alnum:]._-]+)?([\"'])|\\1?v=$full_hash\\3|g" \
     -e "s|(href=[\"']/capybara/cv-short\\.pdf)(\\?v=[[:alnum:]._-]+)?([\"'])|\\1?v=$short_hash\\3|g" \
     "$page"
 done < <(find "$site_dir" -type f -name '*.html' -print0)
-printf '{"full":"%s","short":"%s","embedded":"%s"}\n' \
-  "$full_hash" "$short_hash" "$link_version" > "$site_dir/capybara/cv-versions.json"
+printf '{"full":"%s","short":"%s","media":"%s","embedded":"%s"}\n' \
+  "$full_hash" "$short_hash" "$media_hash" "$link_version" > "$site_dir/capybara/cv-versions.json"
 
 python3 capybara/scripts/check-site.py "$site_dir"
 # Preserve any previous artifact if compilation or validation fails.
@@ -85,4 +92,4 @@ else
   mv -- "$site_dir" "$repo_dir/_site"
 fi
 
-echo "CV link versions: full=$full_hash short=$short_hash"
+echo "PDF link versions: full=$full_hash short=$short_hash media=$media_hash"

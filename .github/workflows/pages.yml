@@ -22,21 +22,23 @@ jobs:
         with:
           fetch-depth: 0 # Per-page sitemap dates need the last change to each source.
       - uses: cachix/install-nix-action@v32
-      - name: Build and verify the website and both CVs
+      - name: Build and verify the website, CVs and media coverage
         run: |
           nix develop -c python3 capybara/scripts/update-sitemap.py "$RUNNER_TEMP/sitemap.xml"
           sitemap=(--override-input sitemap "path:$RUNNER_TEMP/sitemap.xml")
           nix build "${sitemap[@]}"
           nix flake check "${sitemap[@]}"
-          nix build "${sitemap[@]}" --no-link --rebuild .#cv .#cv-short .#website
+          nix build "${sitemap[@]}" --no-link --rebuild .#cv .#cv-short .#media-coverage .#website
       - name: Report PDF versions
         run: |
           FULL_HASH=$(jq -er .full result/capybara/cv-versions.json)
           SHORT_HASH=$(jq -er .short result/capybara/cv-versions.json)
+          MEDIA_HASH=$(jq -er .media result/capybara/cv-versions.json)
           {
             echo 'PDF versions in this artifact (public after deployment):'
             echo "- Full CV: https://breno.science/capybara/cv.pdf?v=$FULL_HASH"
             echo "- Short CV: https://breno.science/capybara/cv-short.pdf?v=$SHORT_HASH"
+            echo "- Media coverage: https://breno.science/capybara/media-coverage.pdf?v=$MEDIA_HASH"
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload website and CVs
         uses: actions/upload-pages-artifact@v4
