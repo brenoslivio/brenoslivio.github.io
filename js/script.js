@@ -1,14 +1,7 @@
 const portuguese = document.documentElement.lang === "pt-BR";
-const terminalText = portuguese ? {
-    help: "Comandos disponíveis:\n  whoami   mostrar minha biografia\n  ls       listar páginas e currículo\n  guitar   tocar meu solo de guitarra com som\n  funfact  mostrar uma curiosidade sobre mim\n  neofetch consultar o sistema\n  help     listar os comandos\n  clear    limpar o terminal",
-    funfact: "Uso Linux desde 2010, sou vegano desde 2018 e autista desde sempre.",
-    neofetch: "Você está num site, cara.",
-    unknown: command => `Comando não encontrado: ${command}. Digite 'help' para ver os comandos disponíveis.`
-} : {
-    help: "Available commands:\n  whoami   show my biography\n  ls       list site pages and my CV\n  guitar   play my guitar solo with sound\n  funfact  show a personal fun fact\n  neofetch inspect the system\n  help     list available commands\n  clear    clear the terminal",
-    funfact: "Linux user since 2010, vegan since 2018, autistic since forever.",
-    neofetch: "Dude, you are on a website.",
-    unknown: command => `command not found: ${command}. Type 'help' to see the available commands.`
+const terminalText = {
+    unavailable: portuguese ? "Não foi possível acessar o NixOS. Use um navegador com suporte a WebAssembly JSPI."
+        : "NixOS is unavailable. Use a browser with WebAssembly JSPI support."
 };
 
 const alternateProfile = {
@@ -207,7 +200,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     // Keep a single player outside the copied biography, even after clear.
     const solo = document.getElementById("solo");
-    const player = initializeSolo(solo, motionPreference);
+    let player;
     const rebuild = terminalHistory.querySelector(".rebuild");
     const start = rebuild.querySelector("button");
     const messages = portuguese
@@ -230,9 +223,37 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             return messages.length;
         }
     };
+    const loadRebuild = () => import("./rebuild.js?v=13");
     let controller;
+    let discardGuest;
+    const releaseGuest = () => discardGuest?.();
+
+    // Keep the HTML readable without JSPI, with Data Saver, or on a slow connection.
+    const guestOutput = async (names, directory) => {
+        if (!window.WebAssembly?.Suspending) return [];
+        if (navigator.connection?.saveData && names.every(name =>
+            ["whoami", "guitar", "funfact", "help", "ls"].includes(name))) return [];
+        let timeout;
+        try {
+            const { command, discard } = await loadRebuild();
+            discardGuest = discard;
+            // Reveal the static copy on slow connections while the VM finishes resuming.
+            return await Promise.race([
+                Promise.all(names.map(name => command(terminalHistory, portuguese, name, directory))),
+                new Promise(resolve => { timeout = setTimeout(() => resolve([]), 8000); })
+            ]);
+        } catch {
+            releaseGuest();
+            return [];
+        } finally {
+            clearTimeout(timeout);
+        }
+    };
+    window.addEventListener("pagehide", releaseGuest);
     const updateStart = () => {
-        start.hidden = start.disabled = !!controller || completed() >= messages.length;
+        const limited = completed() >= messages.length;
+        start.hidden = !!controller || limited;
+        start.disabled = start.hidden || !!monitor;
     };
     window.addEventListener("storage", updateStart);
     window.addEventListener("pageshow", updateStart);
@@ -247,14 +268,17 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         return messages[count];
     };
     const launch = async () => {
-        if (controller || completed() >= messages.length) return;
+        if (terminalInput.disabled || running || completed() >= messages.length) return;
+        // A new command replaces any open preview in this terminal.
+        controller?.abort();
+        terminalHistory.insertBefore(rebuild, terminalForm);
         const began = performance.now();
         controller = new AbortController();
         const { signal } = controller;
         updateStart();
         setBuilding(true);
         try {
-            const { run } = await import("./rebuild.js?v=5");
+            const { run } = await loadRebuild();
             if (!signal.aborted) await run(rebuild, portuguese, signal, began, onPreviewReady);
         } catch (error) {
             if (!signal.aborted) appendMessage(error.message, true);
@@ -266,8 +290,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             }
         }
     };
-    start.addEventListener("click", launch);
-    const playTerminalIntro = () => {
+    const playTerminalIntro = async () => {
         const skip = terminal.querySelector(".skip-intro");
         const canFocusInput = () => document.activeElement === document.body || document.activeElement === skip;
         const ready = () => {
@@ -275,16 +298,13 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             if (canFocusInput()) terminalInput.focus({ preventScroll: true });
             skip.hidden = true;
             updateStart();
-            rebuild.hidden = false;
+            player = initializeSolo(solo, motionPreference);
             player.observePreview();
         };
-        if (!document.documentElement.classList.contains("terminal-intro-pending") ||
-            !window.createTerminalIntro || !terminal.animate) {
-            window.releaseTerminalIntro?.();
-            ready();
-            return;
-        }
-
+        const animate = document.documentElement.classList.contains("terminal-intro-pending") &&
+            window.createTerminalIntro && terminal.animate;
+        updateStart();
+        rebuild.hidden = false;
         const listeners = new AbortController();
         const { signal } = listeners;
         const commands = new Map();
@@ -292,11 +312,10 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
             commands.set(element, element.textContent);
             element.textContent = "";
         }
-        const intro = createTerminalIntro(signal);
         const finish = () => {
             listeners.abort();
-            window.releaseTerminalIntro();
-            terminal.classList.remove("terminal-intro-running", "printing-bio", "typing-guitar", "printing-guitar");
+            window.releaseTerminalIntro?.();
+            terminal.classList.remove("terminal-starting", "terminal-intro-running", "printing-bio", "typing-guitar", "printing-guitar");
             for (const [element, command] of commands) {
                 element.classList.remove("terminal-command-typing");
                 element.textContent = command;
@@ -306,9 +325,9 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         };
 
         terminalHistory.setAttribute("aria-live", "off");
-        terminal.classList.add("terminal-intro-running");
+        terminal.classList.add("terminal-starting", "terminal-intro-running");
         skip.hidden = false;
-        window.releaseTerminalIntro();
+        window.releaseTerminalIntro?.();
 
         skip.addEventListener("click", finish, { signal });
         document.addEventListener("keydown", event => {
@@ -323,6 +342,16 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         solo.addEventListener("focusin", finish, { signal });
         motionPreference.addEventListener("change", finish, { signal });
 
+        const [bio, guitar] = await guestOutput(["whoami", "guitar"]);
+        if (signal.aborted) return;
+        if (bio) {
+            initialWhoamiOutput.innerHTML = bio;
+            initializeProfileToggles(initialWhoamiOutput);
+        }
+        if (guitar) solo.innerHTML = guitar;
+        if (!animate) return finish();
+        terminal.classList.remove("terminal-starting");
+        const intro = createTerminalIntro(signal);
         const typeCommand = (prompt, onComplete) => {
             const element = prompt.querySelector(".terminal-command-text");
             intro.type(element, commands.get(element), onComplete);
@@ -335,18 +364,7 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         };
         const showGuitar = () => {
             terminal.classList.add("typing-guitar");
-
-            // Wait for the prompt to scroll into view, or skip if already past it.
-            if (!("IntersectionObserver" in window)) return typeCommand(guitarCommand, printGuitar);
-            const observer = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                observer.disconnect();
-                if (guitarCommand.getBoundingClientRect().bottom <= 0) finish();
-                else typeCommand(guitarCommand, printGuitar);
-            });
-            signal.addEventListener("abort", () => observer.disconnect(), { once: true });
-            observer.observe(guitarCommand);
-            observer.observe(solo);
+            typeCommand(guitarCommand, printGuitar);
         };
         const printBio = () => {
             terminal.classList.add("printing-bio");
@@ -360,16 +378,11 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         const line = document.createElement("div");
         line.className = "terminal-command";
 
-        const prompt = document.createElement("span");
-        prompt.className = "terminal-prompt";
-        prompt.setAttribute("aria-hidden", "true");
-        prompt.innerHTML = '<span class="terminal-user">brenoslivio@ahimsa</span>:<span class="terminal-path">~</span>$';
-
         const commandText = document.createElement("span");
         commandText.className = "terminal-command-text";
         commandText.textContent = command;
 
-        line.append(prompt, commandText);
+        line.append(prompt.cloneNode(true), commandText);
         terminalHistory.insertBefore(line, terminalForm);
     };
 
@@ -380,10 +393,10 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         terminalHistory.insertBefore(output, terminalForm);
     };
 
-    const appendWhoami = () => {
+    const appendWhoami = (html) => {
         const output = document.createElement("div");
         output.className = "terminal-output";
-        output.innerHTML = whoamiMarkup;
+        output.innerHTML = html || whoamiMarkup;
         // Repeating whoami should not create a second page heading.
         if (terminalHistory.querySelector("h1")) {
             const name = output.querySelector("h1");
@@ -401,66 +414,320 @@ if (terminalForm && terminalInput && terminalHistory && initialWhoamiOutput) {
         terminalForm.scrollIntoView({ block: "nearest" });
     });
 
-    terminalForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (terminalInput.disabled) return;
-
-        const command = terminalInput.value.trim();
-        if (!command) {
-            return;
+    const prompt = terminalForm.querySelector(".terminal-prompt");
+    const history = [];
+    const buildCommand = "nix build .#website";
+    const help = document.getElementById("terminalHelp").content.textContent.trim();
+    // The localized help is also the list of commands offered by the editor.
+    const shortcuts = [...help.matchAll(/^  (\S.*?)(?=  )/gm)].map(match => match[1]);
+    const directories = new Map([...listing.querySelectorAll("[data-dir]")].map(list => [list.dataset.dir, list]));
+    const t = (en, br) => portuguese ? br : en;
+    let directory = "";
+    let running = false;
+    let monitor;
+    const resolveDirectory = path => {
+        const home = "/home/brenoslivio";
+        if (path === home || path.startsWith(home + "/")) path = "~" + path.slice(home.length);
+        if (path.startsWith("/")) return;
+        let target = directory;
+        const parts = path.split("/");
+        if (parts[0] === "~") {
+            parts.shift();
+            target = "";
         }
+        for (const part of parts) {
+            if (!part || part === ".") continue;
+            if (part === "..") target = "";
+            else if (!target && directories.has(part)) target = part;
+            else return;
+        }
+        return target;
+    };
+    const appendListing = (target, result) => {
+        const list = directories.get(target).cloneNode(true);
+        if (result) {
+            // Use the guest's file names and order. The CV is a versioned web
+            // download, deliberately absent from the unbuilt guest image.
+            const entries = new Map([...list.children].map(li => [li.textContent, li]));
+            const names = result.split("\n");
+            if (!target) names.push("cv.pdf");
+            list.replaceChildren(...names.map(name => entries.get(name)).filter(Boolean));
+        }
+        for (const button of list.querySelectorAll("button")) {
+            button.onclick = () => execute("cat " + button.textContent);
+        }
+        terminalHistory.insertBefore(list, terminalForm);
+    };
+    const clearScreen = () => {
+        controller?.abort();
+        controller = null;
+        updateStart();
+        rebuild.replaceChildren(start);
+        player.reset();
+        terminalHistory.replaceChildren(terminalForm);
+    };
+    const editor = initializeTerminalInput(terminalInput, {
+        history,
+        candidates(line) {
+            const match = /^(cd|ls) (.*\/)?/.exec(line);
+            if (match) {
+                const base = match[2] || "";
+                const parent = resolveDirectory(base);
+                if (parent === undefined) return [];
+                const paths = parent ? [".."] : [...directories.keys()].filter(Boolean).map(d => d + "/");
+                if (!base) paths.push("~");
+                return paths.map(path => match[1] + " " + base + path);
+            }
+            return shortcuts.filter(name => name !== buildCommand || completed() < messages.length);
+        },
+        print(text) {
+            appendMessage(text);
+            terminalForm.scrollIntoView({ block: "nearest" });
+        },
+        clear: clearScreen,
+        cancel: line => appendCommand(line + "^C")
+    });
+    terminal.addEventListener("click", event => {
+        if (event.target.matches(".terminal, .terminal-history, .terminal-input-row, .terminal-prompt") &&
+            !window.getSelection().toString()) terminalInput.focus({ preventScroll: true });
+    });
 
-        terminalInput.value = "";
-        appendCommand(command);
+    const showError = line => {
+        const responses = new Map([
+            ["sudo", t("Nice try. This is my computer.", "Boa tentativa. Esse computador é meu.")],
+            ["exit", t("You're still here? So am I.", "Ainda por aqui? Eu também.")],
+            ["rm -rf /", t("I spent quite some time building this website.", "Deu um trabalhão fazer este site.")]
+        ]);
+        if (responses.has(line)) return appendMessage(responses.get(line));
+        // A missing, extra, replaced or transposed character is a likely typo.
+        const close = shortcuts.find(name => {
+            if (Math.abs(name.length - line.length) > 1) return false;
+            let i = 0;
+            while (i < line.length && name[i] === line[i]) i++;
+            const rest = line.slice(i + 1);
+            return rest === name.slice(i + 1) || rest === name.slice(i) ||
+                line.slice(i) === name.slice(i + 1) ||
+                (line[i] === name[i + 1] && line[i + 1] === name[i] && line.slice(i + 2) === name.slice(i + 2));
+        });
+        const hint = close ? t('Did you mean "' + close + '"?', 'Você quis dizer "' + close + '"?')
+            : t("Type help for commands.", "Digite help para ver os comandos.");
+        appendMessage(line + t(": command not found. ", ": comando não encontrado. ") + hint, true);
+    };
 
-        const name = command.toLowerCase();
-        switch (name) {
-            case "whoami":
-                appendWhoami();
-                break;
-            case "ls":
-                terminalHistory.insertBefore(listing.cloneNode(true), terminalForm);
-                break;
-            case "guitar":
+    let introducedFastfetch = false;
+    const introduceFastfetch = async () => {
+        introducedFastfetch = true;
+        const lines = [
+            t("Dude, you are on a website.", "Você está num site, cara."),
+            t("Wait... This terminal really does run Linux via WebAssembly. There you go then.",
+                "Pera... Este terminal roda Linux de verdade via WebAssembly. Então tá, aí vai.")
+        ];
+        for (const line of lines) {
+            appendMessage(line);
+            terminalForm.scrollIntoView({ block: "nearest" });
+            if (!motionPreference.matches) await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+    };
+
+    const showFastfetch = result => {
+        const output = document.createElement("div");
+        output.className = "fetch-output";
+        const logo = document.createElement("pre");
+        logo.setAttribute("aria-hidden", "true");
+        const info = document.createElement("div");
+        // Fastfetch aligns its small logo with the title, using Unicode cells.
+        const rows = result.split("\n");
+        const width = Array.from(rows[0].split("brenoslivio@")[0]).length;
+        for (const row of rows) {
+            const cells = Array.from(row);
+            logo.append(cells.slice(0, width).join("").trimEnd() + "\n");
+            const text = cells.slice(width).join("");
+            const line = document.createElement("div");
+            const key = document.createElement("b");
+            const end = text.includes(":") ? text.indexOf(":") : text.length;
+            key.textContent = text.slice(0, end);
+            line.append(key, text.slice(end));
+            info.append(line);
+        }
+        output.append(logo, info);
+        terminalHistory.insertBefore(output, terminalForm);
+    };
+
+    // Only one batch of procps top runs at a time. Pausing or closing the view
+    // leaves no persistent process, input handler or refresh interval behind.
+    const showMonitor = () => {
+        const panel = document.createElement("div");
+        panel.className = "system-monitor";
+        panel.setAttribute("aria-live", "off");
+        const close = document.createElement("button");
+        close.type = "button";
+        close.textContent = t("[q] Quit", "[q] Sair");
+        const label = document.createElement("b");
+        label.textContent = "top";
+        const cpu = document.createElement("button");
+        const memory = document.createElement("button");
+        cpu.textContent = "[p] CPU";
+        memory.textContent = "[m] MEM";
+        const output = document.createElement("pre");
+        output.textContent = t("Reading processes…", "Lendo processos…");
+        output.tabIndex = 0;
+        panel.append(close, label, cpu, memory, output);
+        const narrow = matchMedia("(max-width: 55rem)");
+        let sample;
+        let sort = "%CPU";
+        const render = () => {
+            cpu.setAttribute("aria-pressed", sort === "%CPU");
+            memory.setAttribute("aria-pressed", sort === "%MEM");
+            if (!sample) return;
+            // Retain the full procps output on desktop. On phones put command
+            // names next to PID, CPU and memory so they stay in view.
+            const lines = sample.split("\n");
+            const header = lines.findIndex(line => /^\s*PID\s/.test(line));
+            if (header < 0) {
+                output.textContent = sample;
+                return;
+            }
+            const fields = lines[header].trim().split(/\s+/);
+            const column = fields.indexOf(sort);
+            const rows = lines.slice(header + 1).filter(Boolean).map(line => ({
+                line, cells: line.trim().split(/\s+/)
+            }));
+            rows.sort((a, b) => Number(b.cells[column]) - Number(a.cells[column]));
+            const compact = cells => [cells[0].padStart(4), cells[8].padStart(5), cells[9].padStart(5),
+                cells.slice(11).join(" ").slice(0, 17)].join(" ");
+            const summary = lines.slice(0, header);
+            if (narrow.matches) {
+                output.textContent = [summary[0].split(",")[0], ...summary.slice(1, 4).map(line =>
+                    line.split(",").slice(0, 2).join(",")), "", compact(fields),
+                    ...rows.map(row => compact(row.cells))].join("\n");
+            } else {
+                output.textContent = [...summary, lines[header], ...rows.map(row => row.line)].join("\n");
+            }
+        };
+        const select = name => {
+            sort = name;
+            output.scrollTop = 0;
+            render();
+        };
+        cpu.onclick = () => select("%CPU");
+        memory.onclick = () => select("%MEM");
+        render();
+        terminalHistory.insertBefore(panel, terminalForm);
+        monitor = panel;
+        terminalForm.hidden = true;
+        start.disabled = true;
+        close.focus({ preventScroll: true });
+        panel.scrollIntoView({ block: "nearest" });
+        const listeners = new AbortController();
+        const { signal } = listeners;
+        let timer;
+        let busy = false;
+        const stop = () => {
+            listeners.abort();
+            clearTimeout(timer);
+            panel.remove();
+            monitor = null;
+            terminalForm.hidden = false;
+            updateStart();
+            terminalInput.focus({ preventScroll: true });
+            terminalForm.scrollIntoView({ block: "nearest" });
+        };
+        const refresh = async () => {
+            clearTimeout(timer);
+            if (document.hidden || busy || signal.aborted) return;
+            busy = true;
+            const [result] = await guestOutput(["top"], directory);
+            busy = false;
+            if (signal.aborted) return;
+            if (!result) {
+                stop();
+                return appendMessage(terminalText.unavailable, true);
+            }
+            const first = !sample;
+            sample = result;
+            render();
+            if (first) panel.scrollIntoView({ block: "nearest" });
+            timer = setTimeout(refresh, 1500);
+        };
+        close.onclick = stop;
+        panel.addEventListener("keydown", event => {
+            if (event.ctrlKey && event.key === "c" && window.getSelection().toString()) return;
+            if (event.key === "p" || event.key === "m") select(event.key === "p" ? "%CPU" : "%MEM");
+            if (event.key === "Escape" || event.key === "q" || (event.ctrlKey && event.key === "c")) {
+                event.preventDefault();
+                stop();
+            }
+        });
+        narrow.addEventListener("change", render, { signal });
+        document.addEventListener("visibilitychange", refresh, { signal });
+        window.addEventListener("pagehide", stop, { signal });
+        refresh();
+    };
+
+    const execute = async line => {
+        if (!line || terminalInput.disabled || running || monitor) return;
+        if (history.at(-1) !== line) history.push(line);
+        editor.reset();
+        appendCommand(line);
+
+        const navigation = /^(cd|ls)(?: ([^\s-]\S*))?$/.exec(line);
+        const name = navigation?.[1] ?? line;
+        const target = navigation ? resolveDirectory(navigation[2] ?? (name === "cd" ? "~" : ".")) : directory;
+        if (target === undefined) {
+            appendMessage(line + t(": no such directory", ": diretório inexistente"), true);
+        } else if (!shortcuts.includes(name)) {
+            showError(line);
+        } else if (name === "cd") {
+            directory = target;
+            prompt.querySelector(".terminal-path").textContent = directory ? "~/" + directory : "~";
+        } else if (name === "clear") {
+            clearScreen();
+        } else if (name === "history") {
+            appendMessage(history.map((command, i) => String(i + 1).padStart(4) + "  " + command).join("\n"));
+        } else if (name === "top") {
+            return showMonitor();
+        } else if (name === buildCommand) {
+            if (completed() < messages.length) return launch();
+            appendMessage(messages.at(-1));
+        } else {
+            running = terminalInput.readOnly = true;
+            editor.redraw();
+            const [result] = await guestOutput([name], target);
+            if (name === "fastfetch" && result && !introducedFastfetch) await introduceFastfetch();
+            running = terminalInput.readOnly = false;
+            editor.redraw();
+            if (name === "whoami") appendWhoami(result);
+            else if (name === "ls") appendListing(target, result);
+            else if (name === "guitar") {
+                if (result) {
+                    const content = document.createElement("template");
+                    content.innerHTML = result;
+                    solo.querySelector(".solo-copy").replaceWith(content.content.querySelector(".solo-copy"));
+                }
                 guitarCommand.remove();
                 terminalHistory.insertBefore(solo, terminalForm);
                 terminalHistory.insertBefore(rebuild, terminalForm);
                 solo.scrollIntoView({ block: "center" });
                 player.hearSolo();
-                break;
-            case "help":
-                appendMessage(terminalText.help);
-                break;
-            case "funfact":
-                appendMessage(terminalText.funfact);
-                break;
-            case "neofetch":
-                appendMessage(terminalText.neofetch);
-                break;
-            case "clear":
-                controller?.abort();
-                controller = null;
-                updateStart();
-                rebuild.replaceChildren(start);
-                player.reset();
-                Array.from(terminalHistory.children).forEach((child) => {
-                    if (child !== terminalForm) {
-                        child.remove();
-                    }
-                });
-                break;
-            default:
-                appendMessage(terminalText.unknown(command), true);
+            } else if (name === "help") appendMessage(result || help);
+            else if (name === "funfact") appendMessage(result || document.getElementById("terminalFact").content.textContent.trim());
+            else if (!result) appendMessage(terminalText.unavailable, true);
+            else if (name === "fastfetch") showFastfetch(result);
+            else {
+                const output = document.createElement("pre");
+                output.className = "terminal-data";
+                output.tabIndex = 0;
+                output.textContent = result;
+                terminalHistory.insertBefore(output, terminalForm);
+            }
         }
-
         terminalInput.focus({ preventScroll: true });
-        // Keep short responses and the next prompt together. Leave long output at its start.
-        if (name !== "whoami" && name !== "guitar") {
-            terminalForm.scrollIntoView({ block: "nearest" });
-        }
+        if (name !== "whoami" && name !== "guitar") terminalForm.scrollIntoView({ block: "nearest" });
+    };
+    terminalForm.addEventListener("submit", event => {
+        event.preventDefault();
+        execute(terminalInput.value.trim());
     });
-
+    start.addEventListener("click", () => execute(buildCommand));
     playTerminalIntro();
 }
-
-initializeProfileToggles();

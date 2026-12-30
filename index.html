@@ -57,7 +57,7 @@
     })();
   </script>
   <link rel="preload" href="/fonts/Iosevka-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=home-32">
+  <link rel="stylesheet" href="/style.css?v=home-37">
   <link rel="stylesheet" href="/media.css?v=12">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -168,7 +168,7 @@
 <body>
   <header>
     <nav aria-label="Main">
-        <div class="nav-prompt" aria-hidden="true"><span class="nav-host"><b>brenoslivio@ahimsa</b>:</span><strong>~</strong>$ <span class="nav-command">ls ~</span></div>
+        <div class="nav-prompt" aria-hidden="true"><span class="nav-host"><b>brenoslivio@ahimsa-website</b>:</span><strong>~</strong>$ <span class="nav-command">ls ~</span></div>
         <div class="language-switch" role="group" aria-label="Language">
             <a href="/" lang="en" hreflang="en" aria-label="en — English" title="English" aria-current="true">en</a>
             <span aria-hidden="true">/</span>
@@ -222,13 +222,21 @@
     <main>
       <section>
         <div class="terminal" aria-label="Interactive Who Am I terminal">
-          <button class="skip-intro" type="button" hidden>Skip<span> animation</span></button>
           <div class="terminal-history" id="terminalHistory" aria-live="polite">
+            <div class="guest-startup">
+              <div class="guest-heading">
+                <span class="guest-title"></span>
+                <button class="skip-intro" type="button" hidden>Skip<span> animation</span></button>
+              </div>
+              <pre></pre>
+              <div class="guest-login"></div>
+            </div>
             <div class="terminal-command">
-              <span class="terminal-user">brenoslivio<span>@ahimsa</span></span><span>:</span><span class="terminal-path">~</span><span>$</span><span class="terminal-command-text">whoami</span>
+              <span class="terminal-user">brenoslivio<span>@ahimsa-website</span></span><span>:</span><span class="terminal-path">~</span><span>$</span><span class="terminal-command-text">whoami</span>
             </div>
 
             <div class="terminal-output" id="whoamiOutput">
+              <!-- whoami -->
               <div class="bio">
                 <h1 class="profile-name">Breno Livio Silva de Almeida</h1>
                 <p class="profile-role">Computational Biologist <small>(he/him)</small></p>
@@ -248,13 +256,15 @@
                   <p>During my PhD, I spent a year in Germany on a <a href="https://www.ufz.de/index.php?en=52216">research stay</a> with <a href="https://scholar.google.com/citations?user=BOIkqjQAAAAJ">Dr. Ulisses Rocha</a>’s Microbial Data Science group at the <a href="https://www.ufz.de/">Helmholtz Centre for Environmental Research (UFZ)</a>. Ulisses and I continue to work together on protein function discovery and on tools that make it easier to share metagenome-assembled genomes and their metadata reproducibly.</p>
                 </details>
               </div>
+              <!-- /whoami -->
             </div>
 
             <div class="terminal-command guitar-command">
-              <span class="terminal-user">brenoslivio<span>@ahimsa</span></span><span>:</span><span class="terminal-path">~</span><span>$</span><span class="terminal-command-text">guitar</span>
+              <span class="terminal-user">brenoslivio<span>@ahimsa-website</span></span><span>:</span><span class="terminal-path">~</span><span>$</span><span class="terminal-command-text">guitar</span>
             </div>
 
             <div class="solo" id="solo" role="group" aria-labelledby="solo-title">
+              <!-- guitar -->
               <div class="solo-copy">
                 <h2 id="solo-title">
                   <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -298,29 +308,79 @@
                   </div>
                 </div>
               </div>
+              <!-- /guitar -->
             </div>
 
-            <div class="rebuild" hidden>
-              <button id="rebuild" class="rebuild-start" type="button"><span aria-hidden="true">$</span> Did I take reproducibility too far? Rebuild this website with Nix inside this website.</button>
+            <div class="rebuild" id="rebuild" hidden>
+              <button class="rebuild-start" type="button"><span aria-hidden="true">$</span> Did I take reproducibility too far? Type <strong>nix build .#website</strong> or <strong>click here</strong> to build this website inside itself.</button>
             </div>
 
             <form class="terminal-input-row" id="terminalForm">
               <label class="visually-hidden" for="terminalInput">Enter a terminal command and press Enter</label>
-              <span class="terminal-prompt" aria-hidden="true"><span class="terminal-user">brenoslivio@ahimsa</span>:<span class="terminal-path">~</span>$</span>
+              <span class="terminal-prompt" aria-hidden="true"><span class="terminal-user">brenoslivio<span>@ahimsa-website</span></span>:<span class="terminal-path">~</span>$</span>
               <span class="terminal-input-field">
-                <input id="terminalInput" name="command" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder=" ">
+                <input id="terminalInput" name="command" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="256" placeholder=" ">
+                <span class="terminal-suggestion" aria-hidden="true"></span>
                 <span class="terminal-cursor" aria-hidden="true"></span>
-                <span class="terminal-hint" aria-hidden="true">type help, then press Enter</span>
+                <span class="terminal-hint" aria-hidden="true">try ls or help, Tab to complete</span>
               </span>
             </form>
           </div>
           <template id="terminalListing">
-            <ul class="ls-output">
+            <ul class="ls-output" data-dir="">
               <li><a href="/works/" title="Publications and projects">works/</a></li>
               <li><a href="/road/" title="My journey, talks, and events">road/</a></li>
               <li><a href="/faq/" title="Frequently asked questions">faq/</a></li>
-              <li><a href="/capybara/cv.pdf" download title="Download my CV (PDF)">capybara/cv.pdf</a></li>
+              <li><a href="/capybara/cv.pdf" download title="Download my CV (PDF)">cv.pdf</a></li>
+              <li><button type="button">flake.nix</button></li>
+              <li><button type="button">flake.lock</button></li>
             </ul>
+            <ul class="ls-output" data-dir="works">
+              <li><a href="/works/#abstracts">abstracts.html</a></li>
+              <li><a href="/works/#proceedings">proceedings.html</a></li>
+              <li><a href="/works/#publications">publications.html</a></li>
+            </ul>
+            <ul class="ls-output" data-dir="faq">
+              <li><a href="/faq/#ahimsa">ahimsa.html</a></li>
+              <li><a href="/faq/#desktop">desktop.html</a></li>
+              <li><a href="/faq/#nix">nix.html</a></li>
+            </ul>
+            <ul class="ls-output" data-dir="road">
+              <li><a href="/road/">index.html</a></li>
+            </ul>
+          </template>
+          <template id="terminalHelp">
+            <!-- help -->
+Available commands:
+  fastfetch             show system information
+  whoami                show my biography
+  guitar                play my guitar solo
+  funfact               show a personal fun fact
+  ls                    list files and directories
+  cd                    change directory, e.g. cd works or cd ..
+  pwd                   print the current directory
+  top                   monitor processes (q to quit)
+  hostname              show the machine name
+  uname -a              show kernel information
+  uptime                show uptime and load
+  date                  show the guest clock
+  free -h               show memory usage
+  cat /etc/os-release   inspect NixOS
+  cat flake.nix         read the website flake
+  cat flake.lock        read the locked inputs
+  nix --version         show the Nix version
+  nix build .#website   build this website inside itself
+  history               list previous commands
+  help                  list commands and keys
+  clear                 clear the terminal
+
+Tab completes, ↑/↓ recall commands. Ctrl+L clears, Ctrl+C cancels.
+            <!-- /help -->
+          </template>
+          <template id="terminalFact">
+            <!-- funfact -->
+Linux user since 2010, vegan since 2018, autistic since forever.
+            <!-- /funfact -->
           </template>
         </div>
 
@@ -444,7 +504,8 @@
   </footer>
   <script src="/js/site.js?v=nav-4" defer></script>
   <script src="/js/media.js?v=2" defer></script>
+  <script src="/js/terminal-input.js?v=1"></script>
   <script src="/js/terminal-intro.js?v=1"></script>
-  <script src="js/script.js?v=home-29"></script>
+  <script src="js/script.js?v=home-38"></script>
 </body>
 </html>

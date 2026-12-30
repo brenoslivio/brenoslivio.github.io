@@ -310,7 +310,7 @@ html:has(dialog[open]) { overflow: hidden; }
 #works-terminal .copy { color: var(--link); font: 1rem var(--mono); }
 #works-terminal .copy kbd { color: var(--muted); }
 #works-terminal .copy:hover { color: #f9dcfa; }
-#works-terminal .contribution { font-size: .875rem; }
+#works-terminal .contribution { margin-top: 0; font: .9375rem/1.45 var(--mono); }
 #works-terminal .year { margin-top: 1.5rem; }
 #works-terminal article:nth-last-child(1 of article:not([hidden])) {
     border-bottom: none;
@@ -336,7 +336,7 @@ html:has(dialog[open]) { overflow: hidden; }
     height: 14rem;
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    main:not(.enhanced) > :is(.contents, section) { animation: pending 3s step-end; }
+    main:not(.enhanced) > :is(.contribution, .contents, section) { animation: pending 3s step-end; }
     @keyframes pending { from { visibility: hidden; } to { visibility: visible; } }
     .terminal-command-typing::after {
         content: "█";
@@ -346,7 +346,7 @@ html:has(dialog[open]) { overflow: hidden; }
     }
     @keyframes blink { 49%, 100% { opacity: 0; } }
 }
-.typing :is(.tools, section) { visibility: hidden; }
+.typing :is(.contribution, .tools, section) { visibility: hidden; }
 .typing .help, .printing .help { display: none; }
 @media (max-width: 52rem) {
     .enhanced { --inset: 1rem; }

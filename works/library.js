@@ -22,7 +22,7 @@
     app.setAttribute('aria-label', main.querySelector('h1').textContent);
     app.innerHTML = `
         <div class="command-bar">
-            <span aria-hidden="true"><b>brenoslivio@ahimsa</b>:<strong>~</strong>$ <span class="command">works</span></span>
+            <span aria-hidden="true"><b>brenoslivio@ahimsa-website</b>:<strong>~</strong>$ <span class="command">works</span></span>
             <button class="skip" hidden>${t('Skip', 'Pular')}</button>
             <button class="help"><kbd>[?]</kbd> ${t('Help', 'Ajuda')}</button>
         </div>
@@ -89,7 +89,6 @@
             sentence(year ? venue + ', ' + year : venue), source.href].join(' ');
         keywords.set(article, normalize([citation, article.id.replaceAll('-', ' ')].join(' ')));
         article.tabIndex = -1;
-        if (note && authors.querySelector('sup')) authors.after(note.cloneNode(true));
 
         const button = document.createElement('button');
         button.className = 'copy';
@@ -114,7 +113,6 @@
             }
         });
     }
-    note?.remove();
 
     function setActive(article) {
         active?.classList.remove('active');
@@ -285,6 +283,7 @@
         intro.type(command, 'works', () => {
             app.classList.replace('typing', 'printing');
             intro.print([
+                {element: note},
                 {element: tools},
                 ...matches.map(element => ({element, steps: 6, interval: 20}))
             ], finishIntro);
@@ -292,6 +291,7 @@
     }
 
     nav.before(app);
+    tools.before(note);
     tools.prepend(nav);
     app.append(...sections);
     main.append(popup);

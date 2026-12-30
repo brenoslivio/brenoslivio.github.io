@@ -130,7 +130,7 @@ main a:hover { color: #ffdbff; }
 @media (max-width: 32rem) {
     .road-skip span { display: none; }
 }
-@media (max-width: 23rem) {
+@media (max-width: 26rem) {
     #road-tour:has(.road-skip:not([hidden])) .road-prompt b span { display: none; }
 }
 .road-map, .ready .road-cards {
@@ -317,6 +317,9 @@ main a:hover { color: #ffdbff; }
     .road-list button span { font-size: .9rem; }
     .road-cards { font-size: 1rem; }
     .road-cards h3 { font-size: 1.35rem; }
+}
+@media (max-width: 22rem) {
+    .road-prompt { font-size: .9375rem; }
 }
 @media (max-width: 30rem), (pointer: coarse) {
     .road-zoom { gap: 0 .35rem; }

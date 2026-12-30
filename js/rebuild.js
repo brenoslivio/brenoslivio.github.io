@@ -69,9 +69,91 @@ async function preview(host, files, title, signal, onPreviewReady) {
     }
 }
 
+function supported() {
+    return WebAssembly.Suspending && WebAssembly.promising && window.isSecureContext &&
+        navigator.serviceWorker && window.DecompressionStream;
+}
+
+function startGuest() {
+    return new Worker(new URL('./rebuild-worker.js?v=10', import.meta.url), { type: 'module' });
+}
+
+function bootTitle(pt) {
+    return pt ? 'Inicialização do NixOS (snapshot salvo)' : 'NixOS boot log (saved snapshot)';
+}
+function bootExcerpt(text, pt) {
+    return `${bootTitle(pt)}\n${text}\n`;
+}
+
+// Show the recorded systemd messages separately from live resume progress.
+let idle;
+function finishCommands(guest) {
+    clearTimeout(guest.timer);
+    if (!guest.ready && guest.panel) {
+        guest.panel.querySelector('.guest-title').textContent = '';
+        guest.panel.querySelector('pre').textContent = '';
+    }
+    for (const resolve of guest.waiting.splice(0)) resolve(null);
+}
+
+export function discard() {
+    if (!idle) return;
+    finishCommands(idle);
+    idle.worker.terminate();
+    idle = undefined;
+}
+
+function prepare(host, pt) {
+    const worker = startGuest();
+    const panel = host.querySelector('.guest-startup');
+    const title = panel?.querySelector('.guest-title');
+    if (title) title.textContent = pt ? 'Carregando snapshot do NixOS…' : 'Loading NixOS snapshot…';
+    const guest = { worker, panel, downloaded: 0, log: '', waiting: [] };
+    idle = guest;
+    worker.onerror = () => { if (idle === guest) discard(); };
+    worker.onmessage = ({ data }) => {
+        if (idle !== guest) return;
+        if (data.error) return discard();
+        if (data.command) guest.waiting.shift()(data.result);
+        if (data.bootLog) {
+            if (panel) {
+                title.textContent = bootTitle(pt);
+                panel.querySelector('pre').textContent = data.bootLog;
+            }
+            guest.log += bootExcerpt(data.bootLog, pt);
+        }
+        if (data.downloaded) guest.downloaded = data.downloaded;
+        if (data.log) guest.log += data.log;
+        if (data.phase === 'ready') {
+            guest.ready = true;
+            const login = panel?.querySelector('.guest-login');
+            const system = guest.log.match(/^([^ |]+) \| (NixOS \S+) \| systemd/m);
+            if (system && login) {
+                const [, hostname, version] = system;
+                login.textContent = pt ? `${version}   Boas-vindas a ${hostname}!` : `${version}   Welcome to ${hostname}!`;
+            }
+        }
+    };
+}
+
+export function command(host, pt, name, directory) {
+    if (!supported()) return null;
+    if (!idle) prepare(host, pt);
+    clearTimeout(idle.timer);
+    idle.timer = setTimeout(discard, 120000);
+    return new Promise(resolve => {
+        idle.waiting.push(resolve);
+        idle.worker.postMessage({ command: name, pt, directory });
+    });
+}
+
 export async function run(host, pt, signal, began, onPreviewReady) {
     const t = (en, br) => pt ? br : en;
-    const start = host.querySelector('.rebuild-start');
+    const guest = idle;
+    if (guest) {
+        idle = undefined;
+        finishCommands(guest);
+    }
     const panel = document.createElement('div');
     const bar = document.createElement('div');
     const status = document.createElement('span');
@@ -87,35 +169,38 @@ export async function run(host, pt, signal, began, onPreviewReady) {
     log.setAttribute('aria-label', t('Build log', 'Log da compilação'));
     bar.append(status, meter, stop);
     panel.append(bar, log);
-    host.replaceChildren(start, panel);
+    host.querySelector('.build-panel')?.remove();
+    host.append(panel);
     const session = new AbortController();
     const cancel = () => session.abort();
     signal.addEventListener('abort', cancel, { once: true });
     stop.onclick = cancel;
-    let downloaded = 0;
+    let downloaded = guest?.downloaded ?? 0;
+    if (guest) log.append(guest.log);
     const tick = () => {
         const seconds = ((performance.now() - began) / 1000).toFixed(1);
         meter.textContent = (downloaded / 1e6).toFixed(1) + ' MB  /  ' + seconds + ' s';
     };
     tick();
     const timer = setInterval(tick, 100);
-    let worker;
+    let worker = guest?.worker;
     try {
-        if (!WebAssembly.Suspending || !WebAssembly.promising || !window.isSecureContext ||
-            !navigator.serviceWorker || !window.DecompressionStream) {
+        if (!supported()) {
             throw Error(t('Use a browser with WebAssembly JSPI over HTTPS or localhost.',
                 'Use um navegador com WebAssembly JSPI em HTTPS ou localhost.'));
         }
-        status.textContent = t('Loading Linux ARM64', 'Carregando Linux ARM64');
+        status.textContent = guest?.ready ? t('Building with Nix', 'Compilando com Nix')
+            : t('Resuming NixOS ARM64', 'Retomando NixOS ARM64');
         stop.focus({ preventScroll: true });
         host.scrollIntoView({ block: 'nearest' });
-        worker = new Worker(new URL('./rebuild-worker.js?v=2', import.meta.url), { type: 'module' });
+        worker ??= startGuest();
         const files = await new Promise((resolve, reject) => {
             session.signal.addEventListener('abort', () => reject(session.signal.reason), { once: true });
             worker.onerror = e => reject(Error(e.message || 'Web Worker'));
             worker.onmessage = ({ data }) => {
                 if (data.error) reject(Error(data.error));
                 if (data.downloaded) downloaded = data.downloaded;
+                if (data.bootLog) log.append(bootExcerpt(data.bootLog, pt));
                 if (data.log) {
                     const pinned = log.scrollHeight - log.scrollTop - log.clientHeight < 24;
                     log.append(data.log);
@@ -125,6 +210,7 @@ export async function run(host, pt, signal, began, onPreviewReady) {
                 if (data.phase === 'verify') status.textContent = t('Comparing Nix hashes', 'Comparando hashes do Nix');
                 if (data.files) resolve(data.files);
             };
+            worker.postMessage('nix build .#website');
         });
         worker.terminate();
         status.textContent = t('Opening preview', 'Abrindo prévia');

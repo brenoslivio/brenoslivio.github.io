@@ -97,7 +97,7 @@ def render(site):
         help_rows = "".join(f'<div><dt>{shortcut}</dt><dd>{label(text, translated)}</dd></div>'
                             for shortcut, text, translated in shortcuts)
         markup = f'''<div id="road-tour" role="region" aria-label="{label('Interactive tour', 'Percurso interativo')}">
-  <div class="road-prompt" hidden aria-hidden="true"><b>brenoslivio<span>@ahimsa</span></b>:<strong>~</strong>$ <span class="road-command">road</span></div>
+  <div class="road-prompt" hidden aria-hidden="true"><b>brenoslivio<span>@ahimsa-website</span></b>:<strong>~</strong>$ <span class="road-command">road</span></div>
   <button type="button" class="road-skip" hidden>{label('Skip', 'Pular')}<span>{label(' animation', ' animação')}</span></button>
   <div class="road-tools" hidden>
     <div class="road-map">

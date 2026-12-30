@@ -57,13 +57,44 @@ See [the CV guide](capybara/README.md) for editing, previews, and build details.
 
 ## Rebuilding in the browser
 
-Click **Did I take reproducibility too far?** below the guitar player.
+The homepage terminal resumes an idle NixOS guest (about 22 MB). It shows
+selected systemd messages from the snapshot's original boot. The boot log
+and animation controls share the first line.
+
+The terminal runs commands as `brenoslivio` in `/home/brenoslivio`. The
+[homepage programs](rebuild/terminal.sh) read the localized biography,
+guitar player, help and fun fact from the checkout. Fastfetch reports the
+guest's system information. The welcome line uses the running NixOS version
+and hostname. Type `help` for the complete list of shortcuts.
+
+- Tab completes commands and paths. Press it twice for ambiguous matches.
+  Right arrow accepts a suggestion. Up and down recall previous commands.
+- Try `cd works`, `ls`, `pwd` and `cd ..`. The worker starts each command in
+  the selected guest directory. The browser turns the listing into links
+  and adds the versioned CV download to the home directory listing.
+- `top` repeatedly samples the guest with procps. Use P or M to sort
+  by CPU or memory. Press Q or Escape to quit.
+  Refreshes pause in background tabs.
+- Type `nix build .#website` or select the command below the player. The
+  fixed build runs in the original checkout, independent of the prompt path.
+
+The browser handles line editing, history, navigation and clearing the
+screen. The [worker command table](js/guest.mjs) restricts executable paths,
+arguments and working directories. No visitor input is passed to a shell.
+The private commands leave the normal coreutils available for the build.
+
+Data Saver skips automatic startup. Static content remains available without
+JSPI or if the guest takes longer than eight seconds to respond. System inspection
+requires the guest. Skipping the animation reveals the page immediately.
+An unused guest is released after two minutes or when leaving the page.
+
 You can complete three builds, including builds inside previews.
 Reloading the main page resets the count. Reloading a preview keeps it.
 Failed and cancelled attempts don't count. The first run downloads
-roughly 100 MB on demand. Use HTTPS or localhost and a browser with WebAssembly
-JSPI, Service Workers and Cache Storage. The timer includes downloads,
-compilation, verification and opening the iframe. Cancel stops the worker.
+roughly 81 MB in total, including startup. Use HTTPS or localhost and a browser
+with WebAssembly JSPI, Service Workers and Cache Storage. The timer runs
+from the command or click through opening the iframe. The download counter
+includes the data already fetched for that guest. Cancel stops the worker.
 Close or `clear` removes the preview and its cached files.
 
 Pages runs [the image builder](rebuild/image.sh) on ARM64 Linux. To reproduce
@@ -79,20 +110,40 @@ The local preview server also accepts a copy of the generated `rebuild/`
 directory as `result-rebuild/`. Regenerate it after changing the site.
 The regular website derivation stays independent of its VM image.
 
+The ephemeral [ahimsa-website](rebuild/ahimsa-website.nix) host lives in
+this flake and uses its locked nixpkgs. To build just the NixOS system
+on an ARM64 Linux builder, run
+
+```sh
+nix build --no-link --print-out-paths .#nixosConfigurations.ahimsa-website.config.system.build.toplevel
+```
+
+[unkernel](https://github.com/pithings/unkernel/tree/8c60aa6) supplies
+the ARM64 kernel and early boot in WebAssembly. NixOS runs its stage 2
+init and starts systemd with a dedicated `website.target`. Its only
+required service handles local commands from the worker. The guest has
+no network interface to the outside or access to host directories.
+
 1. The reference is the exact output of `nix build .#website`, including
    its default sitemap. The separate Pages build retains per-page Git dates.
    Run `nix hash path "$(readlink -f result)"` to get the reference NAR hash.
    Resolving the symlink ensures Nix hashes the actual website directory.
 2. The disk contains the repository snapshot with its commit timestamp,
-   locked nixpkgs, Nix and the build inputs of the four original derivations.
-   [unkernel](https://github.com/pithings/unkernel/tree/8c60aa6) boots Linux
-   ARM64 without networking. Two dry runs populate Nix's own evaluation
-   cache. The image builder checks that all four output paths are absent.
-3. A separate disposable boot records block reads and verifies the result.
-   Its writes stay in memory. The packer compresses the original disk in
-   first-read order and keeps the remaining blocks available on demand.
-4. Each browser build starts with fresh writable storage. The worker streams
-   guest output and runs `nix hash path .` inside the rebuilt output directory.
+   locked nixpkgs, the NixOS system, Nix and the build inputs of the four
+   original derivations. Two dry runs populate Nix's own evaluation cache
+   before the disk is labelled `kwroot`. All four output paths must be absent.
+3. CI boots `ahimsa-website`, waits for systemd, checks the outputs are
+   absent again and saves an idle [unkernel snapshot](https://github.com/pithings/unkernel#save-and-restore-a-machine).
+   A separate restore profiles disk reads and verifies a complete build.
+   Its writes stay in a disposable overlay. The packer compresses disk
+   blocks in first-read order. Identical prefetched blocks share a slot,
+   and the remaining blocks stay available on demand.
+4. Each build uses its own copy of the idle guest. The kernel, snapshot
+   and read-only disk come from one manifest. The worker checks the OS,
+   hostname and PID 1 before signalling readiness. Only the command or
+   click starts prefetching build inputs and running `nix build .#website`.
+   The worker streams guest output and runs
+   `nix hash path .` inside the rebuilt output directory.
    The preview opens only if this NAR hash matches the reference. Downloaded
    VM chunks have separate SHA-256 checks. The Service Worker only controls previews under
    `/js/rebuilt/`. The live site is never used as a fallback for missing files.

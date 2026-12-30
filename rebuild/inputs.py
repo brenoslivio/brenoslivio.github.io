@@ -1,5 +1,6 @@
 """Find the actual build inputs of the repository's four ARM64 derivations."""
 import json
+import sys
 from pathlib import Path
 from subprocess import check_output
 
@@ -35,7 +36,7 @@ def inputs():
 
 if __name__ == '__main__':
     nix, roots, excluded = inputs()
-    paths = read('nix-store', '--query', '--requisites', *roots).splitlines()
+    paths = read('nix-store', '--query', '--requisites', *sys.argv[1:], *roots).splitlines()
     if excluded.intersection(paths):
         raise RuntimeError('Generated output in the dependency closure')
     print(nix)

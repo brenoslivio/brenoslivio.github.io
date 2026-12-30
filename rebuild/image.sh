@@ -24,7 +24,9 @@ nix=$(nix build --no-link --print-out-paths --impure --expr \
 e2fs=$(nix build --no-link --print-out-paths --impure --expr \
   '(builtins.getFlake (toString ./.)).inputs.nixpkgs.legacyPackages.aarch64-linux.e2fsprogs.bin')
 export PATH="$nix/bin:$e2fs/bin:$PATH"
-python3 rebuild/inputs.py > "$work/paths"
+host=$(nix build --no-link --print-out-paths .#nixosConfigurations.ahimsa-website.config.system.build.toplevel)
+procps=$(nix build --no-link --print-out-paths .#nixosConfigurations.ahimsa-website.pkgs.procps.out)
+python3 rebuild/inputs.py "$host" "$procps" > "$work/paths"
 test "$(head -1 "$work/paths")" = "$nix"
 mapfile -t paths < <(tail -n +2 "$work/paths")
 root="$work/root"
@@ -38,11 +40,49 @@ cmp flake.lock "$root/nix/site/flake.lock"
 test ! -e "$root/nix/site/result"
 nix-store --dump-db "${paths[@]}" | nix-store --store "$root" --option use-sqlite-wal false --load-db
 
+# Unkernel supplies stage 1 and mounts this root beneath a private overlay.
+# Provide devtmpfs links needed by NixOS before handing PID 1 to stage 2.
+mkdir -p "$root"/{sbin,etc,root,home,dev,proc,sys,run,tmp,usr/lib,usr/bin}
+chmod 1777 "$root/tmp"
+ln -s usr/bin "$root/bin"
+ln -s "$host/sw/bin/bash" "$root/usr/bin/sh"
+# Private commands for the homepage. Keep coreutils whoami on the build PATH.
+for command in whoami guitar help funfact fastfetch; do
+  install -Dm755 "$root/nix/site/rebuild/terminal.sh" "$root/usr/lib/terminal/$command"
+done
+for command in top free uptime; do
+  ln -s "$procps/bin/$command" "$root/usr/lib/terminal/$command"
+done
+# The public home contains links into the checkout. No generated pages or PDFs.
+home="$root/home/brenoslivio"
+mkdir -p "$home"/{works,faq,road}
+ln -s /nix/site/flake.{nix,lock} "$home/"
+for page in publications proceedings abstracts; do
+  ln -s /nix/site/works/index.html "$home/works/$page.html"
+done
+for page in desktop nix ahimsa; do
+  ln -s /nix/site/faq/index.html "$home/faq/$page.html"
+done
+ln -s /nix/site/road/index.html "$home/road/index.html"
+echo nixos > "$root/usr/lib/kw-distro"
+basename "$host" > "$root/usr/lib/kw-image"
+cat > "$root/sbin/init" <<EOF
+#!/bin/sh
+export PATH=$host/sw/bin:/usr/bin:/bin
+chown 1000:100 /home/brenoslivio
+ln -sfn /proc/self/fd /dev/fd
+ln -sfn /proc/self/fd/0 /dev/stdin
+ln -sfn /proc/self/fd/1 /dev/stdout
+ln -sfn /proc/self/fd/2 /dev/stderr
+exec $host/init "\$@"
+EOF
+chmod 755 "$root/sbin/init"
+
 # Stream store files directly into ext4. Preserve absolute symlink targets.
-tar --format=gnu --owner=0 --group=0 --hard-dereference --transform='flags=r;s,^nix/,,' \
-    -cf - -C "$root" nix/store nix/var nix/home nix/tools nix/site -C / "${paths[@]#/}" |
-  mke2fs -q -F -t ext4 -O ^has_journal -N 200000 -b 4096 -d - "$work/nix.img" 1600M
+tar --format=gnu --owner=0 --group=0 --hard-dereference -cf - \
+    -C "$root" bin sbin etc root home dev proc sys run tmp usr nix -C / "${paths[@]#/}" |
+  mke2fs -q -F -t ext4 -O ^has_journal -N 240000 -b 4096 -d - "$work/nix.img" 2048M
 node rebuild/profile.mjs "$work/$sdk/dist/node.mjs" "$work/nix.img" \
-    "$work/reference.narhash" "$work/reads.json"
+    "$work/reference.narhash" "$work/reads.json" "$work/idle.snap"
 python3 rebuild/pack.py "$work/nix.img" "$work/reads.json" "$work/$sdk" \
-    "$work/reference.narhash" "$dest"
+    "$work/reference.narhash" "$work/idle.snap" "$dest"

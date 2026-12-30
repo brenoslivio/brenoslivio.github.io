@@ -82,5 +82,9 @@
           '';
         });
     in lib.genAttrs [ "packages" "apps" "devShells" "checks" ]
-      (key: forSystems (system: perSystem.${system}.${key}));
+      (key: forSystems (system: perSystem.${system}.${key})) // {
+        nixosConfigurations.ahimsa-website = lib.nixosSystem {
+          modules = [ ./rebuild/ahimsa-website.nix ];
+        };
+      };
 }
